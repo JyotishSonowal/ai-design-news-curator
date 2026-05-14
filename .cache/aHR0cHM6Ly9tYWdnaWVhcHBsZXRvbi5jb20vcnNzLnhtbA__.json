@@ -1,0 +1,2226 @@
+[
+  {
+    "title": "One Developer, Two Dozen Agents, Zero Alignment",
+    "link": "https://maggieappleton.com/zero-alignment/",
+    "description": "Why we need collaborative AI engineering and a tour of Ace: the multiplayer coding workspace",
+    "content": "Why we need collaborative AI engineering and a tour of Ace: the multiplayer coding workspace",
+    "author": "Maggie Appleton",
+    "publishedDate": "2026-04-13T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/zero-alignment/"
+  },
+  {
+    "title": "Gas Town’s Agent Patterns, Design Bottlenecks, and Vibecoding at Scale",
+    "link": "https://maggieappleton.com/gastown/",
+    "description": "On agent orchestration patterns, why design and critical thinking are the new bottlenecks, and whether we should let go of looking at code",
+    "content": "On agent orchestration patterns, why design and critical thinking are the new bottlenecks, and whether we should let go of looking at code",
+    "author": "Maggie Appleton",
+    "publishedDate": "2026-01-23T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/gastown/"
+  },
+  {
+    "title": "January 2026",
+    "link": "https://maggieappleton.com/now-2026-01/",
+    "description": "",
+    "content": "<p>I entered the new year holding an inconsolable, shrieking baby while London set off an armageddon of fireworks around us. So goes parenthood. The baby is fine, just congested and teething. I am as “fine” as anyone can be after months of chronic sickness, broken sleep, and parental troubleshooting. I am very tired and full of stoic perspective, but still savouring the baby babble sounds, tiny fingers on my face, and three-teeth grins.</p>\n<p>When people ask me how parenting is going, I've taken to saying that on paper my life sounds terrible, but in lived reality I'm happier than ever been. I'm certain I'll soon yearn for these early morning hours, curled up with a tiny, snoring infant on my chest.</p>\n<p>Parenthood is a predictable source of exhaustion. But there's a second, far less expected source in my life right now. And it doesn't come with a cornucopia of adorable noises to take the edge off.</p>\n<p><strong>Agents</strong>. AI agents are all I can see, read, build, and think about these days. Coding agents. Research agents. Planning agents. Sub-agents. Multi-agent swarms. Orchestrator agents. Agentic memory. Agentic context management.</p>\n<p>This agentic immersion is almost entirely voluntary and specific to my situation. I started a new job at <a href=\"https://githubnext.com/\">GitHub Next</a> at the beginning of October; a team tasked with researching and building the next generation of tools for software developers. Which at this point in history unquestionably means agents.</p>\n<p>The pace of change in agent world makes <a href=\"https://medium.com/@ericclemmons/javascript-fatigue-48d4011b6fc4\">JavaScript fatigue</a> look quaint. It's hard to think of historical parallels where a field changed this rapidly in such an unrelenting and distributed way. Even Andrej Karpathy <a href=\"https://x.com/karpathy/status/2004607146781278521?s=20\">feels behind</a></p>\n<p>&lt;img src=\"https://maggieappleton.com//images/posts/now/karparthy_behind.png\" alt=\"Tweet by Andrej Karpathy saying he has never felt this behind as a programmer. The profession is brin dramatically refactored. He has the sense he could be 10X more powerful is he just properly strings together all the tools and capabilities that have become available over the last year.\" /&gt;</p>\n<p>I am not trying to add to the hype and FOMO here. Only to be honest about what it feels like inside my particular information bubble. I am becoming a product of my X feed, which is unintentionally finely tuned to show an infinite stream of developer-flavoured AI panic anxiety that looks something like this:</p>\n<p>You might suggest that I spend less time on X, but I'm not inclined to look away just as the train gets up to full speed. Sure it's a distorted reality, but it points to real ground truth: even if progress on language models slows this year, we are still far behind in using what already exists to reshape software design and engineering.</p>\n<p>To be clear, I am tired, but thrilled by the <a href=\"https://www.linkedin.com/posts/emollick_the-amount-of-capability-overhang-in-current-activity-7307827906167123970-rIIp/\">capabilities overhang</a>. No one has the full context of what is happening around us. Pick any piece of it to work on in earnest and you'll find bushels of low hanging fruit.</p>\n<p>I am not a resolutions person, but it's hard to enter a new year without stopping to take stock and strategise a bit. My policy for the first year of my kid's life is that I get a free pass at everything; eating too many chocolate Hobnobs? Free pass. Not reading enough books? Free pass. Haven't cleared out that pile of crap in the hallway? Free pass. This excuses me from most new-years-shaped personal improvement goals.</p>\n<p>But the one thing I've lost over the last year that I urgently need to find again is my belief that anything I write matters. It's been hard to know what to say with a landscape changing this fast. It's hard to gather my thoughts in a resource depleted state. It's hard to believe my opinions have any legitimacy compared to the people working inside the foundation labs, while I scrabble together information in between 3am feeds and nursery runs. I've lost a little of my confidence as a researcher and contributor to The Discourse. My intention for this year is to take my own advice and pick some low hanging fruit.</p>\n",
+    "author": "Maggie Appleton",
+    "publishedDate": "2026-01-02T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/now-2026-01/"
+  },
+  {
+    "title": "A Treatise on AI Chatbots Undermining the Enlightenment",
+    "link": "https://maggieappleton.com/ai-enlightenment/",
+    "description": "On chatbot sycophancy, passivity, and the case for more intellectually challenging companions",
+    "content": "On chatbot sycophancy, passivity, and the case for more intellectually challenging companions",
+    "author": "Maggie Appleton",
+    "publishedDate": "2025-08-05T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/ai-enlightenment/"
+  },
+  {
+    "title": "Vibe Code is Legacy Code",
+    "link": "https://maggieappleton.com/2025-08-vibe-legacy-code/",
+    "description": "Vibe code is legacy code by Steve Krouse",
+    "content": "Vibe code is legacy code by Steve Krouse",
+    "author": "Maggie Appleton",
+    "publishedDate": "2025-08-02T11:31:48.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/2025-08-vibe-legacy-code/"
+  },
+  {
+    "title": "May 2025",
+    "link": "https://maggieappleton.com/now-2025-05/",
+    "description": "",
+    "content": "<p>In a wonderfully dramatic change to my life, I became a mother two months ago. My son was born at the end of March via an unplanned but otherwise uncomplicated c-section. Parenthood has been predictably overwhelming, exhausting, and existentially glorious.</p>\n<p>My days are now spent holding a sleeping newborn on my chest, timing wake windows, picking up the dropped pacifier for the 19th time, trying to eat with 0.5 hands free, and watching an eternal stream of Gilmore Girls episodes on a precariously balanced iPhone while feeding/burping/soothing/rocking/patting this tiny human. It swings between hard physical labour with high cortisol levels, to extremely chill, serene, and joyful a dozen times throughout the day and night.</p>\n<p>I had doubts about becoming a mother when I was younger. Mostly related to systemic gender inequality, believing I would need to sacrifice my whole career for it, and thinking myself incapable of bearing the responsibility (which, to be fair, I was before age ~28). I spent a solid year in angst and turmoil trying to figure it out. All the parents around me only shared details of how stressful, sleep-deprived, expensive, and burdensome their new lives were. Perhaps because it felt too trite or vulnerable to put into words the love, joy, and purpose that comes with it.</p>\n<p>Being on the other side, I now realise there was no calculation or algorithm or pro/con list or financial spreadsheet that could have helped me understand what it would feel like. Nothing that would do justice to the emotional weight of holding your sleeping baby that you made with your own body. Of watching them grin back at you with uncomplicated joy. Of realising you'll get to watch them grow into a full person; one that is – at least genetically – half you and half the person you love most in the world. Of watching them trip out as they realise they have hands.</p>\n<p>I can now say with certainty I am evolutionarily wired for this. Perhaps not everyone is. But everything in me is designed to feel existential delight at each little fart, squeak, grunt, and sneeze that comes out of this child. Delight that is unrivalled by any successful day at work, fully shipped feature, long cathartic run, or Sunday morning buttery croissant – the banal highlights of my past life. When I think back to my pre-baby self, trying to calculate herself into a clear decision, I wish I could let her feel for one minute what it's like to hold him. And tell her I can't believe I ever considered depriving myself of this.</p>\n<p>In other news, I've read no books (other than <a href=\"https://www.penguin.co.uk/books/391245/your-baby-week-by-week-by-dr-caroline-fertleman/9780091910556\">Your Baby Week by Week</a> and <a href=\"https://www.google.co.uk/books/edition/Secrets_Of_The_Baby_Whisperer/ZCWIlXocNowC?hl=en&amp;gbpv=0\">Secrets Of The Baby Whisperer</a>), had few higher-order thoughts, and binge watched all of <a href=\"https://www.bbc.co.uk/iplayer/episodes/p05j1jkp/motherland\">Motherland</a>. As this child learns to sleep in more predictable ways, I'm looking forward to being less of a zombie and engaging with the world again.</p>\n",
+    "author": "Maggie Appleton",
+    "publishedDate": "2025-05-25T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/now-2025-05/"
+  },
+  {
+    "title": "Statistically, When Will My Baby Be Born?",
+    "link": "https://maggieappleton.com/birth-probability/",
+    "description": "A tiny tool to calculate when your baby might arrive",
+    "content": "A tiny tool to calculate when your baby might arrive",
+    "author": "Maggie Appleton",
+    "publishedDate": "2025-03-24T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/birth-probability/"
+  },
+  {
+    "title": "ChatGPT Would be a Decent Policy Advisor",
+    "link": "https://maggieappleton.com/2025-03-chat-gpt-policy/",
+    "description": "Revealed: How the UK tech secretary uses ChatGPT for policy advice by Chris Stokel-Walker for the New Scientist",
+    "content": "Revealed: How the UK tech secretary uses ChatGPT for policy advice by Chris Stokel-Walker for the New Scientist",
+    "author": "Maggie Appleton",
+    "publishedDate": "2025-03-13T16:30:58.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/2025-03-chat-gpt-policy/"
+  },
+  {
+    "title": "March 2025",
+    "link": "https://maggieappleton.com/now-2025-03/",
+    "description": "",
+    "content": "<p>Well, I've had a dramatic start to the year.<br />\n<a href=\"https://normally.com/\">Normally</a>, the design agency I joined a short eight months ago, unexpectedly <a href=\"https://www.linkedin.com/posts/normally_ai-leadership-innovation-activity-7290396641226891266-JIYQ\">closed down</a> in January. Despite running for a decade and working with almost every major tech company, client work slowed down and the founders decided to close up shop.</p>\n<p>It's been a sad time. Everyone I worked with there was exceptionally talented and kind. I'm thankful I got to build with them for a short while.</p>\n<p>I was already due to start maternity leave in March, so Normally closing just moved that date up a bit sooner. But I managed to fit in a couple of months of work with <a href=\"https://www.deepmirror.ai/\">Deep Mirror</a> before taking my baby break. They're a London-based startup using machine learning to speed up the drug discovery process, specifically by helping medicinal chemists generate ideas for new molecules.</p>\n<p>While I was completely new to the field of drug discovery, many of the design challenges echoed the ones I'd worked on with <a href=\"https://www.elicit.com/\">Elicit</a> – complex research workflows, information-dense interfaces, and making the inner workings of models and their reasoning process visible to users. I've learned I like this shape of work; AI/ML tools designed to help scientific researchers who have high standards and need to thoroughly understand how models “reason” and how answers are generated. It's fertile ground for responsible AI interface design.</p>\n<p>My baby break has now started. Only <em>two</em> weeks remain until the new human arrives. A terrifyingly short timeline. Luckily, the excitement of meeting our child and the physical discomfort of late pregnancy outweigh any fears about birth or the impending marathon of sleep deprivation. I'd happily start labour tomorrow if I had any say in the matter.</p>\n<p>Given that I won't be in a 9-5 job for the next six months, I've stocked up on new books. Though it's naïve to think I'll have the mental capacity to read any of them in between baby feedings and waking up a dozen times a night. But one can hope. I've added the full pile to my <a href=\"/antilibrary\">Antilibrary</a>, but these are the ones I'm most excited about:</p>\n<p>&lt;a href=\"https://www.google.co.uk/books/edition/Soldiers_and_Kings/EzPBEAAAQBAJ\"&gt;&lt;strong&gt;Soldiers and Kings: Survival and Hope in the World of Human Smuggling&lt;/strong&gt;&lt;/a&gt; by Jason De Leon</p>\n<p>This got my attention when it started popping up on all the “best of” ethnography lists in 2024, and then went on to win the national book award for non-fiction. I expect it to be a slightly intense read, but well-researched ethnographies are my favourite genre.</p>\n<p>&lt;a href=\"https://www.google.co.uk/books/edition/Cue_the_Sun/GObnEAAAQBAJ\"&gt;&lt;strong&gt;Cue the Sun! The Invention of Reality TV&lt;/strong&gt;&lt;/a&gt; by Emily Nussbaum</p>\n<p>Like most of us, I have a love/hate/fascination/repulsion relationship with reality TV. I've watched my fair share of trash series, but will happily defend (most of) them as time well spent. They're always insightful windows into our collective value systems and cultural narratives, and I'm keen to read Nussbaum's critical take on the medium.</p>\n<p>&lt;a href=\"https://www.google.co.uk/books/edition/The_Invention_of_Nature/w1WNBQAAQBAJ\"&gt;&lt;strong&gt;The Invention of Nature: The Adventures of Alexander von Humboldt&lt;/strong&gt;&lt;/a&gt; by Andrea Wulf</p>\n<p>Given my long <a href=\"/growing-a-human#all-natural-organic-granola-earth-mothering\">standing</a> <a href=\"/natureculture\">preoccupation</a> with how we try to define and divide “nature” from “culture”, it's about time I did a bit more historical reading into the origins of this cultural dichotomy.</p>\n<p>I've been using a bit of my pre-baby time to build as well. I added a new section to this garden called <a href=\"/smidgeons\">Smidgeons</a>. These are teeny tiny posts: links with a bit of commentary, research papers I enjoyed, or one-liners that would otherwise go on Bluesky.</p>\n<p>I'm also quite deep into a new research project and set of prototypes I'm calling <strong>Lodestone</strong>. It's an exploration of how language models might be able to get us to think more, not less. Specifically, I'm interested in whether models can enable me to be a better critical thinker and rigorous writer. Not by writing for me, but by guiding me through a well-defined process of understanding what claims I'm making, what evidence I have to support it, and how my argument structure fits together. I'm tackling it from a few angles, but here's some previews from the latest prototype:</p>\n<p>The code is all <a href=\"https://github.com/MaggieAppleton/lodestone\">open source on GitHub</a>, though it'll evolve a lot from here. I'll publish more about it soon, but the ideas still feel early and my thesis is unproven. I'll wait until it all gels together a bit more.</p>\n<p>I should mention that starting this summer I'll be looking for a new role as a Design Engineer or technically-inclined Product Designer. I'm planning to be on maternity leave until early September, but I'm happy to start talking to companies, teams, and founders now if you think we could be a good fit. Just email hello at maggieappleton.com or DM me on <a href=\"https://bsky.app/profile/maggieappleton.com\">Bluesky</a>.</p>\n",
+    "author": "Maggie Appleton",
+    "publishedDate": "2025-03-05T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/now-2025-03/"
+  },
+  {
+    "title": "Humanity's Last Exam",
+    "link": "https://maggieappleton.com/2025-02-last-exam/",
+    "description": "Humanity's Last Exam by Center for AI Safety (CAIS) and Scale AI",
+    "content": "Humanity's Last Exam by Center for AI Safety (CAIS) and Scale AI",
+    "author": "Maggie Appleton",
+    "publishedDate": "2025-02-20T11:42:03.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/2025-02-last-exam/"
+  },
+  {
+    "title": "DeepSeek",
+    "link": "https://maggieappleton.com/2025-01-deepseek/",
+    "description": "If you're not distressingly embedded in the torrent of AI news on Twixxer like I reluctantly am, you might not know what DeepSeek is yet. Bless you.",
+    "content": "If you're not distressingly embedded in the torrent of AI news on Twixxer like I reluctantly am, you might not know what DeepSeek is yet. Bless you.",
+    "author": "Maggie Appleton",
+    "publishedDate": "2025-01-26T10:00:35.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/2025-01-deepseek/"
+  },
+  {
+    "title": "Common Misconceptions in AI",
+    "link": "https://maggieappleton.com/2025-01-common-misconceptions/",
+    "description": "Common Misconceptions About the Complexity in Robotics vs AI by Dan Ogawa",
+    "content": "Common Misconceptions About the Complexity in Robotics vs AI by Dan Ogawa",
+    "author": "Maggie Appleton",
+    "publishedDate": "2025-01-12T14:52:12.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/2025-01-common-misconceptions/"
+  },
+  {
+    "title": "Undetected AI Exam Answers",
+    "link": "https://maggieappleton.com/2025-01-undetected/",
+    "description": "A real-world test of artificial intelligence infiltration of a university examinations system: A “Turing Test” case study by Peter Scarfe, Kelly Watcham, Alasdair Clarke, Etienne Roesch",
+    "content": "A real-world test of artificial intelligence infiltration of a university examinations system: A “Turing Test” case study by Peter Scarfe, Kelly Watcham, Alasdair Clarke, Etienne Roesch",
+    "author": "Maggie Appleton",
+    "publishedDate": "2025-01-11T17:24:34.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/2025-01-undetected/"
+  },
+  {
+    "title": "Unbaited",
+    "link": "https://maggieappleton.com/2025-01-unbaited/",
+    "description": "Unbaited by Daniel Petho",
+    "content": "Unbaited by Daniel Petho",
+    "author": "Maggie Appleton",
+    "publishedDate": "2025-01-11T17:12:34.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/2025-01-unbaited/"
+  },
+  {
+    "title": "Smidgeons",
+    "link": "https://maggieappleton.com/2025-01-smidgeons/",
+    "description": "Welcome to the smidgeon stream. This is a new kind of content on the Garden. One that was",
+    "content": "Welcome to the smidgeon stream. This is a new kind of content on the Garden. One that was",
+    "author": "Maggie Appleton",
+    "publishedDate": "2025-01-11T17:02:34.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/2025-01-smidgeons/"
+  },
+  {
+    "title": "How to Import Academic Papers from Zotero into Tana",
+    "link": "https://maggieappleton.com/tana-zotero/",
+    "description": "How to use Zotero's translator and Tana Paste formatting to easily import papers into Tana",
+    "content": "How to use Zotero's translator and Tana Paste formatting to easily import papers into Tana",
+    "author": "Maggie Appleton",
+    "publishedDate": "2025-01-07T09:58:54.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/tana-zotero/"
+  },
+  {
+    "title": "Growing a Human: The First 30 Weeks",
+    "link": "https://maggieappleton.com/growing-a-human/",
+    "description": "Reflections on the strange experience of growing a human from scratch, without any conscious understanding of how you are doing it",
+    "content": "Reflections on the strange experience of growing a human from scratch, without any conscious understanding of how you are doing it",
+    "author": "Maggie Appleton",
+    "publishedDate": "2025-01-04T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/growing-a-human/"
+  },
+  {
+    "title": "December 2024",
+    "link": "https://maggieappleton.com/now-2024-12/",
+    "description": "",
+    "content": "<p>We're back in that glorious post-Christmas, pre-New-Year's liminal period when the days blur together and I'm allowed to spend inordinate amounts of time tinkering on side projects and laying on the couch eating handfuls of Twiglets.</p>\n<p>For the last couple weeks I've been plodding through an overdue and much needed migration of this website from <a href=\"https://nextjs.org/\">Next.js</a> to <a href=\"https://astro.build/\">Astro</a>. No shade on Next, but it wasn't the right framework for the job; I found myself constantly battling server-side rendering errors and trying to escape hatch out of React. Astro lets me return to writing plain HTML, CSS, and JavaScript, rather than being trapped in a single front-end framework. It also takes a lighter approach to JavaScript, only including it when needed, and is designed for content-heavy websites like this one. If you're reading this, the migration is complete! It took a good month but I'm <em>much</em> happier working in the new codebase.</p>\n<p>The past six months have been a bit of a rush. At the end of July I got married, promptly learned we were pregnant, and started a new job two weeks later, right when debilitating “morning sickness” began to kick in. While the timing wasn't ideal, I'm obviously thrilled about all of it. Living life on warp speed over here.</p>\n<p>Luckily the company I joined was very understanding! <a href=\"https://normally.com/\">Normally</a> is a small design and research agency focused on the practical and thoughtful application of AI. They're based here in London and I'm now a Lead <a href=\"/design-engineers\">Design Engineer</a> there. This primarily means designing and building early-stage prototypes for our clients – either completely novel products or developing new services and features for existing systems.</p>\n<p>Currently reading a sobering but beautifully written history of the Sackler family, Purdue Pharma, and the OxyContin opiod crisis called <a href=\"https://www.google.co.uk/books/edition/Empire_of_Pain/tN8OEAAAQBAJ?hl=en&amp;gbpv=0\">Empire of Pain</a>. I'm usually not very good with horror, thrillers, or anything involving too much human peril and suffering. But Radden Keefe is a brilliant writer and his detailed historical narratives make it worth my discomfort.</p>\n<p>&lt;a href=\"https://www.google.co.uk/books/edition/Empire_of_Pain/tN8OEAAAQBAJ?hl=en&amp;gbpv=0\"&gt;&lt;strong&gt;Empire of Pain: The Secret History of the Sackler Dynasty&lt;/strong&gt;&lt;/a&gt; by Patrick Radden Keefe</p>\n<p>A slightly horrifying tale of a family with no moral standards and egregious levels of megalomania.{\" \"}</p>\n",
+    "author": "Maggie Appleton",
+    "publishedDate": "2024-12-01T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/now-2024-12/"
+  },
+  {
+    "title": "Aesthetic Command Lines with Hyper, Spaceship, and Oh My Zsh",
+    "link": "https://maggieappleton.com/aesthetic-commands/",
+    "description": "My fairly banal, basic, but beautiful command line setup",
+    "content": "My fairly banal, basic, but beautiful command line setup",
+    "author": "Maggie Appleton",
+    "publishedDate": "2024-10-05T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/aesthetic-commands/"
+  },
+  {
+    "title": "Leaving Elicit",
+    "link": "https://maggieappleton.com/leaving-elicit/",
+    "description": "Reflections on two years of working at Elicit and why it's time to leave",
+    "content": "Reflections on two years of working at Elicit and why it's time to leave",
+    "author": "Maggie Appleton",
+    "publishedDate": "2024-07-07T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/leaving-elicit/"
+  },
+  {
+    "title": "July 2024",
+    "link": "https://maggieappleton.com/now-2024-07/",
+    "description": "",
+    "content": "<p>Despite the regular drizzle, this summer is looking splendid. The <a href=\"https://www.youtube.com/watch?v=ghr2M8mh8MA\">tories are out</a> of power. London is out in force enjoying the warm weather. I'm temporarily funemployed and thoroughly enjoying doing almost nothing.</p>\n<p>I decided to <a href=\"/leaving-elicit\">leave Elicit</a> back in April, and worked my last day there in June. The team was lovely, but living a life halfway between San Francisco and London was not. I realised I needed to work somewhere with more in-person collaboration, more senior designers, and on the same time zone as me. Fortuitously, I met some people who run an AI prototyping agency here in London and found our interests aligned. I'll be joining them at the end of July.</p>\n<p>Until then I'm touching grass, prototyping new ideas for language model interfaces, writing things, shrinking my bedside book pile, improving this website a bit, and getting married somewhere in the middle. I now have a lot of thoughts on the trad femme world of weddings, but I'll save it for a proper post.</p>\n<p>Currently working through John McPhee's <em>Annals of the Former World</em>, which is fat but satisfying. I'm not usually a rock-lover, but McPhee's storytelling and prose is beautiful enough to make plate tectonics, basins, granite, sediments, and conodonts seem compelling.</p>\n<p>&lt;a href=\"https://www.google.co.uk/books/edition/Annals_of_the_Former_World/GS81F0RNxesC?hl=en&amp;gbpv=0\"&gt;&lt;strong&gt;Annals of the Former World&lt;/strong&gt;&lt;/a&gt; by John McPhee</p>\n<p>A Pulitzer Prize-winning history of the geology of North America, across the\nfortieth parallel and down through 4.6 billion years. Tales of rock structures\nand the geologists trying to figure out what they're telling us.{\" \"}</p>\n",
+    "author": "Maggie Appleton",
+    "publishedDate": "2024-07-01T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/now-2024-07/"
+  },
+  {
+    "title": "Home-Cooked Software and Barefoot Developers",
+    "link": "https://maggieappleton.com/home-cooked-software/",
+    "description": "The emerging golden age of home-cooked software, barefoot developers, and why the local-first community should help build it",
+    "content": "The emerging golden age of home-cooked software, barefoot developers, and why the local-first community should help build it",
+    "author": "Maggie Appleton",
+    "publishedDate": "2024-05-30T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/home-cooked-software/"
+  },
+  {
+    "title": "Faking William Morris, Generative Forgery, and the Erosion of Art History",
+    "link": "https://maggieappleton.com/generative-forgery/",
+    "description": "Buying fake William Morris prints on Etsy and other early signs of epistemological collapse",
+    "content": "Buying fake William Morris prints on Etsy and other early signs of epistemological collapse",
+    "author": "Maggie Appleton",
+    "publishedDate": "2024-04-30T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/generative-forgery/"
+  },
+  {
+    "title": "On Opening Essays, Conference Talks, and Jam Jars",
+    "link": "https://maggieappleton.com/openings/",
+    "description": "How to open pieces of narrative non-fiction writing, conference talks, and sticky jars",
+    "content": "How to open pieces of narrative non-fiction writing, conference talks, and sticky jars",
+    "author": "Maggie Appleton",
+    "publishedDate": "2024-04-13T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/openings/"
+  },
+  {
+    "title": "Spinning Worlds, Seasickness, and Dealing with Vestibular Neuritis",
+    "link": "https://maggieappleton.com/spinning/",
+    "description": "Gaining a strange disease and losing my ability to see straight",
+    "content": "Gaining a strange disease and losing my ability to see straight",
+    "author": "Maggie Appleton",
+    "publishedDate": "2024-03-18T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/spinning/"
+  },
+  {
+    "title": "A Collection of Design Engineers",
+    "link": "https://maggieappleton.com/design-engineers/",
+    "description": "Collecting people I know who work at the intersection of design and engineering, in an attempt to figure out what a design engineer is",
+    "content": "Collecting people I know who work at the intersection of design and engineering, in an attempt to figure out what a design engineer is",
+    "author": "Maggie Appleton",
+    "publishedDate": "2024-03-11T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/design-engineers/"
+  },
+  {
+    "title": "Gathering Structures",
+    "link": "https://maggieappleton.com/gathering-structures/",
+    "description": "How to gather people and create communities in ways that are low-stress and high-payoff",
+    "content": "How to gather people and create communities in ways that are low-stress and high-payoff",
+    "author": "Maggie Appleton",
+    "publishedDate": "2024-02-20T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/gathering-structures/"
+  },
+  {
+    "title": "Speculative Calendar Events",
+    "link": "https://maggieappleton.com/speculative-events/",
+    "description": "Designing tentative calendar events to solve complex scheduling problems",
+    "content": "Designing tentative calendar events to solve complex scheduling problems",
+    "author": "Maggie Appleton",
+    "publishedDate": "2024-01-07T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/speculative-events/"
+  },
+  {
+    "title": "Ambient Co-presence",
+    "link": "https://maggieappleton.com/ambient-copresence/",
+    "description": "Creating a subtle, peripheral, and synchronous sense of shared space and context on the web",
+    "content": "Creating a subtle, peripheral, and synchronous sense of shared space and context on the web",
+    "author": "Maggie Appleton",
+    "publishedDate": "2023-12-27T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/ambient-copresence/"
+  },
+  {
+    "title": "Historical Trails",
+    "link": "https://maggieappleton.com/historical-trails/",
+    "description": "Giving people a visible, useful trail of where they've been over the course of an exploratory journey",
+    "content": "Giving people a visible, useful trail of where they've been over the course of an exploratory journey",
+    "author": "Maggie Appleton",
+    "publishedDate": "2023-12-18T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/historical-trails/"
+  },
+  {
+    "title": "December 2023",
+    "link": "https://maggieappleton.com/now-2023-12/",
+    "description": "",
+    "content": "<p>The limbo-like lull in-between Christmas and News Years is my favourite period of the year. I never know what to do with myself. I arrive back from chaotic, overstimulating family visits and sit amidst my pile of gifts, half-unpacked bags, and leftover chocolate, wondering what in the world I used to do with my days. I've long forgotten what it's like to have any semblance of life structure. Despite it only being a week since I was on a focused, tight schedule.</p>\n<p>This weird floaty time is beautiful. I sit around writing long, trite reflections on the year. I look through my calendar week-by-week and count up arbitrary numbers of things.</p>\n<p>1,140 kilometers run<br />\n89 coffee dates and park walks with friends<br />\n14 published pieces of writing (far less than I'd like)<br />\n6 podcast interviews<br />\n5 conference talks<br />\n5 Future of Coding events<br />\n5 driving lessons<br />\n1 driving test cancelled (I still haven't booked another)<br />\n2 weddings</p>\n<p>I'm not sure these capture anything, but they give some shape to the past 12 months. For the most part, it was a stressful and sad year. I split up with my wonderful, long-term partner at the start of it. I want children, and he didn't. It's the one thing you can't compromise on. So I spent the following months being a pathetically heartbroken lump. I wallowed in work and distracted myself with travel and conferences and podcasts and excessively long park walks with friends.</p>\n<p>But somehow, miraculously, just like the last 15 minutes of a cheaply made Netflix romcom, everything worked out in the final stretch. In our months apart my partner did a lot of reflection. He changed his mind and realised he does want a family. Knowing that you want to take on that level of stress, responsibility, and sleep deprivation isn't a small question, and one everyone comes to in their own time. I wasn't entirely sure I wanted children until my very late twenties. And it certainly would have been helpful to realise earlier...</p>\n<p>Anyway, we got back together. And it's been pretty happily ever after since. We even put a ring on it to secure the ever after part 😉</p>\n<p>{\" \"}</p>\n",
+    "author": "Maggie Appleton",
+    "publishedDate": "2023-12-01T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/now-2023-12/"
+  },
+  {
+    "title": "September 2023",
+    "link": "https://maggieappleton.com/now-2023-09/",
+    "description": "",
+    "content": "<p>London flipped from sweltering summer back to drizzling grey yesterday. Autumn was overdue. Summer was a little too manic for my taste anyway. I spent a bunch of time in Maine, New York, and San Fransisco. A mix of long back porch hangouts with family, collaborator coffees, and in-person problem-solving with the Ought team.</p>\n<p>But the Ought team are no longer the Ought team. We've changed names! And whole companies come to think of it. Ought as a legal entity was a non-profit research lab. But we found it difficult to get enough funding from the charitable space to hire people and grow <a href=\"https://elicit.com\">Elicit</a>, our primary product. Our founders decided to pull the same move as <a href=\"https://hackernoon.com/how-openai-transitioned-from-a-nonprofit-to-a-$29b-for-profit-company\">OpenAI</a> and Anthropic and flipped to become a VC-backed startup. The new company is just called Elicit. We raised a seed round and rebuilt the product.</p>\n<p>We're slowly moving our 200,000 active users over to the new beta version. We shipped it while we're still deeply embarrassed by it. It has a thousand big and small UX cuts that fill me with sadness. Every morning I get on and hack away at them, trusting at some point it will feel beautiful to use.</p>\n<p>My work on Elicit and explorations of <a href=\"/lm-sketchbook\">Language Model interfaces</a> have compounded into some strong opinions. I gathered some of them into a new talk called <a href=\"/squish-structure\">Squish Meets Structure</a>. I did one round of it for <a href=\"https://smashingconf.com/meets-ai\">Smashing Meets AI</a>, and then drastically improved it for <a href=\"https://smashingconf.com/sf-2023/\">Smashing Conference</a> in Freiburg, Germany a few weeks ago.</p>\n<p>I'm headed to <a href=\"https://webdirections.org/summit/\">Web Directions</a> in Sydney, Australia and <a href=\"https://2023.ffconf.org/\">FFConf</a> in Brighton later this year to present my slightly more macabre talk on the <a href=\"/forest-talk\">Expanding Dark Forest and Generative AI</a>. Expect to be all talked out after that.</p>\n<p>Currently taking in writing advice from men named Ste(v/ph)en. Working through Steven Pinker's \"<a href=\"https://www.google.co.uk/books/edition/The_Sense_of_Style/eCNBAwAAQBAJ?hl=en&amp;gbpv=0\">The Sense of Style</a>\" and Stephen King's \"<a href=\"https://www.google.co.uk/books/edition/On_Writing/DPg4J_xn3ZEC?hl=en&amp;gbpv=0\">On Writing</a>\" – both excellent. The former for grounded advice on non-fiction communication, the latter for an extraordinary account of persistently writing through double-shift minimum wage jobs and a raging alcohol and drug problem.</p>\n<p>Spent the summer discovering how much I love dresses and <a href=\"https://en.wikipedia.org/wiki/Jumpsuit\">jumpsuits</a> with deep pockets. Found some of my favourites from <a href=\"https://www.boden.co.uk/en-gb/womens-dresses\">Boden</a>, <a href=\"https://roandzo.com/collections/jumpsuits\">Ro&amp;Zo</a>, <a href=\"https://www.whistles.com/clothing/jumpsuits/\">Whistles</a>, and <a href=\"https://www.wearethought.com/collections/womens-sustainable-jumpsuits\">Thought</a>.</p>\n<p>I've realised I spent the last decade avoiding femme clothing, aesthetics, and mannerisms in an attempt to be taken more seriously in the all-male spaces I hang out in. Spaces where I am routinely treated like a small, insignificant girl, ignored, and spoken over. Feels pretty freeing to give fewer shits and permanently live in dresses. They'll ignore me either way.</p>\n",
+    "author": "Maggie Appleton",
+    "publishedDate": "2023-09-01T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/now-2023-09/"
+  },
+  {
+    "title": "Squish Meets Structure",
+    "link": "https://maggieappleton.com/squish-structure/",
+    "description": "Designing with Language Models",
+    "content": "Designing with Language Models",
+    "author": "Maggie Appleton",
+    "publishedDate": "2023-06-20T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/squish-structure/"
+  },
+  {
+    "title": "Language Model Sketchbook, or Why I Hate Chatbots",
+    "link": "https://maggieappleton.com/lm-sketchbook/",
+    "description": "Sketchy ideas for interfaces that play with the novel capabilities of language models",
+    "content": "Sketchy ideas for interfaces that play with the novel capabilities of language models",
+    "author": "Maggie Appleton",
+    "publishedDate": "2023-06-12T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/lm-sketchbook/"
+  },
+  {
+    "title": "June 2023",
+    "link": "https://maggieappleton.com/now-2023-06/",
+    "description": "",
+    "content": "<p>The last six months have felt like a disorientating blur. While bouncing between overseas trips, writing conference talks, organising events, and keeping up with work, I ended a long-term relationship and moved across London. My writing took a hit – I haven't published much this year. I feel like I'm still trying to figure out what to do when I get up every morning.</p>\n<p>Having everything thrown out of whack is pretty useful. You figure out how resilient your systems are. You learn what you have committed to muscle memory and what you rely on cues from your environment to do.</p>\n<p>I was also reminded how much I value my extended friend network in London (and the rest of Europe). My social groups here often feel like concentric overlapping circles – I can't neatly distinguish them. Which feels right; like a small village where everyone knows everyone. My philosophy friends show up at the <a href=\"https://lu.ma/foclondon\">Future of Coding</a> meetups I run. My Twitter friends appear at dinners with my more <em>woo</em> creative people. It's difficult to beat the sheer density of curious, friendly, ambitious people in a big city like London. It is more than worth the price of rent IMHO.</p>\n<p>It doesn't help that everything in the world of language models and generative AI has been moving at warp speed this year. I'm reading notes I took back in October of 2022 on GPT-3 and truthfulness, and it feels like we're in a completely different world now. The benchmarks are out of date. The prompting techniques are more sophisticated. The real-world use cases have proliferated.</p>\n<p>I keep wanting to throw my hat into the discourse ring – I certainly have formed opinions at this point! But there's so much noise it's difficult to determine if you're adding any signal. I'm being cautious about it. Being a careful thinker feels like a rare quality at this point; I still aspire to it.</p>\n<p>Some good reads as of late:</p>\n<p>Bought myself used copies of Christopher Alexander's classics. Feels much better to hold these in your hands than scroll the PDFs.</p>\n<p>{\" \"}</p>\n",
+    "author": "Maggie Appleton",
+    "publishedDate": "2023-06-01T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/now-2023-06/"
+  },
+  {
+    "title": "The Expanding Dark Forest and Generative AI",
+    "link": "https://maggieappleton.com/forest-talk/",
+    "description": "An exploration of the problems and possible futures of flooding the web with generative AI content",
+    "content": "An exploration of the problems and possible futures of flooding the web with generative AI content",
+    "author": "Maggie Appleton",
+    "publishedDate": "2023-04-27T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/forest-talk/"
+  },
+  {
+    "title": "Computational Notebooks",
+    "link": "https://maggieappleton.com/computational-notebooks/",
+    "description": "Shareable, browser-based documents that can compile and run code",
+    "content": "Shareable, browser-based documents that can compile and run code",
+    "author": "Maggie Appleton",
+    "publishedDate": "2023-04-18T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/computational-notebooks/"
+  },
+  {
+    "title": "Teenage Skeuomorphic Desktop Designs",
+    "link": "https://maggieappleton.com/teenage-desktop/",
+    "description": "An archive of my high school desktop designs, circa 2009",
+    "content": "An archive of my high school desktop designs, circa 2009",
+    "author": "Maggie Appleton",
+    "publishedDate": "2023-01-30T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/teenage-desktop/"
+  },
+  {
+    "title": "Reverse Outlining with Language Models",
+    "link": "https://maggieappleton.com/reverse-outline/",
+    "description": "Using language models to generate reverse outlines of writing drafts",
+    "content": "Using language models to generate reverse outlines of writing drafts",
+    "author": "Maggie Appleton",
+    "publishedDate": "2023-01-08T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/reverse-outline/"
+  },
+  {
+    "title": "The Dark Forest and Generative AI",
+    "link": "https://maggieappleton.com/ai-dark-forest/",
+    "description": "Proving you're a human on a web flooded with generative AI content",
+    "content": "Proving you're a human on a web flooded with generative AI content",
+    "author": "Maggie Appleton",
+    "publishedDate": "2022-12-31T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/ai-dark-forest/"
+  },
+  {
+    "title": "Empty Pointers and Constellations of AI",
+    "link": "https://maggieappleton.com/ai-empty-pointer/",
+    "description": "On the fuzziness of calling things “artificial intelligence” and moving the goalposts",
+    "content": "On the fuzziness of calling things “artificial intelligence” and moving the goalposts",
+    "author": "Maggie Appleton",
+    "publishedDate": "2022-12-17T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/ai-empty-pointer/"
+  },
+  {
+    "title": "Command K Bars",
+    "link": "https://maggieappleton.com/command-bar/",
+    "description": "Command line bars you can quickly summon with a keyboard shortcut",
+    "content": "Command line bars you can quickly summon with a keyboard shortcut",
+    "author": "Maggie Appleton",
+    "publishedDate": "2022-11-14T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/command-bar/"
+  },
+  {
+    "title": "November 2022",
+    "link": "https://maggieappleton.com/now-2022-11/",
+    "description": "",
+    "content": "<p>It's a weird week. Twitter is (possibly) entering a slow death march and much of my community is reluctantly slouching over to Mastodon. I've started cross-posting there as well: <a href=\"https://indieweb.social/@maggie\">indieweb.social/@maggie</a>. The Elon-escapades only drive home how important it is to own and control the platform you're publishing to. Which means writing on your own website first and cross-posting to external platforms. The <a href=\"https://indieweb.org/\">IndieWeb</a> community has a catchy acronym for this: <a href=\"https://indieweb.org/POSSE\">POSSE</a>. Publish (on your) Own Site, Syndicate Elsewhere.</p>\n<p>I still don't have a Twitter-like stream setup on this site, but I'm working on it. Tools like <a href=\"https://webmention.io/\">WebMentions</a> and <a href=\"https://brid.gy/\">Bridgy</a> are going to do a lot of the heavy lifting. I'm having trouble finding many tutorials or guides on how to do it though – perhaps another case of writing the piece you want to read.</p>\n<p>I've been working at <a href=\"https://ought.org/\">Ought</a> since late August. The London ↔ SF time difference is a bit crap, but I can't say enough good things about my fellow Oughters 🦦. It's rare and special to work alongside such thoughtful and ambitious people. We're in the middle of designing and prototyping some wildly different interfaces for <a href=\"https://elicit.org/\">Elicit</a>, our AI research assistant and Ought's main product. Users say they love the current version, but we know it could be so much better.</p>\n<p>In other news, I bought a cheap, used laser printer and it's drastically improved my reading experience for long articles and PDFs. Can't recommend it enough. There are plenty going for £30-40 on eBay and you'll finally read all those 5000-word blog posts you have bookmarked.</p>\n<p>I've finally gotten back into a good writing cadence. I recently published <a href=\"/programming-portals\">Programming Portals</a> and <a href=\"/command-bar\">Command K Bars</a>. Now I'm slowly chipping away at <a href=\"/tools-for-thought\">Tools for Thought</a> <a href=\"/tools-for-thought\">as Cultural Practices,</a> <a href=\"/tools-for-thought\">Not Computational Objects</a>. I've been writing it forever, but that's kind of the point of <a href=\"/garden-history\">gardening</a> in public. You post up loose skeletons of ideas and flesh them out over time. Nothing forces you to write like knowing people are reading your half-baked version.</p>\n",
+    "author": "Maggie Appleton",
+    "publishedDate": "2022-11-01T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/now-2022-11/"
+  },
+  {
+    "title": "Programming Portals",
+    "link": "https://maggieappleton.com/programming-portals/",
+    "description": "Small, scoped areas within a graphical interface that allow users to read and write simple programmes",
+    "content": "Small, scoped areas within a graphical interface that allow users to read and write simple programmes",
+    "author": "Maggie Appleton",
+    "publishedDate": "2022-10-23T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/programming-portals/"
+  },
+  {
+    "title": "Folk Interfaces",
+    "link": "https://maggieappleton.com/folk-interfaces/",
+    "description": "People reappropriating existing software to solve their own unique problems",
+    "content": "People reappropriating existing software to solve their own unique problems",
+    "author": "Maggie Appleton",
+    "publishedDate": "2022-08-24T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/folk-interfaces/"
+  },
+  {
+    "title": "Joining Ought",
+    "link": "https://maggieappleton.com/joining-ought/",
+    "description": "A new role at an AI research lab working on tools for open-ended reasoning",
+    "content": "A new role at an AI research lab working on tools for open-ended reasoning",
+    "author": "Maggie Appleton",
+    "publishedDate": "2022-07-15T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/joining-ought/"
+  },
+  {
+    "title": "July 2022",
+    "link": "https://maggieappleton.com/now-2022-07/",
+    "description": "",
+    "content": "<p>I've decided to join <a href=\"https://ought.org/\">Ought</a>, a non-profit research lab. I wrote about the move <a href=\"/joining-ought\">here</a>, but TLDR:\nOught is exploring how machine learning techniques can support <a href=\"https://ought.org/mission\">open-ended reasoning</a> and research. At the moment their main focus is building <a href=\"https://elicit.org/\">Elicit</a> an AI research assistant that helps automate literature reviews. The long-term vision is to develop tools and techniques that mitigate <a href=\"https://en.wikipedia.org/wiki/AI_alignment\">AI alignment</a> risks.</p>\n<p>They're based in the Bay Area of California, so I'll be on flights over the Atlantic more often. London is still my home base for the long-term future. I'll spare you my gauche love letter to this city, but leaving only makes me realise how deeply I appreciate it. Stepping back onto TFL platforms, Sainsbury's aisles, and hodge-podge pavements feel like breathing again. Perhaps it's just a matter of contrasts though; San Fransisco's grimey vibes are not for me.</p>\n<p>I've started hosting a monthly event for the <a href=\"https://lu.ma/london-foc\">Future of Code</a> community here. I'm keeping it low-key for the moment. Meaning it's just thirty people in a pub talking shop about CRDT's, spatial canvases, and embodied cognition. My kind of Friday night.</p>\n<p>We've got an exceptional class of people coming at the moment. I'm thinking hard about how to preserve this early group energy; keeping it small, not promoting it too much (lest the recruiters and VC's get wind of the event), and maintaining the “don't take this too seriously” vibes. Most other tech meetups in London turn out to be overstuffed, impersonal networking evenings. They're held in some fluorescently lit office where a handful of people give lightweight talks over lukewarm pizza. Everyone wants to escape home as soon as they've arrived. Avoiding this vibe is my first priority.</p>\n",
+    "author": "Maggie Appleton",
+    "publishedDate": "2022-07-01T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/now-2022-07/"
+  },
+  {
+    "title": "The Block-Paved Path to Structured Data",
+    "link": "https://maggieappleton.com/block-data/",
+    "description": "How block-based interfaces can help us create more structured data on the web",
+    "content": "How block-based interfaces can help us create more structured data on the web",
+    "author": "Maggie Appleton",
+    "publishedDate": "2022-05-25T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/block-data/"
+  },
+  {
+    "title": "Daily Notes Pages",
+    "link": "https://maggieappleton.com/daily-notes/",
+    "description": "Daily notes as a frictionless default input for personal knowledge management systems",
+    "content": "Daily notes as a frictionless default input for personal knowledge management systems",
+    "author": "Maggie Appleton",
+    "publishedDate": "2022-05-04T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/daily-notes/"
+  },
+  {
+    "title": "A Picture Worth a Thousand Programmes",
+    "link": "https://maggieappleton.com/programming-pictures/",
+    "description": "Bringing visual explanations and embodied knowledge to programming tools",
+    "content": "Bringing visual explanations and embodied knowledge to programming tools",
+    "author": "Maggie Appleton",
+    "publishedDate": "2022-04-01T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/programming-pictures/"
+  },
+  {
+    "title": "Programmable Notes",
+    "link": "https://maggieappleton.com/programmatic-notes/",
+    "description": "Agent-based note-taking systems that can prompt and facilitate custom workflows",
+    "content": "Agent-based note-taking systems that can prompt and facilitate custom workflows",
+    "author": "Maggie Appleton",
+    "publishedDate": "2022-03-18T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/programmatic-notes/"
+  },
+  {
+    "title": "Interoperable Personal Libraries and Ad Hoc Reading Groups",
+    "link": "https://maggieappleton.com/interoperable-libraries/",
+    "description": "Exploring ways to build social infrastructure around books and reading on the open web",
+    "content": "Exploring ways to build social infrastructure around books and reading on the open web",
+    "author": "Maggie Appleton",
+    "publishedDate": "2022-02-20T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/interoperable-libraries/"
+  },
+  {
+    "title": "Spatial Web Browsing",
+    "link": "https://maggieappleton.com/spatial-web/",
+    "description": "Adding spatial affordances to the experience of browsing the web",
+    "content": "Adding spatial affordances to the experience of browsing the web",
+    "author": "Maggie Appleton",
+    "publishedDate": "2022-01-14T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/spatial-web/"
+  },
+  {
+    "title": "Assumed Audiences",
+    "link": "https://maggieappleton.com/assumed-audience/",
+    "description": "Naming your invisible audiences to free yourself from unspoken obligations",
+    "content": "Naming your invisible audiences to free yourself from unspoken obligations",
+    "author": "Maggie Appleton",
+    "publishedDate": "2022-01-08T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/assumed-audience/"
+  },
+  {
+    "title": "The Finest Narrative Non-Fiction Essays",
+    "link": "https://maggieappleton.com/narrative-essays/",
+    "description": "Narrative essays that I consider ideal models of the medium",
+    "content": "Narrative essays that I consider ideal models of the medium",
+    "author": "Maggie Appleton",
+    "publishedDate": "2021-12-22T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/narrative-essays/"
+  },
+  {
+    "title": "Epistemic Disclosure",
+    "link": "https://maggieappleton.com/epistemic-disclosure/",
+    "description": "Providing clear metadata on the epistemic validity of content",
+    "content": "Providing clear metadata on the epistemic validity of content",
+    "author": "Maggie Appleton",
+    "publishedDate": "2021-11-10T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/epistemic-disclosure/"
+  },
+  {
+    "title": "Metaphors We Web By",
+    "link": "https://maggieappleton.com/metaphors-web/",
+    "description": "A history of our metaphorical understanding of the web",
+    "content": "A history of our metaphorical understanding of the web",
+    "author": "Maggie Appleton",
+    "publishedDate": "2021-10-24T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/metaphors-web/"
+  },
+  {
+    "title": "Algorithmic Transparency",
+    "link": "https://maggieappleton.com/algorithmic-transparency/",
+    "description": "Algorithms that make their reasoning visible",
+    "content": "Algorithms that make their reasoning visible",
+    "author": "Maggie Appleton",
+    "publishedDate": "2021-10-02T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/algorithmic-transparency/"
+  },
+  {
+    "title": "October 2021",
+    "link": "https://maggieappleton.com/now-2021-10/",
+    "description": "",
+    "content": "<p>After five years of working with <a href=\"https://egghead.io\">egghead</a>, I decided it was time to move on. I started as an illustrator in early 2016. By 2018 I had moved into an art director and leadership role. By 2020 I'd shifted to focusing on UX and product design.</p>\n<p>I grew up in this company, but over the last year it's become clear I need/want to engage more in the rising \"tools for thought\" ecosystem. I've now joined <a href=\"https://hash.ai\">HASH</a> as the design lead. We're working on building a knowledge management platform (aka. \"note-taking app\") backed by schemas and structured data.</p>\n",
+    "author": "Maggie Appleton",
+    "publishedDate": "2021-10-01T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/now-2021-10/"
+  },
+  {
+    "title": "Plebeian Programming with Keyboard Maestro",
+    "link": "https://maggieappleton.com/keyboard-maestro/",
+    "description": "How to write macros without touching the terminal",
+    "content": "How to write macros without touching the terminal",
+    "author": "Maggie Appleton",
+    "publishedDate": "2021-08-19T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/keyboard-maestro/"
+  },
+  {
+    "title": "The Cultural Anthropology of React",
+    "link": "https://maggieappleton.com/anthropology-react/",
+    "description": "An anthropological look at the cultural norms of the React community",
+    "content": "An anthropological look at the cultural norms of the React community",
+    "author": "Maggie Appleton",
+    "publishedDate": "2021-08-01T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/anthropology-react/"
+  },
+  {
+    "title": "August 2021",
+    "link": "https://maggieappleton.com/now-2021-08/",
+    "description": "",
+    "content": "<p>With lockdown easing in London I've spent most of summer outside throwing tennis balls around in the park, rather than sitting in front of screens writing words. It's been a good break, but I've missed researching. The British winter will descend again soon and I'll be back inside tending to the digital garden.</p>\n<p><a href=\"https://overreacted.io/\">Dan Abramov</a> and I finally launched <a href=\"https://justjavascript.com/\">Just JavaScript</a> after 2 years of work. It's an interactive book that teaches JavaScript with a specific focus on mental models. I created the diagrams and animations that help communicate the core concepts. We created it with the support of the egghead team who took care of logistics like email promotion, web infrastructure, and customer support.</p>\n<p>I've become enamoured with <a href=\"https://en.wikipedia.org/wiki/Visual_programming_language\">Visual Programming</a> and <a href=\"https://en.wikipedia.org/wiki/End-user_development\">End-user Programming</a> over the last 6 months. The <a href=\"https://futureofcoding.org/\">Future of Coding</a> community and <a href=\"https://subconscious.substack.com/\">Gordon Brandon</a>'s newsletter have been particularly valuable hubs of insight.</p>\n<p>Chatted with a few podcast folks;</p>\n<ol>\n<li>Adam Wiggins and Mark McGranaghan on <a href=\"https://museapp.com/podcast/\">Metamuse</a> about visual programming.</li>\n<li>Scott Francis and Evan Payne on <a href=\"https://frontendheroes.transistor.fm/\">Frontend Heroes</a> about a little bit of everything</li>\n</ol>\n<p>Currently preparing a talk for two conferences in October; <a href=\"https://reactlive.nl/\">React Live Conference</a> in Amsterdam and <a href=\"https://reactadvanced.com/\">React Advanced</a> here in London. On various ways to visualise React, why visual representations work so well, the pros / cons / wicked historical problems of adding graphical and spatial affordances to programming interfaces, and why we should keep trying despite the challenges.</p>\n",
+    "author": "Maggie Appleton",
+    "publishedDate": "2021-08-01T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/now-2021-08/"
+  },
+  {
+    "title": "Tools for Thought as Cultural Practices, not Computational Objects",
+    "link": "https://maggieappleton.com/tools-for-thought/",
+    "description": "On seeing tools for thought through a historical and anthropological lens",
+    "content": "On seeing tools for thought through a historical and anthropological lens",
+    "author": "Maggie Appleton",
+    "publishedDate": "2021-07-29T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/tools-for-thought/"
+  },
+  {
+    "title": "Paleolithic Nostalgia",
+    "link": "https://maggieappleton.com/paleolithic-nostalgia/",
+    "description": "Longing for the paleolithic past in the Anthropocene",
+    "content": "Longing for the paleolithic past in the Anthropocene",
+    "author": "Maggie Appleton",
+    "publishedDate": "2021-06-20T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/paleolithic-nostalgia/"
+  },
+  {
+    "title": "Natureculture, Moral Purity, and Cultural Boundaries",
+    "link": "https://maggieappleton.com/natureculture/",
+    "description": "Why there is nothing natural about the idea of 'nature'",
+    "content": "Why there is nothing natural about the idea of 'nature'",
+    "author": "Maggie Appleton",
+    "publishedDate": "2021-05-18T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/natureculture/"
+  },
+  {
+    "title": "The Linear Oppression of Note-taking Apps",
+    "link": "https://maggieappleton.com/note-oppression/",
+    "description": "What we lose when our digital notes remove the freedom to move",
+    "content": "What we lose when our digital notes remove the freedom to move",
+    "author": "Maggie Appleton",
+    "publishedDate": "2021-05-07T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/note-oppression/"
+  },
+  {
+    "title": "Digital Gardening for Non-Technical Folks",
+    "link": "https://maggieappleton.com/nontechnical-gardening/",
+    "description": "How to build a digital garden without touching code",
+    "content": "How to build a digital garden without touching code",
+    "author": "Maggie Appleton",
+    "publishedDate": "2021-04-26T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/nontechnical-gardening/"
+  },
+  {
+    "title": "The Echo & Narcissus Writing Club",
+    "link": "https://maggieappleton.com/echo-narcissus/",
+    "description": "A Hyperlink Academy writing club where we mimic the work of others",
+    "content": "A Hyperlink Academy writing club where we mimic the work of others",
+    "author": "Maggie Appleton",
+    "publishedDate": "2021-04-09T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/echo-narcissus/"
+  },
+  {
+    "title": "Pink, Soft, Glittering Developers",
+    "link": "https://maggieappleton.com/glitter-devs/",
+    "description": "A collection of observations on the rise of soft, sparkly, baby pink aesthetics among developers",
+    "content": "A collection of observations on the rise of soft, sparkly, baby pink aesthetics among developers",
+    "author": "Maggie Appleton",
+    "publishedDate": "2021-03-13T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/glitter-devs/"
+  },
+  {
+    "title": "Fetishism & Mechanical Keyboards",
+    "link": "https://maggieappleton.com/keyboard-fetishism/",
+    "description": "Developer self-expression through coloured switches, keystroke actuation, and LED light displays",
+    "content": "Developer self-expression through coloured switches, keystroke actuation, and LED light displays",
+    "author": "Maggie Appleton",
+    "publishedDate": "2021-02-19T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/keyboard-fetishism/"
+  },
+  {
+    "title": "Making Programming Visual, Spatial, and Learnable",
+    "link": "https://maggieappleton.com/learnable-programming/",
+    "description": "What's wrong with linear, static programming mediums and how might we improve them?",
+    "content": "What's wrong with linear, static programming mediums and how might we improve them?",
+    "author": "Maggie Appleton",
+    "publishedDate": "2021-01-12T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/learnable-programming/"
+  },
+  {
+    "title": "Transclusion and Transcopyright Dreams",
+    "link": "https://maggieappleton.com/transcopyright-dreams/",
+    "description": "The lost permissioning and copyright system of the Web",
+    "content": "The lost permissioning and copyright system of the Web",
+    "author": "Maggie Appleton",
+    "publishedDate": "2021-01-02T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/transcopyright-dreams/"
+  },
+  {
+    "title": "Organic, Local, Artisan Data Storage",
+    "link": "https://maggieappleton.com/artisan-data/",
+    "description": "Data is currently dislocated – our narratives and metaphors around it try to convince us it is immaterial",
+    "content": "Data is currently dislocated – our narratives and metaphors around it try to convince us it is immaterial",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-12-28T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/artisan-data/"
+  },
+  {
+    "title": "Positioning Elements & Scrollytelling in CSS",
+    "link": "https://maggieappleton.com/css-position/",
+    "description": "Notes on how to use the position property in CSS to make scrollytelling stories",
+    "content": "Notes on how to use the position property in CSS to make scrollytelling stories",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-12-26T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/css-position/"
+  },
+  {
+    "title": "Painting Roam Research with Custom CSS",
+    "link": "https://maggieappleton.com/paintingroam/",
+    "description": "How to customise Roam Research with your own CSS themes",
+    "content": "How to customise Roam Research with your own CSS themes",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-12-15T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/paintingroam/"
+  },
+  {
+    "title": "A Digital Anthropology Reading List",
+    "link": "https://maggieappleton.com/digital-anth-books/",
+    "description": "A few favourite books from the field of digital anthropology",
+    "content": "A few favourite books from the field of digital anthropology",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-11-18T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/digital-anth-books/"
+  },
+  {
+    "title": "The Eponymous Laws of Programming",
+    "link": "https://maggieappleton.com/eponymous-laws/",
+    "description": "A collection of laws named for specific people in the field of programming",
+    "content": "A collection of laws named for specific people in the field of programming",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-11-16T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/eponymous-laws/"
+  },
+  {
+    "title": "A History of Cyborgs",
+    "link": "https://maggieappleton.com/cyborg-history/",
+    "description": "Notes on the history of cyborgs and why the idea still holds historical weight in Western narratives",
+    "content": "Notes on the history of cyborgs and why the idea still holds historical weight in Western narratives",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-11-01T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/cyborg-history/"
+  },
+  {
+    "title": "Neologisms",
+    "link": "https://maggieappleton.com/neologisms/",
+    "description": "A collection of interesting words that have recently been coined",
+    "content": "A collection of interesting words that have recently been coined",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-11-01T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/neologisms/"
+  },
+  {
+    "title": "A Brief Introduction to Digital Anthropology",
+    "link": "https://maggieappleton.com/digital-anthropology/",
+    "description": "A discipline at the intersection of cultural anthropology and binary logic",
+    "content": "A discipline at the intersection of cultural anthropology and binary logic",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-10-03T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/digital-anthropology/"
+  },
+  {
+    "title": "GreenSock Animations with React Hooks",
+    "link": "https://maggieappleton.com/greensock-react/",
+    "description": "How to use the Greensock animation library inside React using React hooks",
+    "content": "How to use the Greensock animation library inside React using React hooks",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-09-27T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/greensock-react/"
+  },
+  {
+    "title": "Tools for Thought as Cultural Practices, not Computational Objects",
+    "link": "https://maggieappleton.com/tools-thought-talk/",
+    "description": "On seeing tools for thought through a historical and anthropological lens",
+    "content": "On seeing tools for thought through a historical and anthropological lens",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-09-16T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/tools-thought-talk/"
+  },
+  {
+    "title": "The Bare Essentials of Greensock",
+    "link": "https://maggieappleton.com/greensock-essentials/",
+    "description": "Notes on the basics of the Greensock animation llibrary",
+    "content": "Notes on the basics of the Greensock animation llibrary",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-09-08T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/greensock-essentials/"
+  },
+  {
+    "title": "September 2020",
+    "link": "https://maggieappleton.com/now-2020-09/",
+    "description": "",
+    "content": "<p>Digging into the work of <a href=\"https://en.wikipedia.org/wiki/Barbara_Tversky\">Barbara Tversky</a> and reading the literature around <a href=\"https://en.wikipedia.org/wiki/Embodied_cognition\">embodied cognition</a>. I've been a long time fan of <a href=\"https://en.wikipedia.org/wiki/George_Lakoff\">George Lakoff</a> so much of it us familiar. Tverksy's new book <a href=\"/mind-in-motion\">Mind in Motion</a> builds off many of the same themes.</p>\n<p>Delaying a part-time Masters degree in <a href=\"https://www.ucl.ac.uk/anthropology/study/graduate-taught/digital-anthropology-msc\">Digital Anthropology</a> at UCL until next year when we'll hopefully be less Covid-y</p>\n<p>Reading <a href=\"/working-in-public\">Working in Public</a> by Nadia Eghbal</p>\n<p>Exploring the connections between technology and magic through the writings of <a href=\"https://en.wikipedia.org/wiki/Alfred_Gell\">Alfred Gell</a>. Specifically enjoyed the paper <a href=\"http://www.xenopraxis.net/readings/gell_technologyenchantment.pdf\">The Technology of Enchantment and the Enchantment of Technology</a></p>\n<p>Playing <a href=\"http://situationlab.org/project/the-thing-from-the-future/\">Thing From the Future</a> – A game that challenges players to collaboratively and competitively describe objects from a range of alternative futures.</p>\n",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-09-01T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/now-2020-09/"
+  },
+  {
+    "title": "Illustrating Gatsby's Key Concepts",
+    "link": "https://maggieappleton.com/illustrated-gatsby/",
+    "description": "Illustrated notes on the key concepts of how Gatsby.js works",
+    "content": "Illustrated notes on the key concepts of how Gatsby.js works",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-08-20T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/illustrated-gatsby/"
+  },
+  {
+    "title": "Why You Own an iPad and Still Can't Draw",
+    "link": "https://maggieappleton.com/still-cant-draw/",
+    "description": "The failure of drawing materials without mediums and meat",
+    "content": "The failure of drawing materials without mediums and meat",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-08-18T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/still-cant-draw/"
+  },
+  {
+    "title": "Problematic Proteins",
+    "link": "https://maggieappleton.com/problematic-proteins/",
+    "description": "How to offend everyone with boundary-crossing steak and nuggets",
+    "content": "How to offend everyone with boundary-crossing steak and nuggets",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-08-08T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/problematic-proteins/"
+  },
+  {
+    "title": "New Harvest & Illustrating the Cultivated Meat Podcast",
+    "link": "https://maggieappleton.com/newharvest-podcast/",
+    "description": "Illustrations made for a set of episodes of the Cultivated Meat podcast",
+    "content": "Illustrations made for a set of episodes of the Cultivated Meat podcast",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-08-04T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/newharvest-podcast/"
+  },
+  {
+    "title": "The Gift Economy",
+    "link": "https://maggieappleton.com/gift-economy/",
+    "description": "Illustrated notes on the idea of Gift Economies and cultural historys of economic exchange",
+    "content": "Illustrated notes on the idea of Gift Economies and cultural historys of economic exchange",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-08-03T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/gift-economy/"
+  },
+  {
+    "title": "Synecdoche: Drawing the Part for the Whole",
+    "link": "https://maggieappleton.com/synecdoche/",
+    "description": "Notes on the metaphorical varieties of synecdoche and metonymy",
+    "content": "Notes on the metaphorical varieties of synecdoche and metonymy",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-07-28T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/synecdoche/"
+  },
+  {
+    "title": "A Meta-Tour of This Site",
+    "link": "https://maggieappleton.com/metatour/",
+    "description": "A video tour through how I build the old version of this site",
+    "content": "A video tour through how I build the old version of this site",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-07-22T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/metatour/"
+  },
+  {
+    "title": "Douglas, Dirt, and Matter Out of Place",
+    "link": "https://maggieappleton.com/dirt/",
+    "description": "Mary Douglas defined dirt as matter out of place – the crossing of boundaries",
+    "content": "Mary Douglas defined dirt as matter out of place – the crossing of boundaries",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-07-21T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/dirt/"
+  },
+  {
+    "title": "The Pattern Language of Project Xanadu",
+    "link": "https://maggieappleton.com/xanadu-patterns/",
+    "description": "Project Xanadu as a pattern language, rather than a failed software project",
+    "content": "Project Xanadu as a pattern language, rather than a failed software project",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-07-10T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/xanadu-patterns/"
+  },
+  {
+    "title": "Growing the Evergreens",
+    "link": "https://maggieappleton.com/evergreens/",
+    "description": "Illustrated notes on the concept of 'Evergreen notes' and how to write them",
+    "content": "Illustrated notes on the concept of 'Evergreen notes' and how to write them",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-06-28T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/evergreens/"
+  },
+  {
+    "title": "The Knowledge Hydrant",
+    "link": "https://maggieappleton.com/knowledge-hydrant/",
+    "description": "Illustrated notes on the Knowledge Hydrant guide to collaborative learning",
+    "content": "Illustrated notes on the Knowledge Hydrant guide to collaborative learning",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-06-28T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/knowledge-hydrant/"
+  },
+  {
+    "title": "Frequently Asked Questions",
+    "link": "https://maggieappleton.com/faq/",
+    "description": "Questions I am often asked to answer",
+    "content": "Questions I am often asked to answer",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-06-27T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/faq/"
+  },
+  {
+    "title": "A Naïve Exploration of Computer-Supported Collaborative Learning",
+    "link": "https://maggieappleton.com/cscl/",
+    "description": "Notes on the academic field of CSCL and major papers in the discipline",
+    "content": "Notes on the academic field of CSCL and major papers in the discipline",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-06-26T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/cscl/"
+  },
+  {
+    "title": "Silent Synchronous Reading Sessions",
+    "link": "https://maggieappleton.com/silentsessions/",
+    "description": "Notes on how to run silent meetings and reading sessions",
+    "content": "Notes on how to run silent meetings and reading sessions",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-06-19T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/silentsessions/"
+  },
+  {
+    "title": "What the Fork is React Suspense?",
+    "link": "https://maggieappleton.com/reactsuspense/",
+    "description": "Illustrated notes on how React suspense works",
+    "content": "Illustrated notes on how React suspense works",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-06-16T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/reactsuspense/"
+  },
+  {
+    "title": "Visually Workshopping the AWS Cloud",
+    "link": "https://maggieappleton.com/visual-aws/",
+    "description": "Some insights into how I collaborative with experts to create illustrated notes on technical topics",
+    "content": "Some insights into how I collaborative with experts to create illustrated notes on technical topics",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-06-16T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/visual-aws/"
+  },
+  {
+    "title": "Are Data Unions the Future of Data?",
+    "link": "https://maggieappleton.com/data-unions/",
+    "description": "Illustrated notes on how data unions work and what problems they might solve",
+    "content": "Illustrated notes on how data unions work and what problems they might solve",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-06-15T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/data-unions/"
+  },
+  {
+    "title": "A Brief History & Ethos of the Digital Garden",
+    "link": "https://maggieappleton.com/garden-history/",
+    "description": "A newly revived philosophy for publishing personal knowledge on the web",
+    "content": "A newly revived philosophy for publishing personal knowledge on the web",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-06-10T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/garden-history/"
+  },
+  {
+    "title": "Pattern Languages in Programming and Interface Design",
+    "link": "https://maggieappleton.com/pattern-languages/",
+    "description": "Notes on pattern languages and Christopher Alexander's legacy on software programming",
+    "content": "Notes on pattern languages and Christopher Alexander's legacy on software programming",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-06-03T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/pattern-languages/"
+  },
+  {
+    "title": "A Metaphorical Reading Collection",
+    "link": "https://maggieappleton.com/metaphor-books/",
+    "description": "A collection of my favourite books on conceptual metaphor theory",
+    "content": "A collection of my favourite books on conceptual metaphor theory",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-06-01T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/metaphor-books/"
+  },
+  {
+    "title": "Tending Evergreen Notes in Roam Research",
+    "link": "https://maggieappleton.com/roam-garden/",
+    "description": "A walkthrough of how I manage and tend Evergreen notes in Roam",
+    "content": "A walkthrough of how I manage and tend Evergreen notes in Roam",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-05-31T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/roam-garden/"
+  },
+  {
+    "title": "Fixing Common Git Mistakes",
+    "link": "https://maggieappleton.com/git-mistakes/",
+    "description": "Illustrated notes on common mistakes people make in Git, and how to fix them",
+    "content": "Illustrated notes on common mistakes people make in Git, and how to fix them",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-05-21T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/git-mistakes/"
+  },
+  {
+    "title": "What App is That?",
+    "link": "https://maggieappleton.com/apps/",
+    "description": "A guide to the apps and tools I use to create illustrations",
+    "content": "A guide to the apps and tools I use to create illustrations",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-05-20T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/apps/"
+  },
+  {
+    "title": "Tracking Humanity",
+    "link": "https://maggieappleton.com/tracking-humanity/",
+    "description": "The introduction to my thesis on the Quantified Self movement and the culture of self-tracking",
+    "content": "The introduction to my thesis on the Quantified Self movement and the culture of self-tracking",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-05-12T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/tracking-humanity/"
+  },
+  {
+    "title": "A Short History of Bi-Directional Links",
+    "link": "https://maggieappleton.com/bidirectionals/",
+    "description": "Seventy years ago we dreamed up links that would allow us to create two-way, contextual conversations. Why don't we use them on the web?",
+    "content": "Seventy years ago we dreamed up links that would allow us to create two-way, contextual conversations. Why don't we use them on the web?",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-05-04T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/bidirectionals/"
+  },
+  {
+    "title": "The Dark Forest and the Cozy Web",
+    "link": "https://maggieappleton.com/cozy-web/",
+    "description": "An illustrated diagram exposing the inner layers of the dark and cozy web",
+    "content": "An illustrated diagram exposing the inner layers of the dark and cozy web",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-05-02T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/cozy-web/"
+  },
+  {
+    "title": "Drawing the Invisible: React Explained in Five Visual Metaphors",
+    "link": "https://maggieappleton.com/reactpotato/",
+    "description": "Explaining React through visual metaphors",
+    "content": "Explaining React through visual metaphors",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-05-01T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/reactpotato/"
+  },
+  {
+    "title": "A Chat with Henry Zhu on OSS & Gift Economies",
+    "link": "https://maggieappleton.com/maintainers/",
+    "description": "Notes from my podcast episode Open Source and Gift Economies on Maintainers Anonymous",
+    "content": "Notes from my podcast episode Open Source and Gift Economies on Maintainers Anonymous",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-04-30T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/maintainers/"
+  },
+  {
+    "title": "Building a Second Brain: The Illustrated Notes",
+    "link": "https://maggieappleton.com/basb/",
+    "description": "Illustrated notes on the Building A Second Brain course",
+    "content": "Illustrated notes on the Building A Second Brain course",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-04-16T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/basb/"
+  },
+  {
+    "title": "How to Become a Neo-Cartesian Cyborg",
+    "link": "https://maggieappleton.com/neocyborgs/",
+    "description": "A lightening talk on second brains and cyborg embodiment",
+    "content": "A lightening talk on second brains and cyborg embodiment",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-03-01T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/neocyborgs/"
+  },
+  {
+    "title": "Defend Your Cookies with Essential Web Security Tactics",
+    "link": "https://maggieappleton.com/websecurity/",
+    "description": "Illustrated notes on the essentials of web security",
+    "content": "Illustrated notes on the essentials of web security",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-02-08T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/websecurity/"
+  },
+  {
+    "title": "How to Draw Invisible Programming Concepts: Part I",
+    "link": "https://maggieappleton.com/drawinginvisibles1/",
+    "description": "A case study showing how I make illustrations for abstract programming concepts",
+    "content": "A case study showing how I make illustrations for abstract programming concepts",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-01-24T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/drawinginvisibles1/"
+  },
+  {
+    "title": "What the Fork is xState?",
+    "link": "https://maggieappleton.com/xstate/",
+    "description": "Illustrated notes on how to build state machines with the xState library",
+    "content": "Illustrated notes on how to build state machines with the xState library",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-01-22T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/xstate/"
+  },
+  {
+    "title": "A Journey into Vue-Router",
+    "link": "https://maggieappleton.com/vuerouter/",
+    "description": "Illustrated notes on how routing works in Vue.js",
+    "content": "Illustrated notes on how routing works in Vue.js",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-01-16T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/vuerouter/"
+  },
+  {
+    "title": "What the Fork is Rust?",
+    "link": "https://maggieappleton.com/wtf-rust/",
+    "description": "Illustrated notes on the core concepts in Rust",
+    "content": "Illustrated notes on the core concepts in Rust",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-01-10T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/wtf-rust/"
+  },
+  {
+    "title": "The Art and Craft of Gatsby Themes",
+    "link": "https://maggieappleton.com/building-gatsby-themes/",
+    "description": "Illustrated notes on building Gatsby themes",
+    "content": "Illustrated notes on building Gatsby themes",
+    "author": "Maggie Appleton",
+    "publishedDate": "2020-01-01T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/building-gatsby-themes/"
+  },
+  {
+    "title": "JavaScript Bits You Skipped the First Time Around",
+    "link": "https://maggieappleton.com/advancedjs/",
+    "description": "Illustrated notes on advanced but fundamental topics in JavaScript",
+    "content": "Illustrated notes on advanced but fundamental topics in JavaScript",
+    "author": "Maggie Appleton",
+    "publishedDate": "2019-12-28T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/advancedjs/"
+  },
+  {
+    "title": "Meat Planet: The Illustrated Notes",
+    "link": "https://maggieappleton.com/meat-planet/",
+    "description": "Visualising the cultural narratives around cultured meat",
+    "content": "Visualising the cultural narratives around cultured meat",
+    "author": "Maggie Appleton",
+    "publishedDate": "2019-12-28T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/meat-planet/"
+  },
+  {
+    "title": "Building Custom React Hooks",
+    "link": "https://maggieappleton.com/customhooks/",
+    "description": "Illustrated notes on building custom React hooks",
+    "content": "Illustrated notes on building custom React hooks",
+    "author": "Maggie Appleton",
+    "publishedDate": "2019-11-02T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/customhooks/"
+  },
+  {
+    "title": "Immutable Data with Immer and Personal Assistant Bots",
+    "link": "https://maggieappleton.com/immer/",
+    "description": "Illustrated notes on how work with immutable data in the Immer state library",
+    "content": "Illustrated notes on how work with immutable data in the Immer state library",
+    "author": "Maggie Appleton",
+    "publishedDate": "2019-08-10T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/immer/"
+  },
+  {
+    "title": "Speaking the GraphQL Query Language",
+    "link": "https://maggieappleton.com/graphql/",
+    "description": "Illustrated notes on the basics of the GraphQL query language",
+    "content": "Illustrated notes on the basics of the GraphQL query language",
+    "author": "Maggie Appleton",
+    "publishedDate": "2019-07-30T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/graphql/"
+  },
+  {
+    "title": "The Best Illustration Books and Courses",
+    "link": "https://maggieappleton.com/illustration-resources/",
+    "description": "My favourite resources for learning to draw and developing your visual thinking skills",
+    "content": "My favourite resources for learning to draw and developing your visual thinking skills",
+    "author": "Maggie Appleton",
+    "publishedDate": "2019-07-06T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/illustration-resources/"
+  },
+  {
+    "title": "A Fresh Serving of JavaScript ES2019",
+    "link": "https://maggieappleton.com/es2019/",
+    "description": "Illustrated notes on the new language changes in JavaScript ES2019",
+    "content": "Illustrated notes on the new language changes in JavaScript ES2019",
+    "author": "Maggie Appleton",
+    "publishedDate": "2019-06-23T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/es2019/"
+  },
+  {
+    "title": "The JAMStack, Gatsby & Contentful",
+    "link": "https://maggieappleton.com/contentful-gatsby/",
+    "description": "Illustrated notes on the JAMstack, Gatsby & Contentful",
+    "content": "Illustrated notes on the JAMstack, Gatsby & Contentful",
+    "author": "Maggie Appleton",
+    "publishedDate": "2019-06-01T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/contentful-gatsby/"
+  },
+  {
+    "title": "Instachatting with Vue & Socket.io",
+    "link": "https://maggieappleton.com/vuesocket/",
+    "description": "Illustrated notes on how to implement web sockets with Vue.js and Socket.io",
+    "content": "Illustrated notes on how to implement web sockets with Vue.js and Socket.io",
+    "author": "Maggie Appleton",
+    "publishedDate": "2019-05-20T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/vuesocket/"
+  },
+  {
+    "title": "Building VR Apps with React360",
+    "link": "https://maggieappleton.com/react360/",
+    "description": "Illustrated notes on building VR web apps with React360",
+    "content": "Illustrated notes on building VR web apps with React360",
+    "author": "Maggie Appleton",
+    "publishedDate": "2019-05-14T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/react360/"
+  },
+  {
+    "title": "Testing Apps with Cypress",
+    "link": "https://maggieappleton.com/cypress/",
+    "description": "Illustrated notes on how to test web apps with Cypress",
+    "content": "Illustrated notes on how to test web apps with Cypress",
+    "author": "Maggie Appleton",
+    "publishedDate": "2019-05-10T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/cypress/"
+  },
+  {
+    "title": "How Are Compilers & Transpilers Different?",
+    "link": "https://maggieappleton.com/compilers/",
+    "description": "Illustrated notes on how compilers and transpilers are different",
+    "content": "Illustrated notes on how compilers and transpilers are different",
+    "author": "Maggie Appleton",
+    "publishedDate": "2019-05-01T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/compilers/"
+  },
+  {
+    "title": "Meet the Robowaiter APIs Serving Us Data",
+    "link": "https://maggieappleton.com/api/",
+    "description": "Everything you need to know about what API's are and how they work",
+    "content": "Everything you need to know about what API's are and how they work",
+    "author": "Maggie Appleton",
+    "publishedDate": "2019-04-10T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/api/"
+  },
+  {
+    "title": "A Shelfish Starter Guide to Databases",
+    "link": "https://maggieappleton.com/databases/",
+    "description": "The absolute minimum you need to know about data storage",
+    "content": "The absolute minimum you need to know about data storage",
+    "author": "Maggie Appleton",
+    "publishedDate": "2019-03-10T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/databases/"
+  },
+  {
+    "title": "A Fruitful Guide to JavaScript's Comparison Operators",
+    "link": "https://maggieappleton.com/fruit-comparison/",
+    "description": "Illustrated notes on how JavaScript's comparison operators work",
+    "content": "Illustrated notes on how JavaScript's comparison operators work",
+    "author": "Maggie Appleton",
+    "publishedDate": "2019-02-14T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/fruit-comparison/"
+  },
+  {
+    "title": "What the Fork is Babel?",
+    "link": "https://maggieappleton.com/babel/",
+    "description": "Illustrated notes on how Babel works",
+    "content": "Illustrated notes on how Babel works",
+    "author": "Maggie Appleton",
+    "publishedDate": "2019-02-01T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/babel/"
+  },
+  {
+    "title": "JSX is a Lovechild",
+    "link": "https://maggieappleton.com/jsx/",
+    "description": "Illustrated notes on how JSX in React works",
+    "content": "Illustrated notes on how JSX in React works",
+    "author": "Maggie Appleton",
+    "publishedDate": "2019-01-20T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/jsx/"
+  },
+  {
+    "title": "What the Fork is the React Virtual DOM",
+    "link": "https://maggieappleton.com/react-vdom/",
+    "description": "Illustrated notes on how the React virtual DOM works",
+    "content": "Illustrated notes on how the React virtual DOM works",
+    "author": "Maggie Appleton",
+    "publishedDate": "2019-01-20T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/react-vdom/"
+  },
+  {
+    "title": "JavaScript's ...spread Operator",
+    "link": "https://maggieappleton.com/spread/",
+    "description": "Illustrated notes on how JavaScript's spread operator works",
+    "content": "Illustrated notes on how JavaScript's spread operator works",
+    "author": "Maggie Appleton",
+    "publishedDate": "2019-01-20T00:00:00.000Z",
+    "source": {
+      "name": "Maggie Appleton",
+      "category": "ai-design",
+      "url": "https://maggieappleton.com/rss.xml"
+    },
+    "categories": [],
+    "image": "",
+    "guid": "https://maggieappleton.com/spread/"
+  }
+]

@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI × Design Weekly</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #e8eaed;
+            background: #0a0e14;
+            margin: 0;
+        }
+        .container {
+            display: flex;
+            min-height: 100vh;
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #0f1419;
+        }
+        .sidebar {
+            width: 280px;
+            background: #0a0e14;
+            color: #e8eaed;
+            padding: 40px 24px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            border-right: 1px solid #1e2530;
+        }
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #1e2530;
+            border-radius: 3px;
+        }
+        .logo {
+            margin-bottom: 40px;
+        }
+        .logo h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+        .logo p {
+            font-size: 13px;
+            color: #8b92a0;
+            font-weight: 400;
+        }
+        .filter-section {
+            margin-bottom: 32px;
+        }
+        .filter-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #5a6270;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+        .filter-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            margin-bottom: 4px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: transparent;
+            border: 1px solid transparent;
+        }
+        .filter-item:hover {
+            background: #1a1f2b;
+            border-color: #2a3140;
+        }
+        .filter-item.active {
+            background: #1a1f2b;
+            border-color: #ff6b35;
+        }
+        .filter-label {
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #e8eaed;
+            font-weight: 500;
+        }
+        .filter-count {
+            font-size: 12px;
+            background: #1e2530;
+            color: #8b92a0;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+        .filter-item.active .filter-count {
+            background: #ff6b35;
+            color: #ffffff;
+        }
+        .stats-mini {
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid #1e2530;
+        }
+        .stat-mini {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 13px;
+            color: #8b92a0;
+        }
+        .stat-mini-value {
+            font-weight: 600;
+            color: #e8eaed;
+        }
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            background: #0f1419;
+        }
+        .header {
+            background: #0a0e14;
+            color: #ffffff;
+            padding: 60px 48px 40px;
+            border-bottom: 1px solid #1e2530;
+        }
+        .header h2 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+        .header p {
+            font-size: 16px;
+            color: #8b92a0;
+            font-weight: 400;
+        }
+        .date-range {
+            background: #0a0e14;
+            padding: 16px 48px;
+            font-size: 13px;
+            color: #5a6270;
+            border-bottom: 1px solid #1e2530;
+        }
+        .content {
+            padding: 40px 48px;
+            background: #0f1419;
+        }
+        .category-section {
+            margin-bottom: 56px;
+        }
+        .category-section.hidden {
+            display: none !important;
+        }
+        .category-section:target {
+            scroll-margin-top: 20px;
+        }
+        .category-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #1e2530;
+        }
+        .category-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+        .article-card {
+            background: #1a1f2b;
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 16px;
+            transition: all 0.2s ease;
+            border: 1px solid #1e2530;
+        }
+        .article-card:hover {
+            border-color: #2a3140;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        }
+        .article-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 12px;
+            line-height: 1.5;
+            letter-spacing: -0.3px;
+        }
+        .article-title a {
+            color: #ffffff;
+            text-decoration: none;
+        }
+        .article-title a:hover {
+            color: #ff6b35;
+        }
+        .article-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: #5a6270;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+        .article-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .article-description {
+            color: #8b92a0;
+            margin-bottom: 18px;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+        .article-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .relevance-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+        .relevance-high {
+            background: rgba(52, 211, 153, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(52, 211, 153, 0.3);
+        }
+        .relevance-medium {
+            background: rgba(251, 191, 36, 0.15);
+            color: #fbbf24;
+            border: 1px solid rgba(251, 191, 36, 0.3);
+        }
+        .read-more {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #ff6b35;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            border: 1px solid #ff6b35;
+        }
+        .read-more:hover {
+            background: #ff8555;
+            border-color: #ff8555;
+            transform: translateY(-1px);
+        }
+        @media (max-width: 968px) {
+            .container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                border-right: none;
+                border-bottom: 1px solid #1e2530;
+            }
+            .header {
+                padding: 40px 24px 30px;
+            }
+            .header h2 {
+                font-size: 32px;
+            }
+            .content {
+                padding: 24px;
+            }
+            .date-range {
+                padding: 12px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo">
+                <h1>AI × Design</h1>
+                <p>Weekly Digest</p>
+            </div>
+            
+            <div class="filter-section">
+                <div class="filter-title">Categories</div>
+                <div class="filter-item active" onclick="showAll(this)">
+                    <span class="filter-label">📋 All Articles</span>
+                    <span class="filter-count">43</span>
+                </div>
+                
+        <div class="filter-item" onclick="filterCategory('workflows', this)">
+            <span class="filter-label">🔧 Design Workflows</span>
+            <span class="filter-count">7</span>
+        </div>
+      
+        <div class="filter-item" onclick="filterCategory('ai-tools', this)">
+            <span class="filter-label">🎨 AI Tools for Designers</span>
+            <span class="filter-count">2</span>
+        </div>
+      
+        <div class="filter-item" onclick="filterCategory('ux-implications', this)">
+            <span class="filter-label">👥 UX Implications</span>
+            <span class="filter-count">6</span>
+        </div>
+      
+        <div class="filter-item" onclick="filterCategory('industry-news', this)">
+            <span class="filter-label">📰 Industry News</span>
+            <span class="filter-count">19</span>
+        </div>
+      
+        <div class="filter-item" onclick="filterCategory('research', this)">
+            <span class="filter-label">🔬 Research & Insights</span>
+            <span class="filter-count">6</span>
+        </div>
+      
+        <div class="filter-item" onclick="filterCategory('product-design', this)">
+            <span class="filter-label">🏗️ Product Design</span>
+            <span class="filter-count">2</span>
+        </div>
+      
+        <div class="filter-item" onclick="filterCategory('case-studies', this)">
+            <span class="filter-label">💡 Case Studies</span>
+            <span class="filter-count">1</span>
+        </div>
+      
+            </div>
+            
+            <div class="stats-mini">
+                <div class="stat-mini">
+                    <span>Period</span>
+                    <span class="stat-mini-value">May 1 - May 8</span>
+                </div>
+                <div class="stat-mini">
+                    <span>Sources</span>
+                    <span class="stat-mini-value">8</span>
+                </div>
+                <div class="stat-mini">
+                    <span>Avg Relevance</span>
+                    <span class="stat-mini-value">87%</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="header">
+                <h2>AI × Design Weekly</h2>
+                <p>Stay updated on AI developments relevant to design work</p>
+            </div>
+            
+            <div class="date-range">
+                📅 May 1, 2026 - May 8, 2026
+            </div>
+            
+            <div class="content">
+                
+        <div class="category-section" id="workflows">
+            <div class="category-header">
+                <div class="category-title">🔧 Design Workflows</div>
+            </div>
+            
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://uxdesign.cc/how-to-make-claude-code-follow-your-design-system-in-figma-559618cffaa9?source=rss----138adf9c44c---4" target="_blank">How to make Claude Code follow your design system in Figma</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 UX Collective</span>
+                <span>📅 May 8, 2026</span>
+                <span>✍️ Sen Lin</span>
+            </div>
+            <div class="article-description">
+                
+            </div>
+            <div class="article-footer">
+                <a href="https://uxdesign.cc/how-to-make-claude-code-follow-your-design-system-in-figma-559618cffaa9?source=rss----138adf9c44c---4" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://uxdesign.cc/the-prompt-is-not-an-interface-41b77277681d?source=rss----138adf9c44c---4" target="_blank">The prompt is not an interface</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 UX Collective</span>
+                <span>📅 May 8, 2026</span>
+                <span>✍️ Joshua Leigh</span>
+            </div>
+            <div class="article-description">
+                
+            </div>
+            <div class="article-footer">
+                <a href="https://uxdesign.cc/the-prompt-is-not-an-interface-41b77277681d?source=rss----138adf9c44c---4" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://uxdesign.cc/the-psychological-fine-print-of-ai-fe419edcff73?source=rss----138adf9c44c---4" target="_blank">The psychological fine print of AI</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 UX Collective</span>
+                <span>📅 May 5, 2026</span>
+                <span>✍️ Dora Czerna</span>
+            </div>
+            <div class="article-description">
+                
+            </div>
+            <div class="article-footer">
+                <a href="https://uxdesign.cc/the-psychological-fine-print-of-ai-fe419edcff73?source=rss----138adf9c44c---4" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://uxdesign.cc/st-augustine-and-ais-false-promise-4f67c75b3275?source=rss----138adf9c44c---4" target="_blank">St. Augustine and AI’s false promise</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 UX Collective</span>
+                <span>📅 May 5, 2026</span>
+                <span>✍️ Michael Buckley</span>
+            </div>
+            <div class="article-description">
+                
+            </div>
+            <div class="article-footer">
+                <a href="https://uxdesign.cc/st-augustine-and-ais-false-promise-4f67c75b3275?source=rss----138adf9c44c---4" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://openai.com/index/simplex" target="_blank">Simplex rethinks software development with Codex</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 OpenAI Blog</span>
+                <span>📅 May 7, 2026</span>
+                <span>✍️ OpenAI Blog</span>
+            </div>
+            <div class="article-description">
+                Simplex boosts software development with ChatGPT Enterprise and Codex, reducing design, build, and testing time while scaling AI-driven workflows.
+            </div>
+            <div class="article-footer">
+                <a href="https://openai.com/index/simplex" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://techcrunch.com/2026/05/06/snap-says-its-400m-deal-with-perplexity-amicably-ended/" target="_blank">Snap says its $400M deal with Perplexity ‘amicably ended’</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 TechCrunch AI</span>
+                <span>📅 May 7, 2026</span>
+                <span>✍️ Aisha Malik</span>
+            </div>
+            <div class="article-description">
+                The deal, announced last November, would have seen Perplexity&#039;s AI search engine integrated directly into Snapchat.
+            </div>
+            <div class="article-footer">
+                <a href="https://techcrunch.com/2026/05/06/snap-says-its-400m-deal-with-perplexity-amicably-ended/" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://uxdesignweekly.com/issue-586/" target="_blank">Issue 586</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 UX Design Weekly</span>
+                <span>📅 May 4, 2026</span>
+                <span>✍️ Kenny Chen</span>
+            </div>
+            <div class="article-description">
+                Articles Output isn’t designThe hard part of design is rarely generating the form. It is understanding the problem well enough to know what and how something should exist at all. The “Bug-Free” Workforce: How AI Efficiency Is Subtly Disrupting The Read more ›
+            </div>
+            <div class="article-footer">
+                <a href="https://uxdesignweekly.com/issue-586/" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        </div>
+      
+        <div class="category-section" id="ai-tools">
+            <div class="category-header">
+                <div class="category-title">🎨 AI Tools for Designers</div>
+            </div>
+            
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://uxdesign.cc/designing-data-intensive-applications-advice-for-interaction-designers-d87ec435cb8b?source=rss----138adf9c44c---4" target="_blank">Designing data-intensive applications — advice for interaction designers</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 UX Collective</span>
+                <span>📅 May 8, 2026</span>
+                <span>✍️ Thomas Sutton</span>
+            </div>
+            <div class="article-description">
+                
+            </div>
+            <div class="article-footer">
+                <a href="https://uxdesign.cc/designing-data-intensive-applications-advice-for-interaction-designers-d87ec435cb8b?source=rss----138adf9c44c---4" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://uxdesign.cc/we-built-this-now-we-own-it-1f8f1ba7c768?source=rss----138adf9c44c---4" target="_blank">We built this. Now we own it.</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 UX Collective</span>
+                <span>📅 May 7, 2026</span>
+                <span>✍️ Patrizia Bertini</span>
+            </div>
+            <div class="article-description">
+                
+            </div>
+            <div class="article-footer">
+                <a href="https://uxdesign.cc/we-built-this-now-we-own-it-1f8f1ba7c768?source=rss----138adf9c44c---4" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        </div>
+      
+        <div class="category-section" id="ux-implications">
+            <div class="category-header">
+                <div class="category-title">👥 UX Implications</div>
+            </div>
+            
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://uxdesign.cc/users-own-the-present-you-own-the-future-c35e3538f966?source=rss----138adf9c44c---4" target="_blank">Users own the present. You own the future.</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 UX Collective</span>
+                <span>📅 May 8, 2026</span>
+                <span>✍️ Alex Dapunt</span>
+            </div>
+            <div class="article-description">
+                
+            </div>
+            <div class="article-footer">
+                <a href="https://uxdesign.cc/users-own-the-present-you-own-the-future-c35e3538f966?source=rss----138adf9c44c---4" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://uxdesign.cc/the-trick-to-designing-agentic-ai-is-learning-how-to-think-like-a-manager-9945b028aac7?source=rss----138adf9c44c---4" target="_blank">The trick to designing agentic AI is learning how to think like a manager</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 UX Collective</span>
+                <span>📅 May 5, 2026</span>
+                <span>✍️ Kai Wong</span>
+            </div>
+            <div class="article-description">
+                Setting boundaries (and establishing trust) is the ask with agentic projects Continue reading on UX Collective »
+            </div>
+            <div class="article-footer">
+                <a href="https://uxdesign.cc/the-trick-to-designing-agentic-ai-is-learning-how-to-think-like-a-manager-9945b028aac7?source=rss----138adf9c44c---4" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://www.nngroup.com/news/item/job-opening-ux-design-assistant-remote-europe-1/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication" target="_blank">Job Opening: UX Design Assistant (Remote, World-Wide; Europe Based)</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 Nielsen Norman Group</span>
+                <span>📅 May 1, 2026</span>
+                <span>✍️ Nielsen Norman Group</span>
+            </div>
+            <div class="article-description">
+                We’re looking for a talented UX design assistant to join the team. Applications due May 18, 2026.
+            </div>
+            <div class="article-footer">
+                <a href="https://www.nngroup.com/news/item/job-opening-ux-design-assistant-remote-europe-1/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://www.nngroup.com/news/item/job-opening-ux-design-assistant-remote-US-1/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication" target="_blank">Job Opening: UX Design Assistant (Remote, World-Wide; US Based)</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 Nielsen Norman Group</span>
+                <span>📅 May 1, 2026</span>
+                <span>✍️ Nielsen Norman Group</span>
+            </div>
+            <div class="article-description">
+                We’re looking for a talented UX design assistant to join the team. Applications due May 18, 2026.
+            </div>
+            <div class="article-footer">
+                <a href="https://www.nngroup.com/news/item/job-opening-ux-design-assistant-remote-US-1/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://uxdesign.cc/the-first-taste-of-joy-02f81408ac8a?source=rss----138adf9c44c---4" target="_blank">The first taste of Joy</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 UX Collective</span>
+                <span>📅 May 7, 2026</span>
+                <span>✍️ Himanshu Bharadwaj</span>
+            </div>
+            <div class="article-description">
+                How a few fries, a piece of chicken, and a beginner’s mind became my first lesson in Joyful Design. Continue reading on UX Collective »
+            </div>
+            <div class="article-footer">
+                <a href="https://uxdesign.cc/the-first-taste-of-joy-02f81408ac8a?source=rss----138adf9c44c---4" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://uxdesign.cc/why-you-need-to-protect-your-work-more-than-ever-7d0ac5836540?source=rss----138adf9c44c---4" target="_blank">Why you need to protect your work more than ever</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 UX Collective</span>
+                <span>📅 May 6, 2026</span>
+                <span>✍️ Marc Andrew</span>
+            </div>
+            <div class="article-description">
+                The creator’s code is dead. It’s time to replace moral outrage with something more permanent. Continue reading on UX Collective »
+            </div>
+            <div class="article-footer">
+                <a href="https://uxdesign.cc/why-you-need-to-protect-your-work-more-than-ever-7d0ac5836540?source=rss----138adf9c44c---4" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        </div>
+      
+        <div class="category-section" id="industry-news">
+            <div class="category-header">
+                <div class="category-title">📰 Industry News</div>
+            </div>
+            
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://techcrunch.com/2026/05/07/bumble-is-getting-rid-of-the-swipe-ceo-says/" target="_blank">Bumble is getting rid of the swipe, CEO says</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 TechCrunch AI</span>
+                <span>📅 May 8, 2026</span>
+                <span>✍️ Amanda Silberling</span>
+            </div>
+            <div class="article-description">
+                Based on Whitney Wolfe Herd&#039;s past comments about Bumble&#039;s new direction, the company is expected to lean into AI -- Bumble is even working on an AI dating assistant called Bee, and the CEO has made many comments over the years about how AI will be "a supercharger to love and relationships."
+            </div>
+            <div class="article-footer">
+                <a href="https://techcrunch.com/2026/05/07/bumble-is-getting-rid-of-the-swipe-ceo-says/" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://www.technologyreview.com/2026/05/04/1136826/week-one-of-the-musk-v-altman-trial-what-it-was-like-in-the-room/" target="_blank">Week one of the Musk v. Altman trial: What it was like in the room</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 MIT Technology Review AI</span>
+                <span>📅 May 4, 2026</span>
+                <span>✍️ James O'Donnell</span>
+            </div>
+            <div class="article-description">
+                This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Two of the most powerful people in AI—Sam Altman and Elon Musk—began their face-off in court in Oakland, California, last week. Musk is suing OpenAI, alleging that the millions he spent to…
+            </div>
+            <div class="article-footer">
+                <a href="https://www.technologyreview.com/2026/05/04/1136826/week-one-of-the-musk-v-altman-trial-what-it-was-like-in-the-room/" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://www.technologyreview.com/2026/05/01/1136779/cyber-insecurity-in-the-ai-era/" target="_blank">Cyber-Insecurity in the AI Era</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 MIT Technology Review AI</span>
+                <span>📅 May 1, 2026</span>
+                <span>✍️ MIT Technology Review Events</span>
+            </div>
+            <div class="article-description">
+                Cybersecurity was already under strain before AI entered the stack. Now, as AI expands the attack surface and adds new complexity, the limits of legacy approaches are becoming harder to ignore. This session from MIT Technology Review’s EmTech AI conference explores why security must be rethought with AI at its core, not layered on after…
+            </div>
+            <div class="article-footer">
+                <a href="https://www.technologyreview.com/2026/05/01/1136779/cyber-insecurity-in-the-ai-era/" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://openai.com/index/gpt-5-5-instant" target="_blank">GPT-5.5 Instant: smarter, clearer, and more personalized</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 OpenAI Blog</span>
+                <span>📅 May 5, 2026</span>
+                <span>✍️ OpenAI Blog</span>
+            </div>
+            <div class="article-description">
+                GPT-5.5 Instant updates ChatGPT’s default model with smarter, more accurate answers, reduced hallucinations, and improved personalization controls.
+            </div>
+            <div class="article-footer">
+                <a href="https://openai.com/index/gpt-5-5-instant" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://www.lennysnewsletter.com/p/this-week-on-how-i-ai-the-internal" target="_blank">🎙️ This week on How I AI: The internal AI tool that’s transforming how Stripe designs products</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 Lenny's Newsletter</span>
+                <span>📅 May 4, 2026</span>
+                <span>✍️ Lenny Rachitsky</span>
+            </div>
+            <div class="article-description">
+                Your weekly listens from How I AI, part of the Lenny’s Podcast Network
+            </div>
+            <div class="article-footer">
+                <a href="https://www.lennysnewsletter.com/p/this-week-on-how-i-ai-the-internal" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://www.lennysnewsletter.com/p/the-internal-ai-tool-thats-transforming" target="_blank">The internal AI tool that’s transforming how Stripe designs products | Owen Williams</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 Lenny's Newsletter</span>
+                <span>📅 May 4, 2026</span>
+                <span>✍️ Claire Vo</span>
+            </div>
+            <div class="article-description">
+                Watch now | 🎙️ Owen Williams (Stripe) shows how he vibe coded Protodash, the internal tool that turns Stripe’s design system into clickable prototypes in two minutes
+            </div>
+            <div class="article-footer">
+                <a href="https://www.lennysnewsletter.com/p/the-internal-ai-tool-thats-transforming" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://techcrunch.com/2026/05/07/voi-founders-new-ai-startup-pit-has-become-the-latest-rising-star-out-of-stockholm/" target="_blank">Voi founders’ new AI startup Pit has become the latest rising star out of Stockholm</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 TechCrunch AI</span>
+                <span>📅 May 8, 2026</span>
+                <span>✍️ Anna Heim</span>
+            </div>
+            <div class="article-description">
+                AI startup Pit is led by the co-founders of European scooter giant Voi and backed by a16z, which is leading the startup’s $16 million seed round.
+            </div>
+            <div class="article-footer">
+                <a href="https://techcrunch.com/2026/05/07/voi-founders-new-ai-startup-pit-has-become-the-latest-rising-star-out-of-stockholm/" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://www.technologyreview.com/2026/05/01/1136800/musk-v-altman-week-1-musk-says-he-was-duped-warns-ai-could-kill-us-all-and-admits-that-xai-distills-openais-models/" target="_blank">Musk v. Altman week 1: Elon Musk says he was duped, warns AI could kill us all, and admits that xAI distills OpenAI’s models</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 MIT Technology Review AI</span>
+                <span>📅 May 2, 2026</span>
+                <span>✍️ Michelle Kim</span>
+            </div>
+            <div class="article-description">
+                In the first week of the landmark trial between Elon Musk and OpenAI, Musk took the stand in a crisp black suit and tie and argued that OpenAI CEO Sam Altman and president Greg Brockman had deceived him into bankrolling the company. Along the way, he warned that AI could destroy us all and sat through…
+            </div>
+            <div class="article-footer">
+                <a href="https://www.technologyreview.com/2026/05/01/1136800/musk-v-altman-week-1-musk-says-he-was-duped-warns-ai-could-kill-us-all-and-admits-that-xai-distills-openais-models/" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://openai.com/index/testing-ads-in-chatgpt" target="_blank">Testing ads in ChatGPT</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 OpenAI Blog</span>
+                <span>📅 May 7, 2026</span>
+                <span>✍️ OpenAI Blog</span>
+            </div>
+            <div class="article-description">
+                OpenAI begins testing ads in ChatGPT to support free access, with clear labeling, answer independence, strong privacy protections, and user control.
+            </div>
+            <div class="article-footer">
+                <a href="https://openai.com/index/testing-ads-in-chatgpt" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://openai.com/index/mrc-supercomputer-networking" target="_blank">Unlocking large scale AI training networks with MRC (Multipath Reliable Connection)</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 OpenAI Blog</span>
+                <span>📅 May 5, 2026</span>
+                <span>✍️ OpenAI Blog</span>
+            </div>
+            <div class="article-description">
+                OpenAI introduces MRC (Multipath Reliable Connection), a new supercomputer networking protocol released via OCP to improve resilience and performance in large-scale AI training clusters.
+            </div>
+            <div class="article-footer">
+                <a href="https://openai.com/index/mrc-supercomputer-networking" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://openai.com/index/new-ways-to-buy-chatgpt-ads" target="_blank">New ways to buy ChatGPT ads</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 OpenAI Blog</span>
+                <span>📅 May 5, 2026</span>
+                <span>✍️ OpenAI Blog</span>
+            </div>
+            <div class="article-description">
+                OpenAI expands ChatGPT ads with a beta self-serve Ads Manager, CPC bidding, and enhanced measurement tools—built to protect privacy and keep conversations separate from ads.
+            </div>
+            <div class="article-footer">
+                <a href="https://openai.com/index/new-ways-to-buy-chatgpt-ads" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://openai.com/index/delivering-low-latency-voice-ai-at-scale" target="_blank">How OpenAI delivers low-latency voice AI at scale</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 OpenAI Blog</span>
+                <span>📅 May 4, 2026</span>
+                <span>✍️ OpenAI Blog</span>
+            </div>
+            <div class="article-description">
+                How OpenAI rebuilt its WebRTC stack to power real-time Voice AI with low latency, global scale, and seamless conversational turn-taking.
+            </div>
+            <div class="article-footer">
+                <a href="https://openai.com/index/delivering-low-latency-voice-ai-at-scale" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://www.lennysnewsletter.com/p/quests-token-leaderboards-and-a-skills" target="_blank">Quests, token leaderboards, and a skills marketplace: The elite AI adoption playbook | John Kim (Sendbird)</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 Lenny's Newsletter</span>
+                <span>📅 May 6, 2026</span>
+                <span>✍️ Claire Vo</span>
+            </div>
+            <div class="article-description">
+                Watch now | 🎙️Sendbird’s CEO turned AI adoption into a product, including quests, token tiers, and a marketing team that ships live swag stores in a day with zero engineers
+            </div>
+            <div class="article-footer">
+                <a href="https://www.lennysnewsletter.com/p/quests-token-leaderboards-and-a-skills" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://www.lennysnewsletter.com/p/why-saas-freemium-playbooks-dont" target="_blank">Why SaaS freemium playbooks don’t work in AI, and what to do instead</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 Lenny's Newsletter</span>
+                <span>📅 May 5, 2026</span>
+                <span>✍️ Vikas Kansal</span>
+            </div>
+            <div class="article-description">
+                How to build an AI monetization strategy that actually works
+            </div>
+            <div class="article-footer">
+                <a href="https://www.lennysnewsletter.com/p/why-saas-freemium-playbooks-dont" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://www.lennysnewsletter.com/p/why-cultivating-agency-matters-more" target="_blank">Why cultivating agency matters more than cultivating skills in the AI era | Max Schoening (Head of Product, Notion)</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 Lenny's Newsletter</span>
+                <span>📅 May 3, 2026</span>
+                <span>✍️ Lenny Rachitsky</span>
+            </div>
+            <div class="article-description">
+                Notion’s design and product lead on why agency beats skills in the AI era, why vibe coding made more software but not better software, and how Notion ships with “drive it like it’s stolen”
+            </div>
+            <div class="article-footer">
+                <a href="https://www.lennysnewsletter.com/p/why-cultivating-agency-matters-more" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://techcrunch.com/2026/05/07/the-back-office-problem-that-explains-why-specialists-never-call-you-back/" target="_blank">Why you can never get your doctor to call you back</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 TechCrunch AI</span>
+                <span>📅 May 8, 2026</span>
+                <span>✍️ Connie Loizos</span>
+            </div>
+            <div class="article-description">
+                Like many AI companies automating work that humans currently do, Basata will eventually face a harder question about where the line is between augmenting workers and displacing them. For now, the founders say the administrative staff they work with aren&#039;t worried about that; they&#039;re more worried about drowning.
+            </div>
+            <div class="article-footer">
+                <a href="https://techcrunch.com/2026/05/07/the-back-office-problem-that-explains-why-specialists-never-call-you-back/" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://techcrunch.com/2026/05/07/openai-introduces-new-trusted-contact-safeguard-for-cases-of-possible-self-harm/" target="_blank">OpenAI introduces new ‘Trusted Contact’ safeguard for cases of possible self-harm</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 TechCrunch AI</span>
+                <span>📅 May 8, 2026</span>
+                <span>✍️ Lucas Ropek</span>
+            </div>
+            <div class="article-description">
+                The company is expanding its efforts to protect ChatGPT users in cases where conversations may turn to self-harm.
+            </div>
+            <div class="article-footer">
+                <a href="https://techcrunch.com/2026/05/07/openai-introduces-new-trusted-contact-safeguard-for-cases-of-possible-self-harm/" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://techcrunch.com/2026/05/07/perplexitys-personal-computer-is-now-available-everyone-on-mac/" target="_blank">Perplexity’s Personal Computer is now available to everyone on Mac</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 TechCrunch AI</span>
+                <span>📅 May 8, 2026</span>
+                <span>✍️ Sarah Perez</span>
+            </div>
+            <div class="article-description">
+                Perplexity&#039;s Personal Computer brings AI agents to your Mac, and is now open to everyone.
+            </div>
+            <div class="article-footer">
+                <a href="https://techcrunch.com/2026/05/07/perplexitys-personal-computer-is-now-available-everyone-on-mac/" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://techcrunch.com/2026/05/07/chinas-moonshot-ai-raises-2b-at-20b-valuation-as-demand-for-open-source-ai-skyrockets/" target="_blank">China’s Moonshot AI raises $2B at $20B valuation as demand for open source AI skyrockets</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 TechCrunch AI</span>
+                <span>📅 May 7, 2026</span>
+                <span>✍️ Kate Park</span>
+            </div>
+            <div class="article-description">
+                Moonshot&#039;s annualized recurring revenue topped $200 million in April, driven by rapid growth in paid subscriptions and API usage.
+            </div>
+            <div class="article-footer">
+                <a href="https://techcrunch.com/2026/05/07/chinas-moonshot-ai-raises-2b-at-20b-valuation-as-demand-for-open-source-ai-skyrockets/" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        </div>
+      
+        <div class="category-section" id="research">
+            <div class="category-header">
+                <div class="category-title">🔬 Research & Insights</div>
+            </div>
+            
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://www.technologyreview.com/2026/05/01/1136772/operationalizing-ai-for-scale-and-sovereignty/" target="_blank">Operationalizing AI for Scale and Sovereignty</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 MIT Technology Review AI</span>
+                <span>📅 May 1, 2026</span>
+                <span>✍️ MIT Technology Review Events</span>
+            </div>
+            <div class="article-description">
+                Companies are taking control of their own data to tailor AI for their needs. The challenge lies in balancing ownership with the safe, trusted flow of high‑quality data needed to power reliable insights. This conversation from MIT Technology Review’s EmTech AI conference examines how AI factories unlock new levels of scale, sustainability, and governance—positioning data…
+            </div>
+            <div class="article-footer">
+                <a href="https://www.technologyreview.com/2026/05/01/1136772/operationalizing-ai-for-scale-and-sovereignty/" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://openai.com/index/gpt-5-5-with-trusted-access-for-cyber" target="_blank">Scaling Trusted Access for Cyber with GPT-5.5 and GPT-5.5-Cyber</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 OpenAI Blog</span>
+                <span>📅 May 7, 2026</span>
+                <span>✍️ OpenAI Blog</span>
+            </div>
+            <div class="article-description">
+                OpenAI expands Trusted Access for Cyber with GPT-5.5 and GPT-5.5-Cyber, helping verified defenders accelerate vulnerability research and protect critical infrastructure.
+            </div>
+            <div class="article-footer">
+                <a href="https://openai.com/index/gpt-5-5-with-trusted-access-for-cyber" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://openai.com/index/introducing-chatgpt-futures-class-of-2026" target="_blank">Introducing ChatGPT Futures: Class of 2026</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 OpenAI Blog</span>
+                <span>📅 May 6, 2026</span>
+                <span>✍️ OpenAI Blog</span>
+            </div>
+            <div class="article-description">
+                Meet the ChatGPT Futures Class of 2026—26 student innovators using AI to build, research, and drive real-world impact. Discover how this generation is redefining learning, creativity, and opportunity with ChatGPT.
+            </div>
+            <div class="article-footer">
+                <a href="https://openai.com/index/introducing-chatgpt-futures-class-of-2026" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://techcrunch.com/2026/05/06/five-architects-of-the-ai-economy-explain-where-the-wheels-are-coming-off/" target="_blank">Five architects of the AI economy explain where the wheels are coming off</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 TechCrunch AI</span>
+                <span>📅 May 7, 2026</span>
+                <span>✍️ Connie Loizos</span>
+            </div>
+            <div class="article-description">
+                Earlier this week, five people who touch every layer of the AI supply chain sat down at the Milken Institute Global Conference in Beverly Hills, where they talked with TechCrunch about everything from chip shortages to orbital data centers to the possibility that the whole architecture that undergirds the tech is wrong.
+            </div>
+            <div class="article-footer">
+                <a href="https://techcrunch.com/2026/05/06/five-architects-of-the-ai-economy-explain-where-the-wheels-are-coming-off/" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://openai.com/index/singular-bank" target="_blank">Singular Bank helps bankers move fast with ChatGPT and Codex</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 OpenAI Blog</span>
+                <span>📅 May 6, 2026</span>
+                <span>✍️ OpenAI Blog</span>
+            </div>
+            <div class="article-description">
+                Singular Bank built Singularity, an internal assistant using ChatGPT and Codex to help bankers save 60–90 minutes daily on meeting prep, portfolio analysis, and follow-up.
+            </div>
+            <div class="article-footer">
+                <a href="https://openai.com/index/singular-bank" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://techcrunch.com/2026/05/06/is-xai-a-neocloud-now/" target="_blank">Is xAI a neocloud now?</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 TechCrunch AI</span>
+                <span>📅 May 7, 2026</span>
+                <span>✍️ Russell Brandom</span>
+            </div>
+            <div class="article-description">
+                xAI&#039;s real business may be more about building data centers than training AI models.
+            </div>
+            <div class="article-footer">
+                <a href="https://techcrunch.com/2026/05/06/is-xai-a-neocloud-now/" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        </div>
+      
+        <div class="category-section" id="product-design">
+            <div class="category-header">
+                <div class="category-title">🏗️ Product Design</div>
+            </div>
+            
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://techcrunch.com/2026/05/07/spotifys-ai-dj-now-supports-french-german-italian-and-brazilian-portuguese/" target="_blank">Spotify’s AI DJ now supports French, German, Italian, and Brazilian Portuguese</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 TechCrunch AI</span>
+                <span>📅 May 7, 2026</span>
+                <span>✍️ Ivan Mehta</span>
+            </div>
+            <div class="article-description">
+                Spotify&#039;s AI DJ feature now supports French, German, Italian, and Brazilian Portuguese.
+            </div>
+            <div class="article-footer">
+                <a href="https://techcrunch.com/2026/05/07/spotifys-ai-dj-now-supports-french-german-italian-and-brazilian-portuguese/" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://openai.com/index/introducing-trusted-contact-in-chatgpt" target="_blank">Introducing Trusted Contact in ChatGPT</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 OpenAI Blog</span>
+                <span>📅 May 7, 2026</span>
+                <span>✍️ OpenAI Blog</span>
+            </div>
+            <div class="article-description">
+                Introducing Trusted Contact in ChatGPT, an optional safety feature that notifies someone you trust if serious self-harm concerns are detected.
+            </div>
+            <div class="article-footer">
+                <a href="https://openai.com/index/introducing-trusted-contact-in-chatgpt" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        </div>
+      
+        <div class="category-section" id="case-studies">
+            <div class="category-header">
+                <div class="category-title">💡 Case Studies</div>
+            </div>
+            
+        <div class="article-card">
+            <div class="article-title">
+                <a href="https://smashingmagazine.com/2026/05/designing-stable-interfaces-streaming-content/" target="_blank">Designing Stable Interfaces For Streaming Content</a>
+            </div>
+            <div class="article-meta">
+                <span>📰 Smashing Magazine</span>
+                <span>📅 May 1, 2026</span>
+                <span>✍️ hello@smashingmagazine.com (Joas Pambou)</span>
+            </div>
+            <div class="article-description">
+                Streaming UIs are an easy concept on the surface, but are quite complicated in practice. There are many considerations that need to be accounted for, from layout shifts and motion preferences to proper markup and various states, that may not be instantly obvious. What happens if the stream is interrupted? Can users tab through the UI on the keyboard as it shifts? What ARIA attributes might be needed?
+            </div>
+            <div class="article-footer">
+                <a href="https://smashingmagazine.com/2026/05/designing-stable-interfaces-streaming-content/" class="read-more" target="_blank">Read More →</a>
+            </div>
+        </div>
+    
+        </div>
+      
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showAll(element) {
+            console.log('showAll called');
+            const sections = document.querySelectorAll('.category-section');
+            console.log('Found sections:', sections.length);
+            sections.forEach(el => {
+                el.classList.remove('hidden');
+                console.log('Showing section:', el.id);
+            });
+            document.querySelectorAll('.filter-item').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+        }
+        
+        function filterCategory(categoryId, element) {
+            console.log('filterCategory called with:', categoryId);
+            const sections = document.querySelectorAll('.category-section');
+            console.log('Found sections:', sections.length);
+            sections.forEach(el => {
+                if (el.id === categoryId) {
+                    el.classList.remove('hidden');
+                    console.log('Section', el.id, ': showing');
+                } else {
+                    el.classList.add('hidden');
+                    console.log('Section', el.id, ': hiding');
+                }
+            });
+            document.querySelectorAll('.filter-item').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+            const mainContent = document.querySelector('.main-content');
+            if (mainContent) {
+                mainContent.scrollTop = 0;
+            }
+        }
+        
+        // Log on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Page loaded');
+            console.log('Category sections found:', document.querySelectorAll('.category-section').length);
+            console.log('Filter items found:', document.querySelectorAll('.filter-item').length);
+        });
+    </script>
+</body>
+</html>

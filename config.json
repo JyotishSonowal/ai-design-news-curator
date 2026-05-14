@@ -1,0 +1,290 @@
+{
+  "sources": {
+    "rss": [
+      {
+        "name": "UX Collective",
+        "url": "https://uxdesign.cc/feed",
+        "category": "design",
+        "enabled": true
+      },
+      {
+        "name": "Smashing Magazine",
+        "url": "https://www.smashingmagazine.com/feed",
+        "category": "design",
+        "enabled": true
+      },
+      {
+        "name": "A List Apart",
+        "url": "https://alistapart.com/main/feed/",
+        "category": "design",
+        "enabled": true
+      },
+      {
+        "name": "Nielsen Norman Group",
+        "url": "https://www.nngroup.com/feed/rss/",
+        "category": "ux-research",
+        "enabled": true
+      },
+      {
+        "name": "TechCrunch AI",
+        "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "ai-news",
+        "enabled": true
+      },
+      {
+        "name": "The Verge AI",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/rss/index.xml",
+        "category": "ai-news",
+        "enabled": true
+      },
+      {
+        "name": "VentureBeat AI",
+        "url": "https://venturebeat.com/category/ai/feed/",
+        "category": "ai-news",
+        "enabled": true
+      },
+      {
+        "name": "MIT Technology Review AI",
+        "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+        "category": "ai-research",
+        "enabled": true
+      },
+      {
+        "name": "OpenAI Blog",
+        "url": "https://openai.com/blog/rss.xml",
+        "category": "ai-company",
+        "enabled": true
+      },
+      {
+        "name": "Google AI Blog",
+        "url": "https://blog.research.google/feeds/posts/default",
+        "category": "ai-company",
+        "enabled": true
+      },
+      {
+        "name": "Figma Blog",
+        "url": "https://www.figma.com/blog/rss/",
+        "category": "design-tools",
+        "enabled": true
+      },
+      {
+        "name": "Adobe Blog",
+        "url": "https://blog.adobe.com/en/topics/creativity/feed",
+        "category": "design-tools",
+        "enabled": true
+      },
+      {
+        "name": "Designer News",
+        "url": "https://www.designernews.co/feed",
+        "category": "design-community",
+        "enabled": true
+      },
+      {
+        "name": "UX Design Weekly",
+        "url": "https://uxdesignweekly.com/feed/",
+        "category": "design",
+        "enabled": true
+      },
+      {
+        "name": "Hacker News",
+        "url": "https://news.ycombinator.com/rss",
+        "category": "tech-community",
+        "enabled": true
+      },
+      {
+        "name": "The Rundown AI",
+        "url": "https://rss.beehiiv.com/feeds/2R3C6B6mAB.xml",
+        "category": "ai-news",
+        "enabled": true
+      },
+      {
+        "name": "Ben's Bites",
+        "url": "https://bensbites.beehiiv.com/feed",
+        "category": "ai-news",
+        "enabled": true
+      },
+      {
+        "name": "Design Systems",
+        "url": "https://www.designsystems.com/feed/",
+        "category": "design",
+        "enabled": true
+      },
+      {
+        "name": "Shape of AI",
+        "url": "https://www.shapeof.ai/feed.xml",
+        "category": "ai-design",
+        "enabled": true
+      },
+      {
+        "name": "IxDF",
+        "url": "https://www.interaction-design.org/rss",
+        "category": "design",
+        "enabled": true
+      },
+      {
+        "name": "Maggie Appleton",
+        "url": "https://maggieappleton.com/rss.xml",
+        "category": "ai-design",
+        "enabled": true
+      },
+      {
+        "name": "a16z AI",
+        "url": "https://a16z.com/feed/",
+        "category": "ai-news",
+        "enabled": true
+      },
+      {
+        "name": "Lenny's Newsletter",
+        "url": "https://www.lennysnewsletter.com/feed",
+        "category": "product",
+        "enabled": true
+      },
+      {
+        "name": "Every",
+        "url": "https://every.to/feed",
+        "category": "product",
+        "enabled": true
+      },
+      {
+        "name": "One Useful Thing",
+        "url": "https://www.oneusefulthing.org/feed",
+        "category": "ai-news",
+        "enabled": true
+      }
+    ]
+  },
+  "filters": {
+    "keywords": {
+      "ai": [
+        "artificial intelligence",
+        "ai",
+        "machine learning",
+        "ml",
+        "deep learning",
+        "neural network",
+        "llm",
+        "large language model",
+        "gpt",
+        "generative ai",
+        "gen ai",
+        "chatgpt",
+        "midjourney",
+        "stable diffusion",
+        "dall-e",
+        "copilot",
+        "automation",
+        "natural language"
+      ],
+      "design": [
+        "ux",
+        "user experience",
+        "ui",
+        "user interface",
+        "product design",
+        "interaction design",
+        "design system",
+        "figma",
+        "sketch",
+        "adobe xd",
+        "prototyping",
+        "wireframe",
+        "usability",
+        "accessibility",
+        "a11y",
+        "design thinking",
+        "user research",
+        "personas",
+        "journey map"
+      ],
+      "intersection": [
+        "ai design",
+        "ai ux",
+        "ai tools for designers",
+        "design automation",
+        "ai-powered design",
+        "ai in design",
+        "design with ai",
+        "ai assistant",
+        "ai for designers",
+        "generative design"
+      ]
+    },
+    "minRelevanceScore": 0.5,
+    "maxArticlesPerSource": 10,
+    "excludeKeywords": [
+      "cryptocurrency",
+      "crypto",
+      "nft",
+      "blockchain",
+      "web3"
+    ]
+  },
+  "newsletter": {
+    "title": "AI × Design Weekly",
+    "subtitle": "Curated AI news for UX and Product Design professionals",
+    "description": "Stay updated on AI developments relevant to design work",
+    "frequency": "weekly",
+    "categories": [
+      {
+        "id": "ai-tools",
+        "name": "🎨 AI Tools for Designers",
+        "description": "New AI-powered design tools and features"
+      },
+      {
+        "id": "workflows",
+        "name": "🔧 Design Workflows",
+        "description": "Integrating AI into design processes"
+      },
+      {
+        "id": "ux-implications",
+        "name": "👥 UX Implications",
+        "description": "How AI affects user experience"
+      },
+      {
+        "id": "product-design",
+        "name": "🏗️ Product Design",
+        "description": "AI in product development"
+      },
+      {
+        "id": "accessibility",
+        "name": "♿ Accessibility",
+        "description": "AI and inclusive design"
+      },
+      {
+        "id": "research",
+        "name": "🔬 Research & Insights",
+        "description": "Latest UX/AI research"
+      },
+      {
+        "id": "case-studies",
+        "name": "💡 Case Studies",
+        "description": "Real-world AI design implementations"
+      },
+      {
+        "id": "industry-news",
+        "name": "📰 Industry News",
+        "description": "Major AI and design announcements"
+      }
+    ]
+  },
+  "output": {
+    "formats": ["html", "markdown", "json", "pdf"],
+    "directory": "newsletters",
+    "includeImages": true,
+    "includeSummaries": true,
+    "maxArticles": 50
+  },
+  "schedule": {
+    "enabled": false,
+    "frequency": "weekly",
+    "dayOfWeek": "monday",
+    "time": "09:00"
+  },
+  "advanced": {
+    "useAIFiltering": false,
+    "aiProvider": "openai",
+    "cacheDuration": 3600,
+    "requestTimeout": 10000,
+    "userAgent": "AI-Design-News-Curator/1.0"
+  }
+}

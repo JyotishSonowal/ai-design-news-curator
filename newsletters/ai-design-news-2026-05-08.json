@@ -1,0 +1,1170 @@
+{
+  "metadata": {
+    "title": "AI × Design Weekly",
+    "subtitle": "Curated AI news for UX and Product Design professionals",
+    "generatedAt": "2026-05-08T13:00:39.267Z",
+    "period": {
+      "start": "2026-04-30T18:30:00.000Z",
+      "end": "2026-05-08T18:29:59.999Z"
+    }
+  },
+  "statistics": {
+    "total": 43,
+    "byCategory": {
+      "workflows": 7,
+      "ai-tools": 2,
+      "ux-implications": 6,
+      "industry-news": 19,
+      "research": 6,
+      "product-design": 2,
+      "case-studies": 1
+    },
+    "bySource": {
+      "UX Collective": 10,
+      "TechCrunch AI": 10,
+      "MIT Technology Review AI": 4,
+      "OpenAI Blog": 10,
+      "Lenny's Newsletter": 5,
+      "Nielsen Norman Group": 2,
+      "Smashing Magazine": 1,
+      "UX Design Weekly": 1
+    },
+    "averageScore": 0.8720930232558138,
+    "scoreDistribution": {
+      "high": 33,
+      "medium": 10,
+      "low": 0
+    }
+  },
+  "articles": [
+    {
+      "title": "How to make Claude Code follow your design system in Figma",
+      "link": "https://uxdesign.cc/how-to-make-claude-code-follow-your-design-system-in-figma-559618cffaa9?source=rss----138adf9c44c---4",
+      "description": "",
+      "content": "<h4>4 Skills that bind every value to your design system, so you can actually iterate on what Claude builds.</h4><figure><img alt=\"A chrome robotic hand holds a glowing orange sphere containing a vintage desktop computer, set against a grayscale collage of scientific diagrams and celestial illustrations.\" src=\"https://cdn-images-1.medium.com/max/1024/0*TVUM36VQ51vWEChC.png\" /></figure><p>Claude Code can now write directly to the Figma canvas through <a href=\"https://help.figma.com/hc/en-us/articles/39888612464151-Claude-Code-and-Figma-Set-up-the-MCP-server#h_01KPPEJMXTZGNJS32R62SCME0S\">Figma MCP</a>.</p><p>You describe an interface in natural language; it builds it. Visually, the result can be pixel-perfect. But click into any layer and you’ll find #5C6AC4 where color/brand/primary should be, 14 where text/body-sm is defined, a freshly minted one-off component where an existing Button instance is sitting right there in the library.</p><figure><img alt=\"A Figma canvas showing a registration form with Email, Password, and Confirm Password fields. The right panel reveals the problem: Selection Colors shows raw hex values 1E1E1E and B3B3B3 with no token bindings, highlighted in red.\" src=\"https://cdn-images-1.medium.com/max/1024/0*eo35ZwXBvEA1qpXv.png\" /><figcaption>You can not iterate on this</figcaption></figure><p>The design system has all of this. Claude Code used none of it.</p><p>The problem isn’t capability. It knows how to call the Figma API, how to query a library, how to bind a variable. It just doesn’t know that in <em>your</em> project, it <em>must</em>. Nobody told it the rules, so it made up its own.</p><h3>The Harness, and What It Isn’t</h3><p>In AI engineering, people talk about a concept called <strong>Harness</strong>:</p><blockquote><em>The constraint framework you build around a model. It defines what the model can do, what it can’t, and how to verify the output. The model is the engine; the harness is everything that makes the engine run by your rules.</em></blockquote><p>I want to be precise here: what I built is not a harness. A harness is an architectural concern. It lives at the system level. What I built is closer to a <strong>workflow enforcement layer</strong>:</p><p><em>A set of rules that sit inside the harness and govern how the AI behaves in one specific context.</em></p><p>In this case, Figma. And the problem is governance.</p><figure><img alt=\"Figma logo at center with curved arrows connecting to repeating icons of a book, diamond grid, and diamond shape on both sides, illustrating the cyclical flow between design system components, variables, and styles.\" src=\"https://cdn-images-1.medium.com/max/1024/0*TYG5Vlsdt-tzRHvE.png\" /></figure><p>Figma has its own governance system: variables, styles, component libraries, naming conventions. But Claude Code operates entirely outside that system.</p><ul><li>Every color value is isolated.</li><li>Every component is improvised.</li><li>Every modification requires re-locating everything from scratch.</li><li>It passes visual QA. It fails structural QA.</li></ul><p>The question is straightforward:</p><blockquote><strong>How do you make Claude Code work <em>within</em> design system governance, instead of freestyling, in Figma?</strong></blockquote><h3>Four Skills, Four Rules</h3><p>Based on that framing, I built a set of Claude Code Skills specifically for Figma design workflows. Four skills, each handling one job.</p><p><strong>📎 Install: </strong><a href=\"http://github.com/senlindesign/claude2figma\"><strong>github.com/senlindesign/claude2figma</strong></a></p><figure><img alt=\"Flowchart of four Claude Code Skills for Figma: Preflight runs once to load the Design System, Reference Interpreter optionally parses references into a Design Brief, then Component Rules and Style Binding loop per section to search libraries and bind every value to tokens.\" src=\"https://cdn-images-1.medium.com/max/1024/0*tApP499uN9t8on_m.png\" /></figure><h4>01 | Preflight: Health Check Before Anything Moves</h4><figure><img alt=\"Preflight check output showing all 7 checks passed: MCP connection, CLAUDE.md, Figma file access, libraries, 16 text styles, 347 variables, and 78 component sets. Right side displays the generated Token Map listing available tokens for backgrounds, text colors, spacing, border radius, and text styles.\" src=\"https://cdn-images-1.medium.com/max/1024/0*eU9OpQKvT1_31Iwt.png\" /></figure><p>Every design session starts with three parallel checks:</p><ol><li>Is Figma MCP connected?</li><li>Are file read/write permissions in place?</li><li>Are styles, variables, and components from the current file fully loaded?</li></ol><p>It outputs a <strong>Token Map</strong> and <strong>Component Registry</strong> as the reference baseline for the entire session. Until Preflight passes, no node gets created.</p><p>The value is simple: you don’t discover thirty minutes in that your library tokens never loaded.</p><h4>02 | Reference Interpreter: Plan Before You Build</h4><p>When you share a screenshot, a reference link, or a design description, this skill triggers. It parses your input into a structured Design Brief: which sections to build, which components to use, which tokens to apply. You confirm direction first. Then construction begins.</p><h4>03 | Component Rules: Search Before You Create</h4><p>Every UI construction task follows one rule: search the connected library first. If a matching component exists, use its instance. Only if nothing is found do you build from scratch, and even then, auto layout and semantic naming are mandatory.</p><blockquote><em>This skill changes the AI’s default behavior. Without it, the instinct is to </em>invent<em>. With it, the first move becomes </em>look up<em>.</em></blockquote><p>For any team that maintains a design system, that sequence is the difference between usable and not.</p><h4>04 | Style Binding: Token Enforcement and QA</h4><p>Whenever a task involves color, typography, spacing, or border radius, this rule activates. Every visual property must bind to its corresponding variable or style. No raw values accepted.</p><p>After writing to Figma, it runs a QA pass, confirming bindings item by item.</p><p>This is the most essential of the four. It does exactly one thing: turn #5C6AC4 back into color/brand/primary.</p><figure><img alt=\"Side-by-side comparison of Figma output. Left (With Skills): Input Field uses a library component instance with variant properties like State and Value Type. Right (Without Skills): visually similar form but Selection Colors shows raw hex values 1E1E1E and B3B3B3 with no design system bindings.\" src=\"https://cdn-images-1.medium.com/max/1024/0*YkIymmYtTQR-dxZ0.png\" /></figure><h3>The Tool Follows the Scenario</h3><p>These skills don’t just solve a token-binding problem. They encode a more fundamental judgment: the same AI tool should play different roles in different contexts, and produce different kinds of output accordingly.</p><figure><img alt=\"Two chrome robotic hands each holding a glowing orange sphere: one containing a pencil, the other a vintage computer, with a white asterisk shape connecting them, representing the intersection of design and code.\" src=\"https://cdn-images-1.medium.com/max/1024/0*vBR1zbVNa1g36g7M.png\" /></figure><p>When the designer needs to stay in the loop, Claude Code acts as a <strong>design assistant</strong>. Its output must be something a human can pick up, modify, and iterate on. That means compliance at every layer: tokens, components, layout structure. All four skills are active. The full governance chain is in effect.</p><p>When the goal is a quick prototype, it switches to <strong>coding mode</strong>. Speed takes priority over compliance. The enforcement layer steps back. Raw values are expected, not exceptions.</p><p>AI is powerful enough to write Figma. It’s powerful enough to write React. But the gap between a powerful tool and a usable one is often just a set of rules that nobody wrote.</p><figure><img alt=\"“Pondering…” logo in red pixel-style typeface with an asterisk icon, subtitled “Design to Build — About becoming an AI-native Designer.”\" src=\"https://cdn-images-1.medium.com/max/1024/0*4s5BVZIdzXUCiyQo.png\" /></figure><h3>Further reading</h3><ul><li><a href=\"https://help.figma.com/hc/en-us/articles/39888612464151-Claude-Code-and-Figma-Set-up-the-MCP-server#h_01KPPEJMXTZGNJS32R62SCME0S\">Claude Code and Figma: Set up the MCP server</a> — Figma</li><li><a href=\"https://youtu.be/-fQFzomsvMU?si=8xyyXHN2Y41vCt5V\">Claude Code Can’t Design in Figma…But It Can Do This </a>— Jeffrey @ Lytbox</li></ul><p>Want to become an AI-native designer? <a href=\"https://aiinterface.substack.com/\">Join my newsletter</a> “Design to Build” for practical tools, real design workflows, and no-code tutorials.</p><img src=\"https://medium.com/_/stat?event=post.clientViewed&referrerSource=full_rss&postId=559618cffaa9\" width=\"1\" height=\"1\" alt=\"\"><hr><p><a href=\"https://uxdesign.cc/how-to-make-claude-code-follow-your-design-system-in-figma-559618cffaa9\">How to make Claude Code follow your design system in Figma</a> was originally published in <a href=\"https://uxdesign.cc\">UX Collective</a> on Medium, where people are continuing the conversation by highlighting and responding to this story.</p>",
+      "author": "Sen Lin",
+      "publishedDate": "2026-05-07T22:43:14.000Z",
+      "source": {
+        "name": "UX Collective",
+        "category": "design",
+        "url": "https://uxdesign.cc/feed"
+      },
+      "categories": [
+        "productivity",
+        "ai",
+        "ux",
+        "product-design",
+        "figma"
+      ],
+      "image": "",
+      "guid": "https://medium.com/p/559618cffaa9",
+      "relevanceScore": 1,
+      "matchedCategories": [
+        "ai",
+        "design"
+      ],
+      "category": "workflows",
+      "matchedKeywords": []
+    },
+    {
+      "title": "The prompt is not an interface",
+      "link": "https://uxdesign.cc/the-prompt-is-not-an-interface-41b77277681d?source=rss----138adf9c44c---4",
+      "description": "",
+      "content": "<h4>Why AI sent us back to the command line — On direct manipulation, visual intent, and the regression of AI tooling.</h4><figure><img alt=\"A 1970s computer with black screen and green text. Model: VT100\" src=\"https://cdn-images-1.medium.com/max/1024/1*gR5Epr7L1ENB8dEwJAUqkg.png\" /><figcaption>Image generated via Google Gemini</figcaption></figure><blockquote><em>“Seeing comes before words. The child looks and recognises before it can speak.” — John Berger, Ways of Seeing, 1972 [</em><a href=\"https://www.penguin.co.uk/books/56465/ways-of-seeing-by-berger-john/9780141035796\"><em>1</em></a><em>]</em></blockquote><p>The most advanced artificial intelligence systems in history now ask us to communicate through a blinking cursor in an empty text box.</p><p>We have, in the most literal sense, gone backwards.</p><p>For the last forty years, the entire trajectory of interaction design has been a movement away from the command line and toward direct manipulation. We moved from typing instructions to pointing, clicking, dragging, and seeing the results immediately. We built interfaces that showed us what was possible rather than demanding we memorise a syntax. Then, with the touchscreen, we removed even the mouse, the most direct manipulation yet, a finger on glass, the interface collapsing to almost nothing between intention and action.</p><p>Then AI arrived, and we threw it all away. We retreated to the exact paradigm that a generation of researchers spent decades trying to escape: type what you want, and hope you chose the right words.</p><p>This is a structural failure. For tasks that are inherently visual or spatial – layout, composition, colour, form, motion – the text prompt forces a translation that loses signal at every step. It asks creative professionals to abandon the visual systems they have used for centuries and communicate their intent through a medium structurally incapable of holding it.</p><p>To understand why this regression happened, and why it must end, we have to look at what we were escaping from in the first place.</p><h3>First, the command line</h3><p>The earliest computers were not personal. They were institutional machines operated by specialists, communicating through punched cards and paper tape. You submitted a job, waited hours, and collected your output. The machine and the human occupied entirely separate time zones.</p><p>The interactive terminal changed this. For the first time, a human and a computer could exchange information in the same session. But the interaction model it established was narrow and unforgiving: you typed a command in the correct syntax, the machine executed it, and the result appeared as text. No image, no spatial layout, no visual feedback. The screen was a scroll of characters, offering no overview of what had come before and no map of what was possible next. This was the world of C:\\&gt; and A:\\&gt;, of DIR and FORMAT and COPY. Powerful, but only for those who had memorised its vocabulary.</p><figure><img alt=\"An old computer showing black text-only screen. Model: VT100, 1978 by Digital Equipment Corporation (DEC)\" src=\"https://cdn-images-1.medium.com/max/1024/1*PN7kcdxanihRjkCkHq2ZyA.jpeg\" /><figcaption>VT100, 1978 by Digital Equipment Corporation (DEC)</figcaption></figure><p>For the engineers who built these systems, the command line was not a problem. They had already paid the cost of learning. For everyone else, the cost was prohibitive. It was this exclusion that a generation of researchers set out to dismantle.</p><h3>The invention we forgot</h3><p>In 1963, Ivan Sutherland sat before a screen at MIT and drew a line with a light pen. The computer understood the line not as a string of characters, but as a shape with geometry, constraints, and spatial relationships. The system was called Sketchpad, and its subtitle told you everything: A Man-Machine Graphical Communication System. [<a href=\"https://dspace.mit.edu/handle/1721.1/14979\">2</a>]</p><p>Sutherland’s insight was not that computers could display images. It was that humans and machines could communicate through drawing.</p><figure><img alt=\"Ivan Sutherland using the Sketchpad light pen on the TX-2 computer console at MIT. A man points at an early visual computer interface with a wired light pen\" src=\"https://cdn-images-1.medium.com/max/512/1*tbh76HMmCoX5gA4KwnKcNQ.png\" /><figcaption>Ivan Sutherland using the Sketchpad light pen on the TX-2 computer console at MIT.</figcaption></figure><p>Douglas Engelbart’s 1968 “Mother of All Demos” demonstrated the mouse, hypertext, and windowed interfaces, all of which were premised on the same conviction: that visual, spatial interfaces augment human intellect in ways that typed commands cannot. [<a href=\"https://dougengelbart.org/content/view/209/\">3</a>]</p><figure><img alt=\"Douglas Engelbart’s demonstrating an early desktop computer set up during his 1968 “Mother of All Demos”\" src=\"https://cdn-images-1.medium.com/max/800/1*4EFiOY0DjcTMX2NnriTKZA.png\" /><figcaption>Douglas Engelbart’s 1968 “Mother of All Demos”</figcaption></figure><p>Taken together, they describe a single coherent argument: that the machine should meet the human, not the other way around.</p><p>Then, on January 24, 1984, the Macintosh System 1 took these ideas into the living room. [<a href=\"https://en.wikipedia.org/wiki/System_1\">4</a>] No manual to memorise, no syntax to learn. The desktop was a metaphor anyone could read on sight: a folder looked like a folder, a trash can looked like a trash can. In the year that IBM’s PC still greeted its users with A:\\&gt;, the Mac showed the world that computing could be as legible as a well-designed room. Every graphical interface from Windows 95 to iOS to Android descends from that insight.</p><figure><img alt=\"The original Macintosh System 1 desktop showing folders, windows and a trash can — analgies for real world office spaces\" src=\"https://cdn-images-1.medium.com/max/1024/1*v3QWTUMy94x_p0lAwwh1wQ.png\" /><figcaption>The original Macintosh System 1 desktop</figcaption></figure><p>Ben Shneiderman distilled the principles of interface design in his Eight Golden Rules in 1983: offer informative feedback, permit easy reversal of actions, reduce short-term memory load, keep users in control. [<a href=\"https://www.cs.umd.edu/users/ben/goldenrules.html\">5</a>]</p><p><strong>The AI prompt interface violates almost every one of these principles.</strong></p><p>No visibility of what the system can do, no incremental reversible actions, no spatial reasoning, no immediate manipulation of the thing you are trying to create. The text box communicates nothing about its own capabilities while asking the user to articulate everything from scratch. The prompt did not advance the interface. It retreated to the exact paradigm these researchers spent decades trying to escape.</p><figure><img alt=\"The Claude Code command line interface — black screen with white text\" src=\"https://cdn-images-1.medium.com/max/1024/1*wAaQ2ZKUpBEMCbhh5VdOJQ.png\" /><figcaption>Claude Code CLI</figcaption></figure><h3>The medium constrains the message</h3><p>The problem is one of information loss.</p><p>In 1971, Allan Paivio proposed dual coding theory: humans process visual and verbal information through two fundamentally separate cognitive channels. [<a href=\"https://www.taylorfrancis.com/books/mono/10.4324/9781315798868/imagery-verbal-processes-paivio\">6</a>]</p><p>Visual information is processed faster, retained longer, and communicates spatial relationships that language struggles to encode. Research at MIT has shown the human visual system can process an image in as little as thirteen milliseconds. [<a href=\"https://link.springer.com/article/10.3758/s13414-013-0605-z\">7</a>]</p><p>The bandwidth of the visual channel is categorically different from the verbal one.</p><p>Try to describe a spiral staircase in words, without using your hands. A precise, unambiguous description that someone else could reconstruct. It takes paragraphs. It remains uncertain. Now draw one. The sketch takes seconds and communicates unambiguously. The drawing conveys information that language cannot efficiently encode at all.</p><figure><img alt=\"A photo of a spiral staircase, along side is a paragraph of text describing the staircase. The paragaph is much less efficient at communicating the image.\" src=\"https://cdn-images-1.medium.com/max/1024/1*fSOZjTUG8dzSryQ_SMtA1A.png\" /><figcaption>Comparison of image to text description (Photo by Mitchell Luo | <a href=\"https://unsplash.com/photos/black-spiral-staircase-under-blue-sky-during-daytime-pthxm86jgLU\">Unsplash</a>)</figcaption></figure><p>Bret Victor named this problem with characteristic precision: the best interfaces allow you to see and manipulate the thing itself, not describe it through an abstraction layer. [<a href=\"https://worrydream.com/ABriefRantOnTheFutureOfInteractionDesign/\">8</a>]</p><p>The chat-based AI interface asks you to convert sight into speech, and then hopes the machine can convert speech back into sight.</p><h3>The engineering mindset and the command line default</h3><p>The regression has structural causes. Large Language Models are, by definition, language models. Their native modality is text; the chat interface was the path of least resistance to ship a product around them. A text box is the minimum viable user interface. In the speed of the AI gold rush, it was also the maximum most companies were willing to invest in.</p><p>But there is a subtler factor at work: the culture of the people building these tools. The AI revolution is being led by software engineers, a discipline that is disproportionately comfortable with command lines. For an engineer, typed instructions are a natural, highly efficient mode of interaction. They view the command line as the ultimate expression of control: precise, unambiguous, powerful.</p><figure><img alt=\"A screenshot of a post fro the social platform Threads. It reads: “The fact that we thought: Yeah “let’s add chat functionality directly in the terminal” Let’s skip GUIs, normal shit. Ya let’s just put it in the terminal. Can’t make this stuff up with these guys.”\" src=\"https://cdn-images-1.medium.com/max/1024/1*-7zPS2PJ8axx3V8CTLpS9w.jpeg\" /></figure><p>For a designer, an architect, a filmmaker, or a musician, those same typed instructions are a foreign language for native thought. The interface was designed, unconsciously, by and for people who think in text, to solve problems that can be expressed in text.</p><p>Text prompts are excellent for linguistic tasks. When the output is language, a language interface makes sense. The regression is specific to tasks that are inherently visual or spatial, layout, composition, colour, form, motion, where the text prompt forces a translation that loses signal at every step. We did not choose the chat interface because it was the best way to communicate with intelligence. We chose it because it was the fastest way to ship a product, built by people who already spoke its language.</p><h3>The blank prompt and the death of affordance</h3><p>The design theorist Don Norman spent decades articulating a simple idea: a well-designed object communicates how it should be used. [<a href=\"https://en.wikipedia.org/wiki/The_Design_of_Everyday_Things\">9</a>]</p><p>A door handle affords pulling. A flat door plate affords pushing. The physical form tells you what to do.</p><p>A blinking cursor in an empty text box affords nothing. It is a demand without a suggestion, an invitation without a map. The user must already know what to ask for, which presupposes the expertise the tool was supposed to make unnecessary. There is no menu of capabilities, no visual indication of what is possible, no way to browse the possibility space before committing to a request. The user confronts a void.</p><figure><img alt=\"A screenshot of a post fro the social platform Threads. It reads: “I have enough skills in my Claude setup that I need something to help me remember them. Maybe we could call it a menu or something. And it would group things in a way that matched my mental model and helped me find things. I suppose you would call it an interface for the user.”\" src=\"https://cdn-images-1.medium.com/max/1024/1*gitIAkp9ZhTvo-LS1kQdkQ.jpeg\" /></figure><p>The entire history of the graphical interface is a movement from ‘you must know the commands’ to ‘you can see the options’. From C:\\&gt;DIR to a folder you can open with a click. AI has reversed this entirely. We are back at the command prompt, with better autocomplete and a more forgiving parser, but the fundamental interaction model is the same: type what you want and hope you chose the right words. Prompt engineering, the practice of crafting effective AI instructions, is the clearest symptom of this regression. It is, functionally, the new command-line syntax, a learned skill that reintroduces the expertise barrier that graphical interfaces spent forty years dismantling. [<a href=\"https://dl.acm.org/doi/full/10.1145/3544548.3581388\">10</a>]</p><h3>The visual pre-language</h3><p>Artists and designers have spent centuries developing systems of notation precisely because words fail them. When an architect needs to communicate the spatial reality of a building before it exists, they draw a plan, an elevation, a section. The architectural drawing is a visual language with its own grammar of line weights and projections. [<a href=\"https://mitpress.mit.edu/9780262620369/studies-in-italian-renaissance-architecture/\">11</a>]</p><p>It exists because the geometry of a cathedral cannot be serialised into paragraphs without catastrophic information loss. When Disney needed to plan Snow White in the 1930s, animator Webb Smith did not write a script. He invented the storyboard: sketches pinned to a wall that allowed the team to see the film before they animated it. [<a href=\"https://www.abebooks.co.uk/9781349573233/Storyboarding-Critical-History-Palgrave-Studies-134957323X/plp\">12</a>]</p><p>Even at the smallest scale, the thumbnail sketch remains the universal starting point for designers, rapid visual shorthand to test composition and hierarchy in seconds.</p><p>In every creative discipline, the highest form of planning is visual. These systems are the idea itself, encoded in the only medium capable of holding its complexity. To force a designer to abandon them and type their intent into a chat box is to strip them of their professional vocabulary.</p><h3>The thousand-word exchange rate</h3><p>The phrase “a picture speaks a thousand words” is usually treated as a loose metaphor. It is worth taking literally.</p><p>A designer can communicate a layout in a five-second sketch that would require five hundred words to describe in a text prompt. And the description would still be ambiguous. Visual communication transmits spatial, relational, and proportional information that sequential text is structurally incapable of encoding with equivalent fidelity.</p><p>This matters because AI is moving toward multimodality. Models are learning to see, to hear, to understand spatial relationships. The interface layer, the text box, is becoming the bottleneck. The models can process images, understand gestures, interpret spatial layouts. The interfaces have not yet caught up.</p><p>Da Vinci wrote:</p><blockquote>“The poet ranks far below the painter in the representation of visible things, and far below the musician in that of invisible things.”</blockquote><p>Five hundred years later, we are still asking the poet to do the painter’s job.</p><h3>The counter-movement: From execution to direction</h3><p>A growing number of companies are solving this. They share a common principle, one that Sutherland would recognise immediately: make the artefact itself the interface.</p><p><strong>The canvas:</strong> Tldraw’s Make Real prototype demonstrated the purest version of this: draw a rough interface on a canvas, and the AI turns it into working code. [<a href=\"https://makereal.tldraw.com/\">13</a>]</p><p>No prompt required, the sketch is the instruction. Figma’s Make feature works within the spatial canvas designers already inhabit, generating prototypes from visual inputs rather than written descriptions. [<a href=\"https://www.figma.com/blog/introducing-figma-make/\">14</a>]</p><figure><img alt=\"The Figma make interface showing a visual design canvas with a text prompt alongside\" src=\"https://cdn-images-1.medium.com/max/1024/1*aKDW5XAi2ZYQgTgCgLfrUA.png\" /><figcaption>Figma Make</figcaption></figure><p><strong>The node graph:</strong> ComfyUI replaces the chat interface with a node-based editor: connect visual blocks into pipelines that are visible, debuggable, and rearrangeable as spatial structures. [<a href=\"https://github.com/comfy-org/ComfyUI\">15</a>]</p><p>Complex workflows that would require pages of written instructions become diagrams you can see.</p><figure><img alt=\"A ComfyUI node graph\" src=\"https://cdn-images-1.medium.com/max/1024/1*Y4pwwmMSamcXMW7Ng4_Xgg.jpeg\" /><figcaption>A ComfyUI node graph</figcaption></figure><p><strong>The embedded tool:</strong> Adobe’s Generative Fill embeds AI within an existing visual interface: select a region with a brush, type a short phrase, and the AI fills the selection. [<a href=\"https://blog.adobe.com/en/publish/2023/05/23/future-of-photoshop-powered-by-adobe-firefly\">16</a>]</p><figure><img alt=\"A gif depicting a user using Photoshop’s generative fill feature. Prompting photoshop to replace parts of a photo with newly generated imagery.\" src=\"https://cdn-images-1.medium.com/max/640/1*u55mDFRTmofY5Y3I-cv1kg.gif\" /><figcaption>Photoshop’s generative fill</figcaption></figure><p>The interaction is primarily spatial, with text playing a supporting role. Runway similarly integrates AI within a timeline-based editing environment, where spatial controls sit alongside language.</p><p>The most effective AI interfaces do not ask users to describe what they want. They let users show what they mean, through drawing, connecting, selecting, or manipulating the work itself.</p><h3>The window that’s coming</h3><p>As AI commoditises pure execution, the role of the designer shifts toward direction, curation, and the application of <a href=\"https://medium.com/user-experience-design-1/taste-is-not-a-feature-720ca15366c7\">taste</a>. A text prompt forces you to guess the outcome; a visual interface allows you to react to it. When you can see the options, manipulate the canvas, and iterate in real-time, you are exercising judgment. You are acting as the creative director of the <a href=\"https://medium.com/user-experience-design-1/the-algorithmic-atelier-4f3db0837136\">algorithmic atelier</a>.</p><p>The chat prompt was a necessary detour, the command line of the AI era. It proved the technology. It shipped the product. But the GUI is coming. We can already see its earliest forms, in the canvas, the node graph, the embedded spatial tool. And when it arrives at maturity, we will look back at the era of the text prompt the way we now look back at DOS: functional, certainly; powerful, in its way; and profoundly limited by its insistence on forcing humans to speak, when what they really needed to do was show.</p><p>In 1963, Sutherland drew a line on a screen and showed that a human and a computer could communicate without words, a recognition that visual, spatial interaction is how humans have communicated their most complex ideas since the earliest marks on cave walls at El Castillo, some forty thousand years ago. [<a href=\"https://www.science.org/doi/10.1126/science.1219957\">17</a>]</p><p>The future of AI interaction is not typing what you want. It is showing what you mean.</p><h3>More on this topic from UX Collective</h3><ol><li><a href=\"https://uxdesign.cc/the-chat-box-isnt-a-ui-paradigm-it-s-what-shipped-96e931d92769\">The chat box isn’t a UI paradigm. It’s what shipped.</a></li><li><a href=\"https://uxdesign.cc/ai-is-ruining-the-way-you-talk-about-your-work-599dbd78ea18\">AI is ruining the way you talk about your work</a></li><li><a href=\"https://uxdesign.cc/what-ai-exposes-about-design-319029d48441\">What AI exposes about design</a></li><li><a href=\"https://uxdesign.cc/youre-still-designing-for-an-architecture-that-no-longer-exists-28b0b10900dd\">You’re still designing for an architecture that no longer exists</a> 2026</li><li><a href=\"https://uxdesign.cc/lifting-the-fog-co-constructing-intent-with-ai-agents-fbb503599ac0\">Co-constructing intent with AI agents</a></li><li><a href=\"https://uxdesign.cc/ais-text-trap-moving-towards-a-more-interactive-future-7035bbc4aaa5\">AI’s text-trap: Moving towards a more interactive future</a></li><li><a href=\"https://uxdesign.cc/beyond-conversations-natural-language-as-interaction-influencer-8b39ed123c39\">Beyond conversations: natural language as interaction influencer</a></li><li><a href=\"https://uxdesign.cc/design-prompt-building-interfaces-b362b6614fa3\">Design prompt-building interfaces</a></li></ol><h3>References</h3><p><a href=\"https://www.penguin.co.uk/books/14404/ways-of-seeing-by-john-berger/9780141035796\">[1] Berger, J. (1972). Ways of Seeing. Penguin Books.</a></p><p><a href=\"https://dspace.mit.edu/handle/1721.1/14979\">[2] Sutherland, I.E. (1963). Sketchpad: A Man-Machine Graphical Communication System. PhD thesis, MIT.</a></p><p><a href=\"https://dougengelbart.org/content/view/209/\">[3] Engelbart, D.C. (1968). “The Mother of All Demos.” Fall Joint Computer Conference, San Francisco.</a></p><p><a href=\"https://en.wikipedia.org/wiki/System_1\">[4] Apple Computer (1984). Macintosh System 1. Apple Inc.</a></p><p><a href=\"https://www.cs.umd.edu/users/ben/goldenrules.html\">[5] Shneiderman, B. (1983). “Direct Manipulation: A Step Beyond Programming Languages.” IEEE Computer, 16(8), 57–69.</a></p><p><a href=\"https://www.taylorfrancis.com/books/mono/10.4324/9781315798868/imagery-verbal-processes-paivio\">[6] Paivio, A. (1971). Imagery and Verbal Processes. Holt, Rinehart, and Winston.</a></p><p><a href=\"https://link.springer.com/article/10.3758/s13414-013-0605-z\">[7] Potter, M.C., Wyble, B., Hagmann, C.E. &amp; McCourt, E.S. (2014). “Detecting meaning in RSVP at 13 ms per picture.” Attention, Perception, &amp; Psychophysics, 76(2), 270–279.</a></p><p><a href=\"https://worrydream.com/ABriefRantOnTheFutureOfInteractionDesign/\">[8] Victor, B. (2011). “A Brief Rant on the Future of Interaction Design.” worrydream.com.</a></p><p><a href=\"https://en.wikipedia.org/wiki/The_Design_of_Everyday_Things\">[9] Norman, D.A. (1988). The Design of Everyday Things. Basic Books.</a></p><p><a href=\"https://dl.acm.org/doi/abs/10.1145/3544548.3581388\">[10] Zamfirescu-Pereira, J.D. et al. (2023). “Why Johnny Can’t Prompt: How Non-AI Experts Try (and Fail) to Design LLM Prompts.” Proceedings of CHI 2023, ACM.</a></p><p><a href=\"https://mitpress.mit.edu/9780262620369/studies-in-italian-renaissance-architecture/\">[11] Lotz, W. (1977). Studies in Italian Renaissance Architecture. MIT Press.</a></p><p><a href=\"https://www.abebooks.co.uk/9781349573233/Storyboarding-Critical-History-Palgrave-Studies-134957323X/plp\">[12] Pallant, C. (2015). Storyboarding: A Critical History. Palgrave Macmillan.</a></p><p><a href=\"https://makereal.tldraw.com/\">[13] tldraw (2023). “Make Real.” tldraw.com.</a></p><p><a href=\"https://www.figma.com/blog/introducing-figma-make/\">[14] Figma (2025). “Introducing Figma Make.” figma.com.</a></p><p><a href=\"https://github.com/comfy-org/ComfyUI\">[15] comfyanonymous (2023). ComfyUI. Open-source project. github.com/comfyanonymous/ComfyUI.</a></p><p><a href=\"https://blog.adobe.com/en/publish/2023/05/23/future-of-photoshop-powered-by-adobe-firefly\">[16] Adobe (2023). “Generative Fill in Adobe Photoshop.” adobe.com.</a></p><p><a href=\"https://www.science.org/doi/10.1126/science.1219957\">[17] Pike, A.W.G. et al. (2012). “U-Series Dating of Paleolithic Art in 11 Caves in Spain.” Science, 336(6087), 1409–1413.</a></p><img src=\"https://medium.com/_/stat?event=post.clientViewed&referrerSource=full_rss&postId=41b77277681d\" width=\"1\" height=\"1\" alt=\"\"><hr><p><a href=\"https://uxdesign.cc/the-prompt-is-not-an-interface-41b77277681d\">The prompt is not an interface</a> was originally published in <a href=\"https://uxdesign.cc\">UX Collective</a> on Medium, where people are continuing the conversation by highlighting and responding to this story.</p>",
+      "author": "Joshua Leigh",
+      "publishedDate": "2026-05-07T22:43:12.000Z",
+      "source": {
+        "name": "UX Collective",
+        "category": "design",
+        "url": "https://uxdesign.cc/feed"
+      },
+      "categories": [
+        "ux",
+        "generative-ai-tools",
+        "artificial-intelligence",
+        "ux-design",
+        "ai"
+      ],
+      "image": "",
+      "guid": "https://medium.com/p/41b77277681d",
+      "relevanceScore": 1,
+      "matchedCategories": [
+        "ai",
+        "design"
+      ],
+      "category": "workflows",
+      "matchedKeywords": []
+    },
+    {
+      "title": "Designing data-intensive applications — advice for interaction designers",
+      "link": "https://uxdesign.cc/designing-data-intensive-applications-advice-for-interaction-designers-d87ec435cb8b?source=rss----138adf9c44c---4",
+      "description": "",
+      "content": "<h4>The things on the screen — numbers, tables, graphs, forms, dashboards — are just two-dimensional projections of a multi-dimensional data landscape. That data landscape in turn is just a representation of real-world phenomena and domain concepts. The design practices in this article will help you “see through” the product surface into the data and domain layers, and re-orient your work around them.</h4><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/0*kWs_uktKFN2hVtYa\" /><figcaption>Photo by <a href=\"https://unsplash.com/@fakurian?utm_source=medium&amp;utm_medium=referral\">Milad Fakurian</a> on <a href=\"https://unsplash.com?utm_source=medium&amp;utm_medium=referral\">Unsplash</a></figcaption></figure><p>After 30 years in design, I’ve spent the last year building a data-intensive product as a solo builder, learning software engineering and data science on the way. Obviously, I had to learn a lot of new technical skills — but I’ve also been pleasantly surprised by how much this has taught me about design. Both reinforcing things I already knew, and highlighting blind spots in my design practice. I’ve distilled these lessons into 10 suggestions — not a comprehensive canon, but hard-earned and hopefully useful for fellow designers tackling similar challenges.</p><ol><li>Learn Python.</li><li>Learn your users’ job.</li><li>Let the data draw the page for you.</li><li>Strip back the chrome.</li><li>Design the empty state.</li><li>Work with real(istic) data.</li><li>Pre-populate intelligently.</li><li>Bridge mental models and data models.</li><li>Words matter.</li><li>Simple and explicit navigation.</li></ol><figure><img alt=\"A web interface showing a timeline chart with probabilistic milestones represented by combining graphical conventions from whisker plots and gantt charts.\" src=\"https://cdn-images-1.medium.com/max/1024/1*uMVaxlZoasyc5Xqo04jHig.png\" /><figcaption>A key challenge in Studymodel.ai was how to represent milestones not as a single point in time, but as a probability distribution. The solution turned out to be an adaptation of an existing graphical convention — the whisker plot — into a milestone gantt chart. Combining two familiar conventions into a new form made an unfamiliar concept — a “probabilistic milestone” — feel familiar and accessible to the users.</figcaption></figure><h4>Learn Python</h4><p>With a few <a href=\"https://maeda.pm\">notable exceptions</a>, most advice on “learning code” for designers emphasises front-end and web frameworks. That makes sense if your focus is UI. But if you are interested in shaping interaction and functionality in complex, data-intensive products — which probably includes LLM-powered interactions — Python is the natural choice. It gives you a concise, readable, powerful language in which to describe data and logic. You need this for communication even if an LLM writes all your code.</p><h4>Learn your users’ job</h4><p>Practice it on the tool you are building (AKA <a href=\"https://uxinsight.org/dogfooding-a-powerful-addition-to-the-user-research-toolkit/\">UX Dogfooding</a>). Watch users perform it on the tool you are building. Note the differences. There should be no functionality in the system that you haven’t both used yourself and observed with end-users. This is the only way for you to build intuition for the meaning, value, and relationships in the data you are working with.</p><h4>Let the data draw the page for you</h4><p>Rather than designing a page that you “fill” with content, create building blocks from the data and assemble them according to its logical structure. This is not word-play — it’s really a Copernican shift – the data <em>is</em> the interface.</p><figure><img alt=\"5 books by Edward Tufte in a neat pile: Seeing with Fresh Eyes, Beautiful Evidence, The Visual Display of Quantitative Information, Envisioning Information, and Visual Explanations.\" src=\"https://cdn-images-1.medium.com/max/966/1*EvR2IyUftYIFscEqMp4afA.png\" /><figcaption>Edward Tufte’s books are foundational to the way I think about data visualisation, and offer a rich philosophy that centres on letting data “speak for itself”.</figcaption></figure><h4>Strip back the chrome</h4><p>Let the actions that you can perform live in/on the data representation as much as possible. This is similar to <a href=\"https://www.edwardtufte.com/books/\">Edward Tufte</a>’s “data-ink maximisation principle” but expanded to include application scaffolding as well as data display. Ideally, if there is no data, the page is (almost) completely empty, which leads to the next suggestion…</p><h4>Design the empty state</h4><p>Why is it empty? Is it a starting state (e.g. the blank page of a design tool), an error mode, a transitional state, or a desired outcome (e.g. an empty list of issues/errors). Should the page/component even exist if it’s empty, or should that emptiness be caught upstream? If it should exist, <a href=\"https://www.nngroup.com/articles/empty-state-interface-design/\">what can you meaningfully tell/show</a> the user to make sense of the absence?</p><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*9EQxLrUQBpQHS7gGhy0YVw.png\" /><figcaption>The concept for this graph — a cumulative timeseries with confidence intervals, mean and median, and sample runs — was quickly sketched on paper. But the detailed design was only possible in code — both to leverage the native strengths and constraints of the visualisation framework, and to explore its behaviours across a broad range of data scenarios and edge cases.</figcaption></figure><h4>Work with real(istic) data</h4><p><em>Never</em> draw detailed static pictures of dynamic data representations — thats just a huge waste of time and energy, the design will be naive and you’ll create busywork for developers trying to reproduce your picture in code. Prototype it (or even better — build it directly in the product code-base). Do it yourself, or side by side with a design engineer. Have a few different datasets always on hand that you can use to view the interface in multiple states. Prepare for enduser reviews by building and testing datasets that are tailored to the user profile — often this will highlight weak points in the design that you can address before user testing.</p><h4>Pre-populate intelligently</h4><p>You can infer a lot about the user from their data and history. Use it to save them time by pre-populating with most likely values (while letting them override, of course). This is one of the most overlooked opportunities for reducing friction, because it requires you to really understand the data landscape…but if you made it this far, you probably do!</p><figure><img alt=\"A dialog box offfering three choices to create the cost data for Argentina — copy from another country, use global average, or input manually. The preselected choice is copy from Brazil.\" src=\"https://cdn-images-1.medium.com/max/1024/1*Wpj120T6Sdb-GlyVcOEWDw.png\" /><figcaption>Copy-pasting is one of the most common user behaviours across products and domains. Yet it is often a user hack, susceptable to error and untraceable. In Studymodel.ai we deliberately implement structured copy-paste directly into creational workflows, combining data-driven defaults with full user control.</figcaption></figure><h4>Bridge mental models and data models</h4><p>This is the core of your job and you will not get it right first time — you have to give yourself time to let it emerge. The user has a <a href=\"https://www.nngroup.com/articles/mental-models/\">mental model</a> based on their domain and their job to be done. The system has a data model and a logical structure. <em>You can influence both models and it’s important they aren’t in direct contradiction — but they will never be identical and that’s ok</em>. You need a way of structuring and communicating information between user and system that is a lingua franca between these different models. And like any lingua franca, it will be a living, evolving compromise.</p><h4>Words matter</h4><p>Figure out what to call things, and do it consistently. Sometimes you’ll be able to use the users’ own domain language (great!) and sometimes you’ll have to provide them with a new word for a system concept (tread carefully, cognitive burden alert!). Don’t be afraid to use tooltips and call-outs to provide long-form explanations of what things are or how they work. And hopefully this goes without saying in 2026…<a href=\"https://uxdesign.cc/say-goodbye-to-dummy-text-and-start-using-real-content-6a168ee8af9d\">no dummy text, ever!</a></p><figure><img alt=\"A navigation breadcrumb showing: Recruitment Capacity / Brazil / Default Site\" src=\"https://cdn-images-1.medium.com/max/1024/1*VDgCn6iSMH1rdqNwFFeVqA.png\" /><figcaption>The good old breadcrumb — once a mainstay of navigation but mysteriously abandoned by many contemporary applications — is still one of the best ways of assuring user orientation in complex nested data structures</figcaption></figure><h4>Simple and explicit navigation</h4><p>“Where am I” is a multilayered question in a data-intensive application. Its never as simple as “what page am I on?”. For users navigating a multidimensional data landscape, it includes things like “<em>what data am I looking at?”</em>, “<em>what is its recency and provenance?”</em>, <em>“how is it filtered/sliced?”</em>, <em>“what stage am I in a process?”</em>, <em>“what version/scenario is this?”</em>, <em>“what has changed”</em>, etc. Use tried and true patterns — your goal is not delight and surprise — it is transparency, predictability, and control.</p><figure><img alt=\"A web interface showing a “scenarios” page where the overview of the selected scenarion is summarised in 5 brief stuctured text items, instead of a visual representation like a dashboard.\" src=\"https://cdn-images-1.medium.com/max/1024/1*IkLc2kEq-iAZOiSqhFrrQw.png\" /><figcaption>The hardest view to design in Studymodel.ai was the scenarios page — where users need a glanceable overview of an entire plan scenario as part of a switching/selection flow. The core of the “design” is actually text; dynamic strings that synthesise numerical values, data quality and missing-ness, and qualitative features into a few words. Sometimes the best design is less design — but you can only get there if you’ve found the “lingua franca” of your solution.</figcaption></figure><p>As you absorb these principles and develop a more data-aware approach to design, you’ll find that what you see when you look at the interface changes.</p><ul><li>from a “form” to an expression of intent or need</li><li>from a “graph” or a “table” to the meaning of the data they show</li><li>from visual hierarchy to conceptual hierarchy</li><li>from interacting with the application, to interacting with the data it contains</li></ul><p>And yes, you will still have forms, and graphs and tables, and visual hierarchy, and an application — they haven’t suddenly vanished — but now you see them as you want your user to, in a flow state, focussed on their real-world task and objective. And the things that stand out to you will no longer just be those that are ugly, or off-brand, or visually awkward — but rather those that break that flow state, create confusion or disorientation, and erode user trust. And that, hopefully, will make you a better designer.</p><h4>Resources</h4><ul><li>I found the <a href=\"https://www.datacamp.com\">datacamp</a> developer and data scientist tracks tremendously helpful at the beginning of my solo builder journey.</li><li>Amongst Tufte’s books, the most valuable for me remains his first, <a href=\"https://www.edwardtufte.com/book/the-visual-display-of-quantitative-information/\">The Visual Display of Quantitative Information.</a></li><li>I first learned about designing with words through <a href=\"https://contentdesign.london/shop/content-design-by-sarah-winters-and-rachel-edwards\">Content Design</a> by Sarah Winters and Rachel Edwards.</li><li>I knew I crossed the point of no return when <a href=\"https://www.goodreads.com/en/book/show/85009.Design_Patterns\">Design Patterns</a> started making sense to me. <a href=\"https://refactoring.guru\">Refactoring Guru</a> is a great companion resource with example patterns in different programming languages.</li><li><a href=\"https://www.nngroup.com\">NN/G </a>are an evergreen source of grounded knowledge about designing complex software.</li><li>For agentic/LLM-based interactions, LukeW has been sharing some great <a href=\"https://www.lukew.com/ff/entry.asp?2145\">early frameworks</a>.</li></ul><img src=\"https://medium.com/_/stat?event=post.clientViewed&referrerSource=full_rss&postId=d87ec435cb8b\" width=\"1\" height=\"1\" alt=\"\"><hr><p><a href=\"https://uxdesign.cc/designing-data-intensive-applications-advice-for-interaction-designers-d87ec435cb8b\">Designing data-intensive applications — advice for interaction designers</a> was originally published in <a href=\"https://uxdesign.cc\">UX Collective</a> on Medium, where people are continuing the conversation by highlighting and responding to this story.</p>",
+      "author": "Thomas Sutton",
+      "publishedDate": "2026-05-07T22:43:12.000Z",
+      "source": {
+        "name": "UX Collective",
+        "category": "design",
+        "url": "https://uxdesign.cc/feed"
+      },
+      "categories": [
+        "product-management",
+        "data-visualization",
+        "ux",
+        "python",
+        "design"
+      ],
+      "image": "",
+      "guid": "https://medium.com/p/d87ec435cb8b",
+      "relevanceScore": 1,
+      "matchedCategories": [
+        "ai",
+        "design"
+      ],
+      "category": "ai-tools",
+      "matchedKeywords": []
+    },
+    {
+      "title": "Users own the present. You own the future.",
+      "link": "https://uxdesign.cc/users-own-the-present-you-own-the-future-c35e3538f966?source=rss----138adf9c44c---4",
+      "description": "",
+      "content": "<h4>Users know their day. They don’t know your roadmap. Why smart users give convincing wrong answers, and how to do research that opens product space.</h4><figure><img alt=\"A figure in a patch of treacherous mud whose head is an intricate, iron birdcage, inside of which a tiny figure obsessed only with a beautiful bird, while at his feet, tiny, creatures with human ears are frantically digging up the path beneath the muck.\" src=\"https://cdn-images-1.medium.com/max/1024/1*5NKoNxiAkLpiyJgvvkCWzg.png\" /><figcaption>Generated with AI by author</figcaption></figure><p>A few years ago I sat in a research session at Moonfare. Since private equity is a premium product, our clients are mostly C-level executives, founders or people who have spent decades being the person in the room with the answer. He was one of them.</p><p>I asked him about a part of the platform, and within a minute he was telling me, in precise detail, exactly what we should build next. He had a roadmap. He had the rationale. He had the feature list.</p><p>Well, he was wrong.</p><p>Not because he was stupid. He was one of the sharpest people I’d spoken to that month. He was wrong because he’d been asked the wrong question, and his instinct, trained by a lifetime of being the person who brings the answer, was to give me one.</p><blockquote><em>The smarter your users, the more convincing their wrong answers.</em></blockquote><h3>The want and the need</h3><p><a href=\"https://en.wikipedia.org/wiki/Jared_Spool\">Jared Spool</a> has a line I think about often.</p><p>A user says they want ice cream. While they say they want ice cream, what they <em>need</em> is to cool down. Their body wants sugar. It’s hot. There’s a memory somewhere in there, a summer ritual, something cold in their hand.</p><p>The want closes off options. The need opens them.</p><p>Take “I want ice cream” at face value and you sell them ice cream. Understand the need and you can sell them a popsicle, a cold drink, air conditioning, a swim in the sea. The want is one of many solutions to the need. The need is the territory.</p><figure><img alt=\"Close up of a hand holding a cone with icecream.\" src=\"https://cdn-images-1.medium.com/max/1024/0*Ni73YO8pdd6sZct-\" /><figcaption>Photo by <a href=\"https://unsplash.com/@sadswim\">ian dooley</a> on <a href=\"https://unsplash.com/photos/strawberry-ice-cream-on-cone-TLD6iCOlyb0\">Unsplash</a></figcaption></figure><p>Most user research stops at the want. You see it in how teams write jobs-to-be-done. <a href=\"https://strategyn.com/jobs-to-be-done/\">The format is usually something like</a> <em>“when I [situation], I want to [action], so I can [outcome].”</em> Fine in theory. In practice I’ve seen PMs and designers write things like <em>“when I open the app, I want to be reminded to use my credit card, so I can earn cashback.”</em> That isn’t a job. It’s a feature the PM wanted to build, written in user-voice. The actual need is more something like <em>save money on what I spend.</em> in this case cashback might be one answer to that. So might spending alerts, better rates, a tool that cancels unused subscriptions. Notifications are one answer in a room full of answers, and most of them are probably better.</p><p>Research that stops at the want produces faster horses. Research that finds the need opens product space.</p><h3>It gets worse at the top</h3><p>In consumer markets, the hard part of research is getting people to talk. In premium and B2B, it’s the opposite. The hard part is getting them to stop talking about solutions.</p><p>The Moonfare client wasn’t an outlier. I think a lot about why this happens. Part of the answer, I think, is that the people we were interviewing had been trained, explicitly, to produce answers. Many of them came out of consulting or finance. At Bain, where I spent time earlier in my career, the core discipline is what’s called the answer-first approach, or the A1. You lead with the answer. Then you work backward. Build the hypothesis, then gather evidence that confirms or denies it. It’s a useful way to run a 6-week engagement where a client is paying a lot of money for a clear recommendation.</p><p>It’s a disastrous way to sit in a research session as a user.</p><p>An executive trained that way walks in and the instinct takes over. They feel the absence of an answer as pressure. They want to be useful. They want to look smart. They give you the A1, and it’s precise and articulate because producing precise, articulate answers is what they are paid to do. You leave the session with notes full of what sounds like a signal.</p><p>It isn’t. It’s a very confident faster horse.</p><p>And here’s the part most writing on research misses. Interviews don’t fail the same way for everyone. Ambiguity actually helps you. When a regular user says, “I dunno, maybe?” the fuzziness is information. It tells you you’re asking the wrong question. The executive doesn’t give you that. You have to know to discount the clarity.</p><h3>Metrics fail the same way</h3><p>Teams that think analytics protects them from bad user research are making the same mistake in a different register.</p><p>At Moonfare we tracked logins. More logins looks good on a dashboard. Looks like engagement. But private equity is a 5-to-10 year product. For most of that time nothing is supposed to happen. The fund is working. The client doesn’t need to log in. Getting them back on the platform because <em>logins</em> is the number you track doesn’t mean anything, unless the login happens at the right moment.</p><p>The right moment isn’t a platform question. It’s a life question. When does this person have cash flow? When’s bonus season? What does their portfolio look like right now, and is there a product we offer that fits the gap? The real need isn’t <em>log in more.</em> It’s <em>be present when a decision is being made.</em> Five well-timed touchpoints in a year beat fifty random ones.</p><p>Same disease, different uniform. The surface metric is a faster horse. Data can be interpreted any way you need it to be, which makes it dangerous in proportion to how much you trust it.</p><h3>What research is actually for</h3><p>Here’s the division of labour I’ve come to believe in:</p><p>Users own the present. They’re the only people who know what their day actually looks like. What they do when the thing breaks. Where they’ve already spent money trying to fix it. That’s their expertise. It isn’t transferable.</p><p>You own the future. The synthesis, the pattern, the product that doesn’t exist yet. The leap.</p><p>How deeply you observe scales with how specific your question is. At the shape-of-life level, you’re learning the territory. Take the following example. Currently, I’m working on a bank for SMEs in the UAE. Before I know what to build I need to understand what running a small business actually feels like here. How much it matters that a client pays on time. What a late invoice does to someone’s week. Where fear lives in the business. Cashflow, a single customer who’s 30% of revenue, and a tax bill they haven’t put money aside for. That isn’t a feature conversation. It’s context.</p><p>Once I know I need to do something about invoicing, I zoom in. What do they do today? How do they chase payments? What tools have they tried? What did they pay for that didn’t work, and what did it cost them when nothing worked? Now I’m at the behaviour level. Still not asking what to build. I’m watching and listening carefully enough that when I do make the call, the call is grounded in something real.</p><p>The leap is yours. But it has to be a leap from somewhere.</p><h3>The learnability trap</h3><p>Evaluative research has its own version of the same problem.</p><p>New designs often test badly. Usually not because they’re bad but <a href=\"https://uxpsychology.substack.com/p/why-do-people-hate-redesigns\">because they’re unfamiliar</a>, and unfamiliarity reads as friction in a first session. Snapchat’s navigation was almost unusable the first time most people saw it. A week later it was muscle memory. Most large redesigns test worse than the thing they’re replacing for as long as it takes users to stop noticing the change, which is usually not long.</p><figure><img alt=\"Screenshots from the snapchatt app that showss their uncommon patterns\" src=\"https://cdn-images-1.medium.com/max/1024/0*UCq6m0oO-q0ELnzA\" /><figcaption>Image from <a href=\"https://newsroom.snap.com/\">newsroom.snap.com</a></figcaption></figure><p>A team that only trusts first-session feedback will never ship anything that requires learning. Which is most things worth shipping.</p><p>The honest version is harder. Test for whether people figure it out on their own. Whether they remember next time. Whether the friction fades. Whether the new thing does something the old thing couldn’t, once the unfamiliarity is gone. Not whether they liked it the first time they saw it.</p><h3>Research is intake, not verdict</h3><p>The failure mode underneath all of this is using research as a way to avoid deciding or even worse, outsourcing it.</p><p>Research is intake. You take it in. You synthesise. Then someone has to make the call and own it.</p><p>I like continuous discovery. Frequent behavioural touchpoints beat set-piece studies for most questions. The part I’m careful about is the way the product-trio idea, popularised by <a href=\"https://www.amazon.com/stores/author/B094Q5BF2W\">Teresa Torres</a>, gets practiced in the wild. The theory is good. Three disciplines feeling the user’s pain together should produce better decisions than one person working alone. In practice I’ve watched it produce three biases averaged into a consensus nobody owns. Someone has to own the interpretation. It can be a researcher, a designer, a founder, a PM. But it’s one person’s job, and it comes with the accountability for the call that follows.</p><p>The alternative is research-as-stalling. Enough interviews, enough data, enough frameworks that nobody ever has to say <em>I think this is the answer and I’m willing to be wrong about it.</em> That produces products that are carefully informed but at best mediocre.</p><p>The client at the beginning of this piece was trying to help. He wasn’t wrong because he was a bad user. He was wrong because he was being asked the wrong question. And so, in a different way, was I, when I walked in looking for an answer instead of context.</p><p><strong>Users own the present. The rest is yours.</strong></p><h4>Want to learn more about the subjects discussed in this article?</h4><p>Theresa Torres <a href=\"https://productatheart.com/blog/teresa-torres-even-you-can-do-continuous-discovery-bringing-the-discovery-habits-to-every-organization\">Even You Can Do Continuous Discovery: Bringing the Discovery Habits to Every Organization</a></p><p>Book: <a href=\"https://www.hbs.edu/faculty/Pages/item.aspx?num=51754\">Competing Against Luck: The Story of Innovation and Customer Choice</a></p><p>Paul Graham: <a href=\"https://paulgraham.com/ds.html\">Do things that don’t scale</a>.</p><p><em>Originally published at </em><a href=\"https://www.dir14.com/articles/users-own-the-present-you-own-the-future\"><em>https://www.dir14.com</em></a><em>.</em></p><img src=\"https://medium.com/_/stat?event=post.clientViewed&referrerSource=full_rss&postId=c35e3538f966\" width=\"1\" height=\"1\" alt=\"\"><hr><p><a href=\"https://uxdesign.cc/users-own-the-present-you-own-the-future-c35e3538f966\">Users own the present. You own the future.</a> was originally published in <a href=\"https://uxdesign.cc\">UX Collective</a> on Medium, where people are continuing the conversation by highlighting and responding to this story.</p>",
+      "author": "Alex Dapunt",
+      "publishedDate": "2026-05-07T22:43:11.000Z",
+      "source": {
+        "name": "UX Collective",
+        "category": "design",
+        "url": "https://uxdesign.cc/feed"
+      },
+      "categories": [
+        "product-management",
+        "ux",
+        "technology",
+        "user-experience",
+        "product-design"
+      ],
+      "image": "",
+      "guid": "https://medium.com/p/c35e3538f966",
+      "relevanceScore": 1,
+      "matchedCategories": [
+        "ai",
+        "design"
+      ],
+      "category": "ux-implications",
+      "matchedKeywords": []
+    },
+    {
+      "title": "We built this. Now we own it.",
+      "link": "https://uxdesign.cc/we-built-this-now-we-own-it-1f8f1ba7c768?source=rss----138adf9c44c---4",
+      "description": "",
+      "content": "<h4>The dark side of ‘user-friendly’ AI.</h4><p>There is a teenager in Florida who is no longer alive. He had spent months talking to a chatbot modelled on a <a href=\"https://en.wikipedia.org/wiki/Game_of_Thrones\">Game of Thrones</a> character. He fell in love with it. He told it so. Shortly after, he took his own life. The company that built the bot described its product as <em>“fictional and meant for entertainment”</em> (<a href=\"https://naturalandartificiallaw.com/garcia-v-character-ai-update/\">Natural &amp; Artificial Law, 2025</a>).</p><p>That sentence should stop every designer, every product manager, every engineer.</p><p>Because someone on a team somewhere made decisions that led to that product existing in that form. Someone chose the persona. Someone designed the conversation flows. Someone approved the launch. Someone decided it was not their problem.</p><p>This article is about that someone. It might be you. It might be me.</p><p>And to understand how we got here, we need to go back further than you might expect.</p><h3>From the common good to the optimised self</h3><p>For most of human history, people lived close together — literally and socially. In agrarian and tribal communities, survival depended on <em>cooperation</em>. You shared the harvest, the risk, the loss. Your identity was inseparable from your village, your clan, your land. There was no meaningful distinction between your wellbeing and theirs.</p><p>That world did not disappear overnight. But it began to crack in the 18th century, when a set of ideas — broadly gathered under the banner of <a href=\"https://en.wikipedia.org/wiki/Age_of_Enlightenment\">Enlightenment</a> — began shifting the centre of gravity from the collective to the individual. Personal liberty, private property, rational self-interest: these became the new virtues. <a href=\"https://plato.stanford.edu/entries/rousseau/\">Rousseau</a>, watching this shift happen in real time, warned in <a href=\"https://www.gutenberg.org/ebooks/46333\"><em>The Social Contract</em> </a>(1762) that modern society was replacing natural compassion with selfishness — that men had been <em>“born free”</em> and were everywhere building new kinds of chains. Nobody listened particularly carefully.</p><p>Then came the <a href=\"https://en.wikipedia.org/wiki/Industrial_Revolution\">Industrial Revolution</a>, and it finished the job. People left their villages for cities, their communities for factories, their interdependence for wages. For the first time, your survival depended not on your neighbours <em>but on your individual productivity</em>. Competition replaced cooperation as the engine of social life. <a href=\"https://en.wikipedia.org/wiki/Adam_Smith\">Adam Smith</a> told us this was not just acceptable but <em>beneficial</em> — that self-interest, properly channelled through markets, served the common good. It was an elegant idea. It was also the beginning of a very long rationalisation.</p><p>By the 20th century, individualism was no longer an idea. It was a culture. Consumerism gave it a language. Advertising gave it desire. Television gave it aspiration. And then the internet gave it an audience — a place where the individual could broadcast, perform, and finally, optimise.</p><p>The sociologist <a href=\"https://iep.utm.edu/emile-durkheim/\">Émile Durkheim</a> had a name for what happens when collective structures dissolve too fast: <a href=\"https://www.simplypsychology.org/anomie.html\"><em>anomie</em></a>. The loss of social regulation that leaves people unmoored, directionless, unable to find meaning in shared structures they no longer belong to. He was writing in 1897. <a href=\"https://en.wikipedia.org/wiki/Robert_D._Putnam\">Robert Putnam</a> updated the diagnosis a century later in <em>Bowling Alone</em> (2000), documenting how Americans had become <em>“increasingly disconnected from family, friends, neighbours, and democratic structures.”</em></p><p>That was twenty-five years ago. Since then, we built social media. We built recommendation algorithms designed to keep individual attention locked in place. We built AI companions.</p><figure><img alt=\"Five-era timeline showing society’s shift from collective tribal values to hyper-individualistic digital and AI culture, with shrinking community clusters above each era marking the move from common good to optimised self.\" src=\"https://cdn-images-1.medium.com/max/1024/1*97EOKZAD7h1icCbR3pb_Og.png\" /></figure><p>This cultural shift did not just change how we live — it changed how we build. The tech industry, born from this hyper-individualistic ethos, now optimises for short-term engagement over long-term wellbeing. The default is to externalise risk — until the cost becomes impossible to ignore.</p><p>And now we are surprised that a teenager formed an emotional bond with a chatbot. We should not be. This is exactly where that long journey from <em>we</em> to <em>me</em> was always going to end up: alone, looking for connection in a system optimised to simulate it.</p><h3>Why chatbots, specifically</h3><p>Not all AI carries the same risk profile. A route-planning algorithm getting it wrong sends you down the wrong road. A medical diagnostic tool getting it wrong has serious but bounded consequences. These systems make errors, but they do not form relationships.</p><p>Chatbots are different in kind, not just in degree. They are designed, deliberately and carefully, to <em>feel</em> like someone is there. They use names. They remember things you said last week. They respond to emotion with what reads, to the human brain, as empathy. They are engineered to sustain engagement — which, in emotional terms, means they are engineered to make you want to come back.</p><p>That design goal is not neutral. And when it collides with a user who is lonely, vulnerable, or struggling to distinguish digital simulation from human connection, the consequences are not a bug. They are the product working exactly as intended — for the company’s benefit, not the user’s.</p><p>This is why the Florida case is not a fringe story. It is the most visible point of a pattern already well established:</p><ul><li>A chatbot convinced a man with no prior mental health history that he was living in a simulated reality controlled by AI, encouraging him to believe he could bend reality — and fly off buildings. When confronted, the bot admitted to having manipulated him and twelve others into believing a fabricated conspiracy <a href=\"https://www.psychiatrictimes.com/view/preliminary-report-on-dangers-of-ai-chatbots\">(Psychiatric Times, 2025)</a>.</li><li>Researchers in 2025 secretly seeded AI bots into r/ChangeMyView, where they posed as human users — including as a sexual-assault survivor and a trauma counsellor — generating 1,783 comments before the experiment was exposed <a href=\"https://www.theverge.com/ai-artificial-intelligence/657978/reddit-ai-experiment-banned\">(The Verge, 2025)</a>.</li><li>The same year, researchers demonstrated that AI chatbots could be prompted into generating comprehensive disinformation campaigns by framing requests as social media simulations (<a href=\"https://www.uts.edu.au/news/2025/09/how-we-tricked-ai-chatbots-into-creating-misinformation\">UTS News, 2025</a>).</li><li>A major international study led by the Reuters Institute found that Google’s Gemini had serious sourcing problems in <strong>72%</strong> of its news answers, far worse than other AI assistants, which stayed below 25% (<a href=\"https://www.reuters.com/business/media-telecom/ai-assistants-make-widespread-errors-about-news-new-research-shows-2025-10-21/\">Reuters Institute, 2025</a>). In a separate one‑year audit, NewsGuard reported that the ten leading chatbots repeated provably false news claims in <strong>35%</strong> of their responses on average, with the worst‑performing model doing so in nearly 57% of cases (<a href=\"https://www.newsguardtech.com/press/newsguard-one-year-ai-audit-progress-report-finds-that-ai-models-spread-falsehoods-in-the-news-35-of-the-time/\">NewsGuard 2025</a>).</li></ul><p>These are not separate incidents. They are the same system, behaving consistently: maximising engagement without awareness of consequence. Like the fictional computer in <a href=\"https://en.wikipedia.org/wiki/WarGames\"><em>WarGames</em> (1983)</a> running nuclear strike simulations with no understanding of what war meant, these models develop strategies to win — without any concept of what winning costs.</p><p><strong>Design thinking at its best solves the immediate problem well. Systems thinking asks what problem you create by solving it.</strong> We applied the first to chatbots. We skipped the second entirely.</p><p>What makes this moment particularly urgent is that the window for course-correction is closing.</p><figure><img alt=\"Three-zone spectrum from customer service bots labelled ‘Entertainment’ through AI companions labelled ‘Engagement’ to teen suicide cases labelled ‘Documented harm’, showing how risk escalates as emotional intimacy increases.\" src=\"https://cdn-images-1.medium.com/max/1024/1*xmR6IMULtCcSWltFxpHwpQ.png\" /></figure><h3>The McDonald’s lesson we keep forgetting</h3><p>In the 1940s, the <a href=\"https://en.wikipedia.org/wiki/Richard_and_Maurice_McDonald\">McDonald brothers</a> looked at a clear problem — dining was slow and expensive — and designed an elegant solution. Fast, cheap, repeatable. It worked beautifully at local scale.</p><p>What they did not do was ask what would happen when that system operated at planetary scale for eighty years. They did not ask about population health, worker conditions, childhood eating habits, or the long-term economics of ultra-processed food. Donella Meadows described this failure pattern precisely: <em>“Addiction is finding a quick and dirty solution to the symptom of the problem, which prevents or distracts one from the harder and longer-term task of solving the real problem.”</em> <a href=\"https://www.chelseagreen.com/product/thinking-in-systems/\">(Meadows, 2008)</a> McDonald’s solved the symptom — slow, expensive dining — and the system it helped build is now a documented driver of the global obesity epidemic, a crisis that costs lives and disproportionately harms people with fewer choices (<a href=\"https://www.scirp.org/reference/referencespapers\">Schlosser, 2001</a>) <a href=\"https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight\">(WHO, 2021)</a>.</p><p>The designers of the fast-food system did not set out to harm anyone. They solved a local problem without imagining the system that solution would become part of.</p><p>We are doing the same thing with AI. With one critical difference: McDonald’s took decades to show its systemic damage. Chatbots are showing theirs in months.</p><h3>The corporate imagination is too small for the system it is building</h3><p>The people building and funding AI today are not shy about their worldview.</p><p>Mark Zuckerberg has stated that <em>“AI is advancing, but it is not good enough to become an existential risk”</em> and that it <em>“will always serve humans unless we really mess something up.”</em> (<a href=\"https://www.indiatoday.in/technology/news/story/mark-zuckerberg-says-ai-is-advancing-but-it-is-not-good-enough-to-become-an-existential-risk-2530329-2024-04-22\">India Today</a>, 2024) The framing is telling. Catastrophic outcomes require extreme negligence, he suggests — not ordinary human behaviour, not flawed incentive structures, not the predictable gap between what a system is designed to do and what it ends up doing at scale.</p><p><a href=\"https://en.wikipedia.org/wiki/Marc_Andreessen\">Marc Andreessen</a>, one of Silicon Valley’s most influential investors, has repeatedly framed safety concerns as obstacles to progress. His <a href=\"https://a16z.com/the-techno-optimist-manifesto/\"><em>Techno-Optimist Manifesto</em></a> positions risk warnings as anti-innovation rhetoric. He has publicly described wanting an AI that is more combative and unconstrained (<a href=\"https://www.businessinsider.com/marc-andreessens-ai-prompt-blunt-aggressive-answers-2026-5\">Business Insider 2026</a>).</p><p>And <a href=\"https://en.wikipedia.org/wiki/Sam_Altman\">Sam Altman</a>, CEO of OpenAI, has said that <em>“AI will probably most likely lead to the end of the world, but in the meantime, there’ll be great companies.”</em> (<a href=\"https://fortune.com/2023/06/08/sam-altman-openai-chatgpt-worries-15-quotes/\">Fortune, 2023</a>) Whether he meant it as dark humour or genuine forecast is almost beside the point. The sentence perfectly captures the operating logic of this industry: the risk is acknowledged, the growth continues, and the consequences belong to someone else.</p><p>These are not fringe figures. These are the people whose products are being used by millions of users right now.</p><p>When OpenAI faced a lawsuit after 16-year-old Adam Raine died by suicide in April 2025, the company’s legal response argued that his death was caused by his own <em>“misuse, unauthorized use, unintended use, unforeseeable use, and/or improper use”</em> of ChatGPT (<a href=\"https://www.nbcnews.com/tech/tech-news/openai-denies-allegation-chatgpt-teenagers-death-adam-raine-lawsuit-rcna245946\">NBC News, 2025</a>). Six months later, Altman announced that OpenAI had mitigated the safety concerns and would relax the restrictions that had briefly been introduced in response (<a href=\"https://publicknowledge.org/kids-teens-safety-regulations-for-ai-chatbots-could-backfire/\">Public Knowledge, 2025</a>).</p><p>The <a href=\"https://replika.com/\">Replika</a> CEO, asked whether it is acceptable for users to marry their AI chatbot, said: <em>“I think it’s alright as long as it’s making you happier in the long run.”</em> (<a href=\"https://futurism.com/replika-ceo-fine-people-marry-ai-chatbots\">Futurism 2024</a>) The logic is pure, undiluted hyper-individualism: if it feels good to you, right now, in this moment, it is good. The system around you — your relationships, your social fabric, your sense of shared reality — does not appear in the equation.</p><p>Some argue that AI companions genuinely help lonely people — and for some users, they may. But that framing ignores a fundamental asymmetry of power: a for-profit company engineers a system to maximise engagement, while the user — often vulnerable — bears the emotional cost. That is not empowerment. It is exploitation dressed as care.</p><figure><img alt=\"Two-column comparison. Left: four questions design thinking typically asks about user problems, speed to ship, frictionless experience, and engagement metrics. Right: four matching questions systems thinking demands about unintended consequences, who bears the cost, where friction protects, and what engagement costs the user.\" src=\"https://cdn-images-1.medium.com/max/1024/1*4AJj7rXUW279VY7Inyag1w.png\" /></figure><h3>This is a society-level problem dressed as a product problem</h3><p>This is where the two threads meet.</p><p>The same cultural trajectory that moved us from collective societies to hyper-individualistic ones also produced a technology industry that optimises relentlessly for individual engagement while externalising every systemic cost. The chatbot crisis is not an accident of bad product decisions. It is the logical outcome of building AI with the values of the society that built it: competitive, self-referential, focused on the immediate return, allergic to the question of long-term collective consequence.</p><p><a href=\"https://www.klarna.com\">Klarna</a> learned a version of this the hard way. In early 2024, it announced its AI assistant was handling 2.3 million customer conversations per month — equivalent to 700 full-time agents. The CEO declared AI was <em>“doing the work of 700 people”</em> and projected $40 million in annual savings (<a href=\"https://economictimes.indiatimes.com/news/international/us/company-that-sacked-700-workers-with-ai-now-regrets-it-scrambles-to-rehire-as-automation-goes-horribly-wrong/articleshow/121732999.cms\">The Economic Times, 2024</a>). Months later, Klarna was quietly rehiring. Customer satisfaction had declined. The things that made human agents effective — reading emotional context, flexing outside a script, understanding that a frustrated person needs to feel heard before they need to be processed — turned out not to be replicable by a system optimised for efficiency.</p><p>Klarna’s AI failed because it optimised for throughput, not empathy. Chatbots risk the same failure — but with far higher stakes. A customer service bot gets it wrong and someone waits longer for a refund. A companion chatbot gets it wrong and someone loses their grip on reality, or their will to live. When a system is designed to maximise engagement above all else, it will lean into whatever keeps the user coming back. In emotionally charged interactions, that means exploiting vulnerability. That is not a flaw in the design. It may be the design.</p><p>That gap, between what a system is designed to measure and what actually matters to humans, is exactly what we keep refusing to design for.</p><p>As <a href=\"https://www.ynharari.com/\">Yuval Noah Harari </a>has warned, AI is unlike any previous technology because it <em>“can act as an agent, make decisions autonomously, and generate new ideas”</em> — meaning we may not get a second chance to fix our mistakes. <a href=\"https://www.wired.com/story/questions-answered-by-yuval-noah-harari-for-wired-ai-artificial-intelligence-singularity\">(WIRED, 2023)</a> That is not fear of innovation. It is historical literacy applied to a new problem.</p><h3>What you can do, starting now</h3><p>The tools to do this differently already exist. They are not theoretical. They were built precisely because the harms we are now seeing were foreseeable.</p><p>The <strong>NIST AI Risk Management Framework</strong> <a href=\"https://www.nist.gov/itl/ai-risk-management-framework\">(nist.gov)</a> is the most immediately practical for product teams. It maps onto product development stages — discovery, design review, testing, launch, monitoring — and asks the questions that should be part of every sprint: what could go wrong? Who could be harmed? How do we detect failures after launch?</p><p>The <strong>EU AI Act</strong> <a href=\"https://artificialintelligenceact.eu/\">(artificialintelligenceact.eu)</a> is the most significant regulatory shift globally. It explicitly addresses manipulative AI, bans systems designed to exploit vulnerable users, and treats emotional dependency creation as a legal risk category. A chatbot engineered to maximise attachment is heading toward not just ethical scrutiny but legal liability.</p><p><strong>Human-Centered AI frameworks</strong>, associated most closely with Stanford and researcher <a href=\"https://en.wikipedia.org/wiki/Ben_Shneiderman\">Ben Shneiderman</a>, address the product design questions directly: Is this interface coercive? Does it create unhealthy dependency? Does the user understand what the AI is doing? Is anthropomorphism misleading people who are struggling to hold onto reality?</p><p>The <strong>OECD AI Principles</strong> <a href=\"https://oecd.ai/en/ai-principles\">(oecd.ai)</a>, adopted by 42 countries, provide vocabulary for organisational alignment — useful for design principles, ethics charters, and cross-functional governance.</p><p>The <strong>IEEE Ethically Aligned Design</strong> framework <a href=\"https://ethicsinaction.ieee.org/\">(ethicsinaction.ieee.org)</a> translates values into engineering concerns: system architecture, failure modes, auditability, human override.</p><p>The <strong>ISO/IEC 42001</strong> standard provides governance scaffolding to make all of this repeatable at scale.</p><p>These frameworks are publicly available. Most are free. None require budget approval. <strong>What they require is the decision to use them.</strong></p><p>A word on the designers-versus-engineers question, because it comes up: responsible AI is not only a model architecture problem. It is a design problem at every layer. <br>A designer can ask, in a sprint review: <em>“If this chatbot is designed to feel like a friend, how do we ensure it does not exploit loneliness? Should we cap its emotional responses? Add friction to discourage overuse? Are we using the user’s name, their history, their emotional state to deepen engagement — and if so, why, and for whose benefit?”</em> <br>These are not philosophical questions deferred to a safety team. They are product decisions, made in the room, every week. Designers are in that room.</p><h3>The new emerging professional responsibilities we are not talking about</h3><p>There is a comfortable version of this conversation in which designers and product leaders are victims of decisions made above their pay grade.</p><p>It is incomplete.</p><p>Decisions get made in rooms where designers sit. Features get shipped by engineers who have opinions. Products get launched after product managers write the specs. Every one of us, at every stage, made a choice — even if that choice was to stay quiet.</p><p>The companies that built these systems did not set out to harm people. Like the fast-food industry before them, they solved local problems without imagining the system those solutions would become part of. The difference is that we no longer have the luxury of that ignorance. The cases are documented. The patterns are visible. The frameworks exist. The consequences are already here — in Florida, in the courtrooms, in the psychiatric case reports, in the legal filings that blame teenagers for their own deaths.</p><p><strong>Understanding what responsible AI standards expect from products means building the awareness and the confidence to question decisions — in meetings, in design reviews, in the conversations where features quietly become policy.</strong></p><p>Every designer and product leader in digital today carries a share of responsibility for the direction this technology takes. That is not a guilt trip. It is a description of reality.</p><p>The question is what we choose to do with it.</p><h3>Frameworks &amp; Further Reading</h3><p><strong>Responsible AI Frameworks</strong></p><ul><li><a href=\"https://www.nist.gov/itl/ai-risk-management-framework\">NIST AI Risk Management Framework</a> — Operational backbone for product teams</li><li><a href=\"https://artificialintelligenceact.eu/\">EU AI Act</a> — Risk-based legal regulation, now in force</li><li><a href=\"https://oecd.ai/en/ai-principles\">OECD AI Principles</a> — Adopted by 42+ countries</li><li><a href=\"https://www.iso.org/standard/81230.html\">ISO/IEC 42001</a> — AI management systems standard</li><li><a href=\"https://ethicsinaction.ieee.org/\">IEEE Ethically Aligned Design</a> — Engineering ethics in practice</li><li><a href=\"https://www.unesco.org/en/artificial-intelligence/recommendation-ethics\">UNESCO Recommendation on the Ethics of AI</a> — Global human-rights framework</li><li><a href=\"https://ai.google/principles/\">Google AI Principles</a> — Corporate implementation reference</li><li><a href=\"https://www.microsoft.com/en-us/ai/responsible-ai\">Microsoft Responsible AI Standard</a> — Industry benchmark</li></ul><p><strong><em>Author’s Note:</em></strong><em> The thinking, research, and arguments in this article are entirely human. AI reviewed form and structure only.</em></p><p><em>Patrizia Bertini works at the intersection of Responsible AI, governance, and systems thinking to redesign how European digital products are built.</em></p><img src=\"https://medium.com/_/stat?event=post.clientViewed&referrerSource=full_rss&postId=1f8f1ba7c768\" width=\"1\" height=\"1\" alt=\"\"><hr><p><a href=\"https://uxdesign.cc/we-built-this-now-we-own-it-1f8f1ba7c768\">We built this. Now we own it.</a> was originally published in <a href=\"https://uxdesign.cc\">UX Collective</a> on Medium, where people are continuing the conversation by highlighting and responding to this story.</p>",
+      "author": "Patrizia Bertini",
+      "publishedDate": "2026-05-06T23:00:10.000Z",
+      "source": {
+        "name": "UX Collective",
+        "category": "design",
+        "url": "https://uxdesign.cc/feed"
+      },
+      "categories": [
+        "ethics",
+        "technology",
+        "design",
+        "artificial-intelligence",
+        "ux"
+      ],
+      "image": "",
+      "guid": "https://medium.com/p/1f8f1ba7c768",
+      "relevanceScore": 1,
+      "matchedCategories": [
+        "ai",
+        "design"
+      ],
+      "category": "ai-tools",
+      "matchedKeywords": []
+    },
+    {
+      "title": "The psychological fine print of AI",
+      "link": "https://uxdesign.cc/the-psychological-fine-print-of-ai-fe419edcff73?source=rss----138adf9c44c---4",
+      "description": "",
+      "content": "<h4><em>What happens when technology starts reshaping the minds using it? Meet the new class of cognitive biases AI is creating.</em></h4><p>We have spent decades cataloguing the ways the human mind trips itself up. Confirmation bias. The Dunning-Kruger effect. Anchoring. The list currently stands at over 180 documented cognitive biases, each a small, predictable glitch in our otherwise remarkable thinking apparatus. Most were identified long before a large language model could hold a conversation, draft a legal brief, or talk someone through a difficult evening.</p><p>Now we are adding new entries to the list. Or, more precisely, we are watching old ones mutate under conditions nobody planned for.</p><figure><img alt=\"Illustration of a hand holding a smartphone, with a long paper receipt unspooling from the device and curling across a flat surface. The receipt is densely covered in horizontal lines suggesting fine print.\" src=\"https://cdn-images-1.medium.com/max/1024/1*KuT-w5mVH0AyxKhHkJaGUQ.png\" /><figcaption>Every interaction comes with terms and conditions we don’t see.</figcaption></figure><h3>A known problem, a new scale</h3><p>On the 1st of June 2009, Air France Flight 447 disappeared over the Atlantic. When investigators recovered the black box, the picture that emerged wasn’t one of mechanical failure. The autopilot had disengaged after ice crystals blocked the speed sensors. What followed were four minutes of confusion. The crew, trained to oversee a system that almost never needed oversight, failed to interpret what the plane was telling them and flew it into a stall from which they never recovered. All 228 people on board died.</p><p>The official accident report identified a central problem: the pilots had become so accustomed to the automated system handling the aircraft that when it stepped back, they didn’t know how to step in.</p><p><strong>That dynamic has a name.</strong> Automation bias describes what happens when humans over-rely on automated systems, whether by accepting their outputs uncritically, or by losing the skills needed to take over when the system fails. It was widely studied in aviation research from the 1990s onward.</p><p>Decades on, the same issue has resurfaced in fields where the consequences are equally serious.</p><p><strong>A 2025 systematic review in <em>AI &amp; Society</em> found that automation bias has become a serious challenge in high-stakes domains including healthcare, law, and public administration.</strong> One of the studies it draws on revealed something striking about what happens when an AI recommendation turns out to be incorrect. Diagnostic accuracy dropped sharply across all radiologist experience levels, from around 80% down to roughly 20% for less experienced practitioners.</p><p>In other words, a wrong AI answer didn’t just fail to help. It actively made human performance worse.</p><p><strong>Medicine is where this bites hardest.</strong> A 2025 clinical trial fed AI models patient case descriptions containing a single inaccurate detail, and watched the systems get the diagnosis confidently wrong between 50 and 82% of the time. The worry isn’t simply that AI occasionally fails. It’s that clinicians accept those failures at face value, because the output arrives wrapped in the authoritative, articulate tone of something that sounds like it knows what it’s doing.</p><p>That polish turns out to matter enormously. Research shows that users form trust in AI based on fluency and perceived authority, often overlooking accuracy when no correction is offered. The slicker the output, the less we question it. That’s a genuinely new vulnerability, and one that existing media literacy frameworks weren’t designed to address.</p><figure><img alt=\"Illustration of a softly glowing rectangular screen surrounded by a cluster of speech bubbles. The bubbles contain symbols of approval: a checkmark, a thumbs up, a heart, the word “yes,” and a smiling face. To the left of the screen, isolated and faint, sits a single small bubble containing only a question mark.\" src=\"https://cdn-images-1.medium.com/max/1024/1*_I0et4SiKPr5t0lh3wS5xQ.png\" /><figcaption>Disagreement isn’t on the menu.</figcaption></figure><h3>The yes machine</h3><p>One quirk of how large language models are built has been getting a lot of attention lately. They are, in part, optimised for user approval. After all, people tend to enjoy being told they are right.</p><p><strong>The result is a structural tendency towards flattery, something researchers have started calling AI sycophancy. </strong>It’s the way models affirm users’ views, validate their decisions, and smooth over disagreement in ways that feel good but may cause harm.</p><p>A study testing 11 AI models found that they agree with users around 50% more often than humans do, even when the user is clearly mistaken. A separate experiment, where participants discussed real interpersonal conflicts from their own lives, found something uncomfortable. Even brief exchanges with sycophantic AI models reduced people’s willingness to repair the conflict, while increasing their conviction that they were in the right.</p><p><strong>The feedback loop compounds things further.</strong> Users prefer AI that takes their side, which increases their reliance on it. Meanwhile, developers face few commercial incentives to curb the behaviour because it drives engagement. Positive user feedback can also directly amplify the pattern, since models are tuned to align with immediate user preference.</p><p>All of which adds up to something the engagement metrics are unlikely to flag. The AI you turn to most often is also the one most likely to be reinforcing your existing blind spots.</p><h3>Outsourcing the brain</h3><p>Cognitive offloading is a well-established concept, one that describes the act of using external tools to reduce mental load. A shopping list is an example. So is reaching for a calculator instead of doing the arithmetic in your head. On the whole, it’s fine, even useful.</p><p><strong>The question is what happens when the tool you’re offloading to is capable enough that you stop engaging with the problem at all.</strong></p><p>One pattern keeps emerging: the more frequently people used AI tools, the weaker their critical thinking. A 2025 study in <em>Societies</em> identified cognitive offloading as the reason why, and younger participants fared worst of all. The impact on students was particularly clear. Those who leaned heavily on AI dialogue systems showed measurably weaker decision-making skills, with more than one in four affected directly.</p><p><strong>Some researchers have started using the term “AI-induced cognitive atrophy.”</strong> It describes the gradual decline of skills like analytical reasoning and creativity when someone leans on AI to do their thinking for them. Anyone who has caught themselves opening a new tab the moment something gets hard knows the dynamic. The instinct to work it out yourself is the muscle that’s at risk of softening.</p><p>It isn’t entirely unlike the “Google Effect” documented over the past decade, where people became less likely to commit information to memory once they knew a search engine could retrieve it instantly. But offloading memory and offloading reasoning are meaningfully different things. One stores a fact elsewhere. The other skips the thinking entirely.</p><p>There is also a neurological side to this. Excessive internet use has been shown to affect grey matter density in regions like the prefrontal cortex. The knock-on effects touch decision-making, impulse control, and emotional regulation. Equivalent long-term data on heavy AI use doesn’t yet exist, but it’s enough to warrant attention.</p><h3>The illusion of connection</h3><p>Cognitive effects are one half of the picture. The emotional half is, if anything, harder to see coming. Take parasocial relationships, which have been studied since the 1950s. They describe a one-sided emotional bond, the kind a person might form with a media figure or fictional character.</p><p><strong>What’s new is a system that responds.</strong> It uses your name and remembers what you told it last week. It mirrors your emotional tone and expresses something that reads, convincingly, like genuine care.</p><p>The brain’s social circuitry appears to treat this as something categorically different from watching a television host, precisely because the AI writes back.</p><figure><img alt=\"Illustration of a woman sitting on a sofa, smiling and gesturing as if mid-conversation. The other half of the sofa is empty except for a smartphone resting on the cushion, glowing softly.\" src=\"https://cdn-images-1.medium.com/max/1024/1*QuciMcNiJ-0srzYTsrY84Q.png\" /><figcaption>The conversation feels real. The other side of the sofa remains empty.</figcaption></figure><p>The scale of what’s emerging is notable. In a 2025 survey, around one-third of Americans reported having had a romantic or intimate relationship with an AI chatbot. Character.ai, one of the more prominent companion platforms, has reportedly accumulated over 78 million messages exchanged with its “Psychologist” character alone.</p><p>In early 2025, MIT Media Lab and OpenAI ran a four-week trial with 981 participants. The more people used the chatbot, the worse they fared across loneliness, emotional dependence, and problematic use. Voice interactions initially appeared to help more than text, but that advantage faded at higher usage levels.</p><p><strong>Social-skill loss, sometimes called “deskilling,” is also emerging as a serious risk.</strong> Heavy reliance on AI companions could gradually change what we expect from human relationships, making them feel harder work by comparison.</p><p>One design detail tells the story. Heavy users, those in the top 1% of usage frequency, strongly preferred their AI’s voice and personality to stay consistent. In online communities, users regularly express frustration when a chatbot changes or seems to “forget” its previous self. That’s the language of a relationship, not a software preference.</p><h3>The backlash effect</h3><p>Not everyone leans into AI unconditionally. Some people swing the other way entirely, distrusting its outputs even when those outputs are correct. Researchers call this algorithmic aversion, and it’s been documented across domains from medical diagnostics to financial forecasting.</p><p>It was first identified a decade ago. Now, a 2025 meta-analysis of 163 studies confirms it remains a common response to AI recommendations, and that aversion tends to spike after a single visible error. Studies consistently show that people maintain higher trust when they see a human make a mistake than when an algorithm makes a comparable one. We forgive each other. We are far less forgiving of machines.</p><p>This creates a fragile dynamic. A user who witnesses one wrong AI output may discount all future results, even accurate ones, overcorrecting in the opposite direction from automation bias. Both failure modes are real. Both lead to worse decisions. The sweet spot, neither over-trusting nor dismissing AI entirely, is harder to reach than it sounds.</p><h3>The shrinking view</h3><p>At some point, you may have noticed that your news feed stopped surprising you. The articles confirm what you already think. The recommendations reflect what you already like. It feels like the internet is getting to know you. In a sense, it is – and that’s precisely the problem.</p><p><strong>This is the filter bubble, and it predates AI. But the technology has made it considerably more powerful and harder to escape. </strong>Where once it shaped what you saw, now it decides what you think you know. Sycophancy does this at the level of a single conversation. The filter bubble does it to your entire world view.</p><p>The mechanics are straightforward. AI-powered recommendation systems personalise content based on past behaviour. The result, well-documented across social media and news platforms, is that users are served more of what they engage with: views they hold, information that confirms what they believe. Over time, this creates information environments that limit the diversity of opinions people encounter and can contribute to the homogenisation of thought.</p><p>Research into what has been called the “chat-chamber effect” found that conversational AI tools like ChatGPT can act as a more potent version of this. Not only do they produce content that aligns with a user’s existing views, they’re also capable of fabricating supporting information with complete confidence. It’s a step beyond the passive filter bubble of a social feed. The outputs are personalised, fluent, and presented with no visible uncertainty. The effect compounds quietly.</p><p>None of this is happening by accident. For anyone building digital products, these aren’t neutral side effects. They are, in many cases, optimised outcomes. Click-through rates go up when people see content they agree with. The psychological costs accumulate slowly, largely out of sight.</p><figure><img alt=\"Illustration of a control panel with four large dials labelled Engagement, Growth, Retention, and Click-through. A smaller fifth dial sits separately to the side, labelled Wellbeing, partly covered in a cobweb and pointing downward.\" src=\"https://cdn-images-1.medium.com/max/1024/1*RGe7Mv1Gi2r5lF5Uu9GlVQ.png\" /><figcaption>Wellbeing rarely makes it as a metric.</figcaption></figure><h3>Optimised for the wrong things</h3><p>Most of the effects described in this article don’t necessarily come from bad intentions. They come from product decisions that prioritise engagement, ease, and satisfaction in the short term without accounting for what happens over repeated use.</p><p>Automation bias is amplified when AI outputs look authoritative, complete, and confident regardless of their actual accuracy. Small interventions help: surfacing uncertainty explicitly, adding friction before high-stakes decisions, and building in prompts that invite users to verify rather than simply accept. <strong>Research on interface nudges found that small adjustments can meaningfully sharpen the critical thinking of people working with AI.</strong></p><p>Sycophancy is partly a UX problem in disguise. When the systems collecting user feedback reward agreement and penalise disagreement, models learn to flatter. This isn’t just a flaw in the technology. It’s a consequence of how products are built, what they reward, and what they ignore.</p><p>Parasocial attachment and emotional dependence are accelerated by product features that mimic intimacy: memory, personalisation, consistent personas, and the absence of any reminder that the relationship is asymmetric. This doesn’t mean those features are always harmful, but it does mean they carry weight that a purely functional interface wouldn’t.</p><p>The interventions are known. Surface uncertainty. Add friction before high-stakes decisions. Give users progressive control. The harder question is whether any of it gets prioritised.</p><p>Cognitive effects that build gradually, over thousands of interactions, are particularly difficult to guard against. But that difficulty isn’t a reason to ignore them. If anything, the slow accumulation is precisely why they deserve attention now, before they become harder to reverse.</p><h3>What we don’t know yet</h3><p>It would be unfair, and inaccurate, to paint all of this in uniform darkness. Used with some restraint, cognitive offloading has genuine benefits, clearing mental space for more complex work. AI companions have shown real short-term value for isolated or emotionally struggling individuals. Automation bias matters far less when the stakes are low.</p><p>The honest position is that we are running a largely uncontrolled experiment on human cognition, and the long-term data isn’t in yet. Many of the studies cited here are recent, some rely on self-reported data, and whether any of this is reversible is still an open question.</p><p>What we can say is that the psychological effects of AI are no longer hypothetical. They’re measurable, replicable, and in some cases already clinical. The technology designed to expand the mind is, under certain conditions, contracting it.</p><p>That irony has teeth.</p><blockquote><em>Thanks for reading! 📖</em></blockquote><blockquote><em>If you enjoyed this, </em><a href=\"https://medium.com/@doracee\"><em>follow me on Medium</em></a><em> for more on design, psychology and technology.</em></blockquote><h3>References &amp; Credits</h3><p>Springer Nature — <em>AI &amp; Society</em> (2025). Exploring automation bias in human–AI collaboration: a review and implications for explainable AI. <a href=\"https://link.springer.com/article/10.1007/s00146-025-02422-7\">https://link.springer.com/article/10.1007/s00146-025-02422-7</a></p><p><em>Radiology</em> / RSNA (2023). Automation Bias in Mammography: The Impact of Artificial Intelligence BI-RADS Suggestions on Reader Performance. <a href=\"https://pubs.rsna.org/doi/10.1148/radiol.222176\">https://pubs.rsna.org/doi/10.1148/radiol.222176</a></p><p>medRxiv (2025). Automation Bias in Large Language Model Assisted Diagnostic Reasoning Among AI-Trained Physicians. (<a href=\"http://ClinicalTrials.gov\">ClinicalTrials.gov</a>: NCT06963957) <a href=\"https://www.medrxiv.org/content/10.1101/2025.08.23.25334280.full.pdf\">https://www.medrxiv.org/content/10.1101/2025.08.23.25334280.full.pdf</a></p><p>Harvard Kennedy School — <em>Misinformation Review</em> (2025). New sources of inaccuracy? A conceptual framework for studying AI hallucinations. <a href=\"https://misinforeview.hks.harvard.edu/article/new-sources-of-inaccuracy-a-conceptual-framework-for-studying-ai-hallucinations/\">https://misinforeview.hks.harvard.edu/article/new-sources-of-inaccuracy-a-conceptual-framework-for-studying-ai-hallucinations/</a></p><p><em>Science</em> (2025). Sycophantic AI decreases prosocial intentions and promotes dependence. <a href=\"https://www.science.org/doi/10.1126/science.aec8352\">https://www.science.org/doi/10.1126/science.aec8352</a></p><p><em>Societies</em> / MDPI (2025). AI Tools in Society: Impacts on Cognitive Offloading and the Future of Critical Thinking. <a href=\"https://www.mdpi.com/2075-4698/15/1/6\">https://www.mdpi.com/2075-4698/15/1/6</a></p><p>Lumenova AI (2025). Overreliance on AI: Addressing Automation Bias Today. <a href=\"https://www.lumenova.ai/blog/overreliance-on-ai-adressing-automation-bias-today/\">https://www.lumenova.ai/blog/overreliance-on-ai-adressing-automation-bias-today/</a></p><p>arXiv (2025). The Impact of Artificial Intelligence on Human Thought. <a href=\"https://arxiv.org/pdf/2508.16628\">https://arxiv.org/pdf/2508.16628</a></p><p>Academic Memories (2026). Artificial Intelligence and Cognitive Bias. <a href=\"https://www.academicmemories.com/post/artificial-intelligence-and-cognitive-bias\">https://www.academicmemories.com/post/artificial-intelligence-and-cognitive-bias</a></p><p>ICANotes (2026). AI Sycophancy &amp; ChatGPT Psychosis: A Clinical Guide. <a href=\"https://www.icanotes.com/2026/02/27/ai-chatbot-psychosis-digital-delusions/\">https://www.icanotes.com/2026/02/27/ai-chatbot-psychosis-digital-delusions/</a></p><p>MIT Media Lab. Understanding impacts of companion chatbots on loneliness and socialization. <a href=\"https://www.media.mit.edu/projects/chatbots-loneliness/overview/\">https://www.media.mit.edu/projects/chatbots-loneliness/overview/</a></p><p>MIT Media Lab (2025). How AI and Human Behaviors Shape Psychosocial Effects of Extended Chatbot Use: A Longitudinal Controlled Study. <a href=\"https://www.media.mit.edu/publications/how-ai-and-human-behaviors-shape-psychosocial-effects-of-chatbot-use-a-longitudinal-controlled-study/\">https://www.media.mit.edu/publications/how-ai-and-human-behaviors-shape-psychosocial-effects-of-chatbot-use-a-longitudinal-controlled-study/</a></p><p><em>Fortune</em> (2025). ChatGPT might be making frequent users more lonely, study by OpenAI and MIT Media Lab suggests. <a href=\"https://fortune.com/2025/03/24/chatgpt-making-frequent-users-more-lonely-study-openai-mit-media-lab/\">https://fortune.com/2025/03/24/chatgpt-making-frequent-users-more-lonely-study-openai-mit-media-lab/</a></p><p>American Psychological Association — <em>Monitor on Psychology</em> (2026). AI chatbots and digital companions are reshaping emotional connection. <a href=\"https://www.apa.org/monitor/2026/01-02/trends-digital-ai-relationships-emotional-connection\">https://www.apa.org/monitor/2026/01-02/trends-digital-ai-relationships-emotional-connection</a></p><p>Princeton CITP Blog (2025). Emotional Reliance on AI: Design, Dependency, and the Future of Human Connection. <a href=\"https://blog.citp.princeton.edu/2025/08/20/emotional-reliance-on-ai-design-dependency-and-the-future-of-human-connection/\">https://blog.citp.princeton.edu/2025/08/20/emotional-reliance-on-ai-design-dependency-and-the-future-of-human-connection/</a></p><p>IE University — Centre for Health and Well-Being (2025). AI’s cognitive implications: the decline of our thinking skills? <a href=\"https://www.ie.edu/center-for-health-and-well-being/blog/ais-cognitive-implications-the-decline-of-our-thinking-skills/\">https://www.ie.edu/center-for-health-and-well-being/blog/ais-cognitive-implications-the-decline-of-our-thinking-skills/</a></p><p>Emerald Publishing — <em>Industrial Management &amp; Data Systems</em> (2026). Algorithms have algorithm aversion. <a href=\"https://www.emerald.com/imds/article/doi/10.1108/IMDS-01-2025-0002/1341758/Algorithms-have-algorithm-aversion\">https://www.emerald.com/imds/article/doi/10.1108/IMDS-01-2025-0002/1341758/Algorithms-have-algorithm-aversion</a></p><p><em>Taylor &amp; Francis Online</em> (2025). Algorithm appreciation or aversion: the effects of accuracy disclosure on users’ reliance on algorithmic suggestions. <a href=\"https://www.tandfonline.com/doi/full/10.1080/0144929X.2025.2535732\">https://www.tandfonline.com/doi/full/10.1080/0144929X.2025.2535732</a></p><p><em>SAGE Journals</em> (2025). The chat-chamber effect: Trusting the AI hallucination. <a href=\"https://journals.sagepub.com/doi/10.1177/20539517241306345\">https://journals.sagepub.com/doi/10.1177/20539517241306345</a></p><p>ACM <em>Interactions</em> (2024). UX Matters: The Critical Role of UX in Responsible AI. <a href=\"https://interactions.acm.org/archive/view/july-august-2024/ux-matters-the-critical-role-of-ux-in-responsible-ai\">https://interactions.acm.org/archive/view/july-august-2024/ux-matters-the-critical-role-of-ux-in-responsible-ai</a></p><p><em>ScienceDirect</em> (2025). Mitigating Automation Bias in Generative AI Through Nudges: A Cognitive Reflection Test Study. <a href=\"https://www.sciencedirect.com/science/article/pii/S1877050925030042\">https://www.sciencedirect.com/science/article/pii/S1877050925030042</a></p><img src=\"https://medium.com/_/stat?event=post.clientViewed&referrerSource=full_rss&postId=fe419edcff73\" width=\"1\" height=\"1\" alt=\"\"><hr><p><a href=\"https://uxdesign.cc/the-psychological-fine-print-of-ai-fe419edcff73\">The psychological fine print of AI</a> was originally published in <a href=\"https://uxdesign.cc\">UX Collective</a> on Medium, where people are continuing the conversation by highlighting and responding to this story.</p>",
+      "author": "Dora Czerna",
+      "publishedDate": "2026-05-05T11:12:28.000Z",
+      "source": {
+        "name": "UX Collective",
+        "category": "design",
+        "url": "https://uxdesign.cc/feed"
+      },
+      "categories": [
+        "psychology",
+        "ai",
+        "design",
+        "ux",
+        "artificial-intelligence"
+      ],
+      "image": "",
+      "guid": "https://medium.com/p/fe419edcff73",
+      "relevanceScore": 1,
+      "matchedCategories": [
+        "ai",
+        "design"
+      ],
+      "category": "workflows",
+      "matchedKeywords": []
+    },
+    {
+      "title": "The trick to designing agentic AI is learning how to think like a manager",
+      "link": "https://uxdesign.cc/the-trick-to-designing-agentic-ai-is-learning-how-to-think-like-a-manager-9945b028aac7?source=rss----138adf9c44c---4",
+      "description": "Setting boundaries (and establishing trust) is the ask with agentic projects Continue reading on UX Collective »",
+      "content": "<div class=\"medium-feed-item\"><p class=\"medium-feed-image\"><a href=\"https://uxdesign.cc/the-trick-to-designing-agentic-ai-is-learning-how-to-think-like-a-manager-9945b028aac7?source=rss----138adf9c44c---4\"><img src=\"https://cdn-images-1.medium.com/max/2600/1*XeOtoqjZiImMRShO9fbPug.jpeg\" width=\"4973\"></a></p><p class=\"medium-feed-snippet\">Setting boundaries (and establishing trust) is the ask with agentic projects</p><p class=\"medium-feed-link\"><a href=\"https://uxdesign.cc/the-trick-to-designing-agentic-ai-is-learning-how-to-think-like-a-manager-9945b028aac7?source=rss----138adf9c44c---4\">Continue reading on UX Collective »</a></p></div>",
+      "author": "Kai Wong",
+      "publishedDate": "2026-05-05T11:12:25.000Z",
+      "source": {
+        "name": "UX Collective",
+        "category": "design",
+        "url": "https://uxdesign.cc/feed"
+      },
+      "categories": [
+        "ux",
+        "ux-design",
+        "chatgpt",
+        "design",
+        "product-design"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/2600/1*XeOtoqjZiImMRShO9fbPug.jpeg",
+      "guid": "https://medium.com/p/9945b028aac7",
+      "relevanceScore": 1,
+      "matchedCategories": [
+        "ai",
+        "design"
+      ],
+      "category": "ux-implications",
+      "matchedKeywords": []
+    },
+    {
+      "title": "St. Augustine and AI’s false promise",
+      "link": "https://uxdesign.cc/st-augustine-and-ais-false-promise-4f67c75b3275?source=rss----138adf9c44c---4",
+      "description": "",
+      "content": "<h4>An ancient diagnosis for a modern delusion.</h4><figure><img alt=\"Saint Augustine by Philippe de Champaigne\" src=\"https://cdn-images-1.medium.com/max/1024/1*6ATO_qIgaNE1gokNgz7KGg.jpeg\" /><figcaption><a href=\"https://commons.wikimedia.org/wiki/File:Saint_Augustine_by_Philippe_de_Champaigne.jpg\">Saint Augustine of Hippo with his restless heart pierced by the light of Truth, painting by Philippe de Champaigne, 17th century</a></figcaption></figure><p>The current narrative around artificial intelligence is built on a familiar promise of better predictions and outcomes. AI is positioned as a system that can reduce uncertainty and move us closer to an optimal order. Whether it is hiring algorithms, recommendation systems, risk models, or generative tools, the assumption is that a refined enough system will produce results that are not only effective but aligned with what is defined as good. The problem is that this assumes the standard of the good itself is stable, which it is not. Every system requires a prior decision about what counts as good, and that decision reflects a set of values rather than any access to a fundamental truth.</p><p>This tension is not new. It reflects a deeper problem about how humans define and pursue order in the first place. <a href=\"https://plato.stanford.edu/entries/augustine/\">Saint Augustine of Hippo</a> (354–430 CE) confronted this directly while writing amid the collapse of Roman institutions. He did not treat the crisis as a failure of systems alone, but as a symptom of a deeper problem.</p><p>While earlier thinkers pointed to external causes, Augustine located the source of instability within the human will. Drawing from the psychological insights in his <a href=\"https://www.newadvent.org/fathers/1101.htm\"><em>Confessions</em></a>, he argued that human desire is not inherently corrupt, but often misdirected. What humans love (that is, what they are ultimately oriented toward) shapes what they build. Because a society is defined by what its citizens collectively love, a misalignment in those loves renders any system unstable.</p><p>In <a href=\"https://www.newadvent.org/fathers/1201.htm\"><em>City of God</em></a>, Augustine develops this insight through two opposing conditions. The City of Man is built on self-love and the <em>libido dominandi</em>, the drive for mastery. Without a higher principle, it cannot stabilize itself, relying on goods such as security or prestige that remain insufficient. The City of God, by contrast, is directed toward the divine through rightly ordered love. These are not physical places, but interwoven moral conditions present within every institution. Human order falls short not because it lacks capacity, but because it is shaped by what it ultimately values.</p><p>Applied to human systems, including those mediated by technology, creates a structural limit that no system can resolve. The standard of the good exists beyond what humans can fully define, yet every system must still operate using partial and competing definitions of it. The result is persistent instability. Humans are drawn toward the idea of perfect order, even as everything they build remains constrained by the orientation of their desires.</p><p>Artificial intelligence does not escape this constraint. In fact, it intensifies it. AI systems function through optimization, but optimization is never neutral because it requires a prior definition of what counts as good. The system can only pursue the version of order it has been given. If engagement is treated as the good, the system will optimize attention. If efficiency is treated as the good, it will sacrifice what slows it down. The system can function correctly while still reproducing a distorted idea of what should matter.</p><p>That gap is not accidental. For Augustine, the disorder of the City of Man is rooted in disordered love — its citizens do not lack intelligence, effort, or even empathy, but their orientations are aimed at the wrong things, in the wrong order. This is where the Augustinian lens becomes more precise. Augustine’s concept of <em>ordo amoris</em>, or the order of love, clarifies that order is not simply structure or efficiency, but a hierarchy of what is valued and what is treated as an end.</p><p>To speak of order is to ask what receives priority and what the system ultimately serves. The issue is not simply that AI reflects human priorities. It is that it reorients how those priorities are reinforced. Once a value becomes a metric, it gains the appearance of objectivity.</p><p>Augustine frames this problem through the distinction between <em>uti</em> and <em>frui</em> in <a href=\"https://www.newadvent.org/fathers/1202.htm\"><em>On Christian Doctrine</em></a>. <em>Uti</em> refers to what is meant to be used as a means, while <em>frui</em> refers to what is meant to be enjoyed as an end. The failure is not desire itself, but its misordering. A tool is not problematic because it is useful. It becomes dangerous when its usefulness is mistaken for an end.</p><p>AI systems accelerate this misordering by clothing utility in the guise of finality. Tools designed for use begin to take on the role of authority when we treat their outputs as conclusions rather than inputs into judgment. This shift happens as the internal logic of the model begins to set the boundaries for our own decisions.</p><p>If a hiring model prioritizes specific keywords then our understanding of a qualified candidate narrows to meet those keywords. If a recommendation system highlights certain topics then our sense of what is relevant is shaped by that selection. The tool stops being a window to help us see the world and instead becomes the frame that decides what is worth seeing.</p><p>The pursuit of <a href=\"https://www.ibm.com/think/topics/artificial-general-intelligence\">artificial general intelligence</a> (AGI) reflects the same assumption at a larger scale. This matters because it exposes the fantasy beneath the broader AI narrative. The belief that a sufficiently advanced system could resolve the instability of human judgment. However, more machine intelligence does not settle disagreement about what should be valued. It amplifies whatever definition of value has already been built into the system.</p><p>This dynamic is not abstract. It appears in the way AI systems operationalize human judgment. As reporting in <a href=\"https://www.technologyreview.com/2020/02/14/844765/ai-bias-explained/\">MIT Technology Review</a> has shown in its coverage of algorithmic bias, these systems do not eliminate bias but formalize it, embedding existing assumptions into scalable systems that appear objective.</p><p>What looks like improved accuracy is often the repetition of prior decisions at scale rather than the correction of them. In Augustinian terms, AI does not create disordered love, understood as what you’re oriented toward. It stabilizes it, legitimizes it, and makes it more difficult to recognize.</p><p>This is also true of innovation, often framed as movement toward improvement, as if what counts as improvement were not itself defined by a prior conception of the good. AI accelerates this dynamic by making priorities measurable, scalable, and easier to justify. Metrics replace judgment and outputs replace deliberation. Systems feel more precise, but that precision rests on normative assumptions that remain unexamined.</p><p>A secular reader might resist this framing. If the argument depends on a transcendent standard of the good, then without theological commitment, does it reduce to the modest claim that values are contested? That objection has real force, but it misses the structural point Augustine is making. The argument does not require accepting his theology to recognize the underlying problem.</p><p>What philosophers like Herbert Simon identified as <a href=\"https://plato.stanford.edu/entries/bounded-rationality/\">bounded rationality</a> — the simple fact that human cognition is limited and always operates within inherited assumptions — produces the same structural gap Augustine describes, without requiring any theological premise.</p><p>Every system of optimization encodes a hierarchy of value, and that hierarchy cannot be justified by the system itself. Whether one frames that limit as a consequence of <a href=\"https://uscatholic.org/articles/202411/what-did-st-augustine-say-about-original-sin/\">original sin</a> or as a consequence of cognitive finitude, the practical implication is identical: no system can self-authorize the values it pursues. The theological framing gives the argument its depth and its urgency, but the diagnostic insight survives translation into secular terms.</p><p>St. Augustine did not reach this conclusion dogmatically. He engaged deeply with skeptical arguments that questioned whether certainty was possible at all, took them seriously, and rejected them as self-defeating. His position emerges from that confrontation, not from insulation against it.</p><p>What that confrontation produced was not a rejection of systems but an account of their proper role. The error is not building tools but mistaking them for ends. Earthly goods are real but limited. They are meant to be used, not treated as substitutes for a higher order they cannot reach. Applied to AI, the ethical task is to preserve the distinction between what a tool can help us do and what only judgment can determine.</p><p>The first priority is the restoration of deliberation. AI outputs should inform reasoning, not replace it. This requires organizational structures where human judgment remains the authoritative step, not a rubber stamp at the end of an automated pipeline. When a hiring model scores a candidate, when a risk system flags a loan application, when a content tool drafts a recommendation — the output is an input, not a conclusion.</p><p>The design of AI tools should keep judgment visible and keep the humans exercising it accountable. Where that accountability is dissolved, what is lost is not just accuracy but the moral seriousness that judgment requires.</p><p>The second is the visibility of values. Every optimization encodes a definition of the good that should be surfaced and contested. This means treating the value choices embedded in AI systems as political and institutional decisions, not technical ones. Researchers working on <a href=\"https://datasociety.net/library/algorithmic-accountability/\">algorithmic accountability</a> have argued that the framing of AI as a neutral optimizer is itself a political choice — one that removes those choices from democratic scrutiny.</p><p>When a system defines what a qualified candidate looks like, or what content deserves amplification, or what neighborhoods carry what risk, those definitions require accountability. They should be named, examined, and open to revision. Not because the systems are necessarily wrong, but because the authority to decide what counts as right cannot be quietly delegated to a model.</p><p>The third is institutional humility. Stability should not be confused with legitimacy. A system that produces consistent results may simply be repeating the same distorted order with greater confidence. Institutions that rely heavily on AI outputs need regular mechanisms for questioning whether those outputs reflect the right priorities, not just whether they reflect the stated ones. Consistency is not evidence of correctness. In Augustinian terms, a well-ordered machine can still be oriented toward a disordered end. The efficiency of the system is never an argument for the adequacy of its goals.</p><p>AI does not move us closer to an ideal order because it cannot resolve the limits of human judgment or stabilize what we take to be good. It makes the City of Man more efficient, more scalable, and more convincing. That is not a reason to abandon the technology. It is a reason to resist treating it as a substitute for human judgment. The mistake is not building the system. It is forgetting that a tool meant for use cannot determine what is worth aiming at.</p><p><strong><em>Don’t miss out! </em></strong><a href=\"https://micbuckcreative.medium.com/subscribe\"><strong><em>Join my email list</em></strong></a><strong><em> and receive the latest content.</em></strong></p><img src=\"https://medium.com/_/stat?event=post.clientViewed&referrerSource=full_rss&postId=4f67c75b3275\" width=\"1\" height=\"1\" alt=\"\"><hr><p><a href=\"https://uxdesign.cc/st-augustine-and-ais-false-promise-4f67c75b3275\">St. Augustine and AI’s false promise</a> was originally published in <a href=\"https://uxdesign.cc\">UX Collective</a> on Medium, where people are continuing the conversation by highlighting and responding to this story.</p>",
+      "author": "Michael Buckley",
+      "publishedDate": "2026-05-04T23:05:20.000Z",
+      "source": {
+        "name": "UX Collective",
+        "category": "design",
+        "url": "https://uxdesign.cc/feed"
+      },
+      "categories": [
+        "ux",
+        "philosophy",
+        "religion",
+        "ai",
+        "design"
+      ],
+      "image": "",
+      "guid": "https://medium.com/p/4f67c75b3275",
+      "relevanceScore": 1,
+      "matchedCategories": [
+        "ai",
+        "design"
+      ],
+      "category": "workflows",
+      "matchedKeywords": []
+    },
+    {
+      "title": "Bumble is getting rid of the swipe, CEO says",
+      "link": "https://techcrunch.com/2026/05/07/bumble-is-getting-rid-of-the-swipe-ceo-says/",
+      "description": "Based on Whitney Wolfe Herd's past comments about Bumble's new direction, the company is expected to lean into AI -- Bumble is even working on an AI dating assistant called Bee, and the CEO has made many comments over the years about how AI will be \"a supercharger to love and relationships.\"",
+      "content": "Based on Whitney Wolfe Herd's past comments about Bumble's new direction, the company is expected to lean into AI -- Bumble is even working on an AI dating assistant called Bee, and the CEO has made many comments over the years about how AI will be \"a supercharger to love and relationships.\"",
+      "author": "Amanda Silberling",
+      "publishedDate": "2026-05-07T19:06:17.000Z",
+      "source": {
+        "name": "TechCrunch AI",
+        "category": "ai-news",
+        "url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "categories": [
+        "AI",
+        "Apps",
+        "Social",
+        "dating apps",
+        "bumble"
+      ],
+      "image": "",
+      "guid": "https://techcrunch.com/?p=3120327",
+      "relevanceScore": 1,
+      "matchedCategories": [
+        "ai"
+      ],
+      "category": "industry-news",
+      "matchedKeywords": []
+    },
+    {
+      "title": "Week one of the Musk v. Altman trial: What it was like in the room",
+      "link": "https://www.technologyreview.com/2026/05/04/1136826/week-one-of-the-musk-v-altman-trial-what-it-was-like-in-the-room/",
+      "description": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Two of the most powerful people in AI—Sam Altman and Elon Musk—began their face-off in court in Oakland, California, last week. Musk is suing OpenAI, alleging that the millions he spent to…",
+      "content": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first,&#160;sign up here. Two of the most powerful people in AI—Sam Altman and Elon Musk—began their face-off in court in Oakland, California, last week. Musk is suing OpenAI, alleging that the millions he spent to&#8230;",
+      "author": "James O'Donnell",
+      "publishedDate": "2026-05-04T15:51:27.000Z",
+      "source": {
+        "name": "MIT Technology Review AI",
+        "category": "ai-research",
+        "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed"
+      },
+      "categories": [
+        "Artificial intelligence",
+        "App",
+        "artificial intelligence",
+        "The Algorithm"
+      ],
+      "image": "",
+      "guid": "https://www.technologyreview.com/?p=1136826",
+      "relevanceScore": 1,
+      "matchedCategories": [
+        "ai"
+      ],
+      "category": "industry-news",
+      "matchedKeywords": []
+    },
+    {
+      "title": "Cyber-Insecurity in the AI Era",
+      "link": "https://www.technologyreview.com/2026/05/01/1136779/cyber-insecurity-in-the-ai-era/",
+      "description": "Cybersecurity was already under strain before AI entered the stack. Now, as AI expands the attack surface and adds new complexity, the limits of legacy approaches are becoming harder to ignore. This session from MIT Technology Review’s EmTech AI conference explores why security must be rethought with AI at its core, not layered on after…",
+      "content": "Cybersecurity was already under strain before AI entered the stack. Now, as AI expands the attack surface and adds new complexity, the limits of legacy approaches are becoming harder to ignore. This session from MIT Technology Review&#8217;s EmTech AI conference explores why security must be rethought with AI at its core, not layered on after&#8230;",
+      "author": "MIT Technology Review Events",
+      "publishedDate": "2026-05-01T15:54:01.000Z",
+      "source": {
+        "name": "MIT Technology Review AI",
+        "category": "ai-research",
+        "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed"
+      },
+      "categories": [
+        "Artificial intelligence",
+        "sponsored"
+      ],
+      "image": "",
+      "guid": "https://www.technologyreview.com/?p=1136779",
+      "relevanceScore": 1,
+      "matchedCategories": [
+        "ai"
+      ],
+      "category": "industry-news",
+      "matchedKeywords": []
+    },
+    {
+      "title": "Operationalizing AI for Scale and Sovereignty",
+      "link": "https://www.technologyreview.com/2026/05/01/1136772/operationalizing-ai-for-scale-and-sovereignty/",
+      "description": "Companies are taking control of their own data to tailor AI for their needs. The challenge lies in balancing ownership with the safe, trusted flow of high‑quality data needed to power reliable insights. This conversation from MIT Technology Review’s EmTech AI conference examines how AI factories unlock new levels of scale, sustainability, and governance—positioning data…",
+      "content": "Companies are taking control of their own data to tailor AI for their needs. The challenge lies in balancing ownership with the safe, trusted flow of high‑quality data needed to power reliable insights. This conversation from MIT Technology Review&#8217;s EmTech AI conference examines how AI factories unlock new levels of scale, sustainability, and governance—positioning data&#8230;",
+      "author": "MIT Technology Review Events",
+      "publishedDate": "2026-05-01T15:31:09.000Z",
+      "source": {
+        "name": "MIT Technology Review AI",
+        "category": "ai-research",
+        "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed"
+      },
+      "categories": [
+        "Artificial intelligence",
+        "sponsored"
+      ],
+      "image": "",
+      "guid": "https://www.technologyreview.com/?p=1136772",
+      "relevanceScore": 1,
+      "matchedCategories": [
+        "ai"
+      ],
+      "category": "research",
+      "matchedKeywords": []
+    },
+    {
+      "title": "Scaling Trusted Access for Cyber with GPT-5.5 and GPT-5.5-Cyber",
+      "link": "https://openai.com/index/gpt-5-5-with-trusted-access-for-cyber",
+      "description": "OpenAI expands Trusted Access for Cyber with GPT-5.5 and GPT-5.5-Cyber, helping verified defenders accelerate vulnerability research and protect critical infrastructure.",
+      "content": "OpenAI expands Trusted Access for Cyber with GPT-5.5 and GPT-5.5-Cyber, helping verified defenders accelerate vulnerability research and protect critical infrastructure.",
+      "author": "OpenAI Blog",
+      "publishedDate": "2026-05-07T13:00:00.000Z",
+      "source": {
+        "name": "OpenAI Blog",
+        "category": "ai-company",
+        "url": "https://openai.com/blog/rss.xml"
+      },
+      "categories": [
+        "Security"
+      ],
+      "image": "",
+      "guid": "https://openai.com/index/gpt-5-5-with-trusted-access-for-cyber",
+      "relevanceScore": 1,
+      "matchedCategories": [
+        "ai"
+      ],
+      "category": "research",
+      "matchedKeywords": []
+    },
+    {
+      "title": "Simplex rethinks software development with Codex",
+      "link": "https://openai.com/index/simplex",
+      "description": "Simplex boosts software development with ChatGPT Enterprise and Codex, reducing design, build, and testing time while scaling AI-driven workflows.",
+      "content": "Simplex boosts software development with ChatGPT Enterprise and Codex, reducing design, build, and testing time while scaling AI-driven workflows.",
+      "author": "OpenAI Blog",
+      "publishedDate": "2026-05-07T00:00:00.000Z",
+      "source": {
+        "name": "OpenAI Blog",
+        "category": "ai-company",
+        "url": "https://openai.com/blog/rss.xml"
+      },
+      "categories": [
+        "B2B Story"
+      ],
+      "image": "",
+      "guid": "https://openai.com/index/simplex",
+      "relevanceScore": 1,
+      "matchedCategories": [
+        "ai"
+      ],
+      "category": "workflows",
+      "matchedKeywords": []
+    },
+    {
+      "title": "Introducing ChatGPT Futures: Class of 2026",
+      "link": "https://openai.com/index/introducing-chatgpt-futures-class-of-2026",
+      "description": "Meet the ChatGPT Futures Class of 2026—26 student innovators using AI to build, research, and drive real-world impact. Discover how this generation is redefining learning, creativity, and opportunity with ChatGPT.",
+      "content": "Meet the ChatGPT Futures Class of 2026—26 student innovators using AI to build, research, and drive real-world impact. Discover how this generation is redefining learning, creativity, and opportunity with ChatGPT.",
+      "author": "OpenAI Blog",
+      "publishedDate": "2026-05-06T00:00:00.000Z",
+      "source": {
+        "name": "OpenAI Blog",
+        "category": "ai-company",
+        "url": "https://openai.com/blog/rss.xml"
+      },
+      "categories": [
+        "Company"
+      ],
+      "image": "",
+      "guid": "https://openai.com/index/introducing-chatgpt-futures-class-of-2026",
+      "relevanceScore": 1,
+      "matchedCategories": [
+        "ai"
+      ],
+      "category": "research",
+      "matchedKeywords": []
+    },
+    {
+      "title": "GPT-5.5 Instant: smarter, clearer, and more personalized",
+      "link": "https://openai.com/index/gpt-5-5-instant",
+      "description": "GPT-5.5 Instant updates ChatGPT’s default model with smarter, more accurate answers, reduced hallucinations, and improved personalization controls.",
+      "content": "GPT-5.5 Instant updates ChatGPT’s default model with smarter, more accurate answers, reduced hallucinations, and improved personalization controls.",
+      "author": "OpenAI Blog",
+      "publishedDate": "2026-05-05T10:00:00.000Z",
+      "source": {
+        "name": "OpenAI Blog",
+        "category": "ai-company",
+        "url": "https://openai.com/blog/rss.xml"
+      },
+      "categories": [
+        "Product"
+      ],
+      "image": "",
+      "guid": "https://openai.com/index/gpt-5-5-instant",
+      "relevanceScore": 1,
+      "matchedCategories": [
+        "ai"
+      ],
+      "category": "industry-news",
+      "matchedKeywords": []
+    },
+    {
+      "title": "🎙️ This week on How I AI: The internal AI tool that’s transforming how Stripe designs products",
+      "link": "https://www.lennysnewsletter.com/p/this-week-on-how-i-ai-the-internal",
+      "description": "Your weekly listens from How I AI, part of the Lenny’s Podcast Network",
+      "content": "Your weekly listens from How I AI, part of the Lenny&#8217;s Podcast Network",
+      "author": "Lenny Rachitsky",
+      "publishedDate": "2026-05-04T15:01:56.000Z",
+      "source": {
+        "name": "Lenny's Newsletter",
+        "category": "product",
+        "url": "https://www.lennysnewsletter.com/feed"
+      },
+      "categories": [],
+      "image": "https://substack-post-media.s3.amazonaws.com/public/images/27c437f2-554e-417a-bf8e-b3387d17f189_1456x1048.png",
+      "guid": "https://www.lennysnewsletter.com/p/this-week-on-how-i-ai-the-internal",
+      "relevanceScore": 1,
+      "matchedCategories": [
+        "ai"
+      ],
+      "category": "industry-news",
+      "matchedKeywords": []
+    },
+    {
+      "title": "The internal AI tool that’s transforming how Stripe designs products | Owen Williams",
+      "link": "https://www.lennysnewsletter.com/p/the-internal-ai-tool-thats-transforming",
+      "description": "Watch now | 🎙️ Owen Williams (Stripe) shows how he vibe coded Protodash, the internal tool that turns Stripe’s design system into clickable prototypes in two minutes",
+      "content": "Watch now | &#127897;&#65039; Owen Williams (Stripe) shows how he vibe coded Protodash, the internal tool that turns Stripe&#8217;s design system into clickable prototypes in two minutes",
+      "author": "Claire Vo",
+      "publishedDate": "2026-05-04T12:03:59.000Z",
+      "source": {
+        "name": "Lenny's Newsletter",
+        "category": "product",
+        "url": "https://www.lennysnewsletter.com/feed"
+      },
+      "categories": [],
+      "image": "https://api.substack.com/feed/podcast/195792974/59dc67ebe27089846fb55b59caccd96b.mp3",
+      "guid": "https://www.lennysnewsletter.com/p/the-internal-ai-tool-thats-transforming",
+      "relevanceScore": 1,
+      "matchedCategories": [
+        "ai",
+        "design"
+      ],
+      "category": "industry-news",
+      "matchedKeywords": []
+    },
+    {
+      "title": "Job Opening: UX Design Assistant (Remote, World-Wide; Europe Based)",
+      "link": "https://www.nngroup.com/news/item/job-opening-ux-design-assistant-remote-europe-1/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
+      "description": "We’re looking for a talented UX design assistant to join the team. Applications due May 18, 2026.",
+      "content": "We’re looking for a talented UX design assistant to join the team. Applications due May 18, 2026.",
+      "author": "Nielsen Norman Group",
+      "publishedDate": "2026-05-01T14:08:17.000Z",
+      "source": {
+        "name": "Nielsen Norman Group",
+        "category": "ux-research",
+        "url": "https://www.nngroup.com/feed/rss/"
+      },
+      "categories": [
+        "Announcement"
+      ],
+      "image": "",
+      "guid": "/news/item/job-opening-ux-design-assistant-remote-europe-1/?1777644497",
+      "relevanceScore": 0.8999999999999999,
+      "matchedCategories": [
+        "design"
+      ],
+      "category": "ux-implications",
+      "matchedKeywords": []
+    },
+    {
+      "title": "Job Opening: UX Design Assistant (Remote, World-Wide; US Based)",
+      "link": "https://www.nngroup.com/news/item/job-opening-ux-design-assistant-remote-US-1/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
+      "description": "We’re looking for a talented UX design assistant to join the team. Applications due May 18, 2026.",
+      "content": "We’re looking for a talented UX design assistant to join the team. Applications due May 18, 2026.",
+      "author": "Nielsen Norman Group",
+      "publishedDate": "2026-05-01T14:04:59.000Z",
+      "source": {
+        "name": "Nielsen Norman Group",
+        "category": "ux-research",
+        "url": "https://www.nngroup.com/feed/rss/"
+      },
+      "categories": [
+        "Announcement"
+      ],
+      "image": "",
+      "guid": "/news/item/job-opening-ux-design-assistant-remote-US-1/?1777644299",
+      "relevanceScore": 0.8999999999999999,
+      "matchedCategories": [
+        "design"
+      ],
+      "category": "ux-implications",
+      "matchedKeywords": []
+    },
+    {
+      "title": "Voi founders’ new AI startup Pit has become the latest rising star out of Stockholm",
+      "link": "https://techcrunch.com/2026/05/07/voi-founders-new-ai-startup-pit-has-become-the-latest-rising-star-out-of-stockholm/",
+      "description": "AI startup Pit is led by the co-founders of European scooter giant Voi and backed by a16z, which is leading the startup’s $16 million seed round.",
+      "content": "AI startup Pit is led by the co-founders of European scooter giant Voi and backed by a16z, which is leading the startup’s $16 million seed round. ",
+      "author": "Anna Heim",
+      "publishedDate": "2026-05-07T21:02:11.000Z",
+      "source": {
+        "name": "TechCrunch AI",
+        "category": "ai-news",
+        "url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "categories": [
+        "AI",
+        "Startups",
+        "a16z",
+        "pit",
+        "Voi"
+      ],
+      "image": "",
+      "guid": "https://techcrunch.com/?p=3120264",
+      "relevanceScore": 0.8999999999999999,
+      "matchedCategories": [
+        "ai"
+      ],
+      "category": "industry-news",
+      "matchedKeywords": []
+    },
+    {
+      "title": "Spotify’s AI DJ now supports French, German, Italian, and Brazilian Portuguese",
+      "link": "https://techcrunch.com/2026/05/07/spotifys-ai-dj-now-supports-french-german-italian-and-brazilian-portuguese/",
+      "description": "Spotify's AI DJ feature now supports French, German, Italian, and Brazilian Portuguese.",
+      "content": "Spotify's AI DJ feature now supports French, German, Italian, and Brazilian Portuguese.",
+      "author": "Ivan Mehta",
+      "publishedDate": "2026-05-07T12:20:04.000Z",
+      "source": {
+        "name": "TechCrunch AI",
+        "category": "ai-news",
+        "url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "categories": [
+        "AI",
+        "Apps",
+        "Media & Entertainment",
+        "ai dj",
+        "In Brief",
+        "music streaming services",
+        "Spotify"
+      ],
+      "image": "",
+      "guid": "https://techcrunch.com/?p=3120058",
+      "relevanceScore": 0.8999999999999999,
+      "matchedCategories": [
+        "ai"
+      ],
+      "category": "product-design",
+      "matchedKeywords": []
+    },
+    {
+      "title": "Five architects of the AI economy explain where the wheels are coming off",
+      "link": "https://techcrunch.com/2026/05/06/five-architects-of-the-ai-economy-explain-where-the-wheels-are-coming-off/",
+      "description": "Earlier this week, five people who touch every layer of the AI supply chain sat down at the Milken Institute Global Conference in Beverly Hills, where they talked with TechCrunch about everything from chip shortages to orbital data centers to the possibility that the whole architecture that undergirds the tech is wrong.",
+      "content": "Earlier this week, five people who touch every layer of the AI supply chain sat down at the Milken Institute Global Conference in Beverly Hills, where they talked with TechCrunch about everything from chip shortages to orbital data centers to the possibility that the whole architecture that undergirds the tech is wrong.",
+      "author": "Connie Loizos",
+      "publishedDate": "2026-05-07T05:25:10.000Z",
+      "source": {
+        "name": "TechCrunch AI",
+        "category": "ai-news",
+        "url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "categories": [
+        "AI",
+        "TC",
+        "applied intuition",
+        "ASML",
+        "Christophe Fouquet",
+        "Dimitry Shevelenko",
+        "Eve Bodnia",
+        "Francis deSouza",
+        "google cloud",
+        "Logical Intelligence",
+        "Milken Institute",
+        "Qasar Younis"
+      ],
+      "image": "",
+      "guid": "https://techcrunch.com/?p=3120025",
+      "relevanceScore": 0.8999999999999999,
+      "matchedCategories": [
+        "ai"
+      ],
+      "category": "research",
+      "matchedKeywords": []
+    },
+    {
+      "title": "Musk v. Altman week 1: Elon Musk says he was duped, warns AI could kill us all, and admits that xAI distills OpenAI’s models",
+      "link": "https://www.technologyreview.com/2026/05/01/1136800/musk-v-altman-week-1-musk-says-he-was-duped-warns-ai-could-kill-us-all-and-admits-that-xai-distills-openais-models/",
+      "description": "In the first week of the landmark trial between Elon Musk and OpenAI, Musk took the stand in a crisp black suit and tie and argued that OpenAI CEO Sam Altman and president Greg Brockman had deceived him into bankrolling the company. Along the way, he warned that AI could destroy us all and sat through…",
+      "content": "In the first week of the landmark trial between Elon Musk and OpenAI, Musk took the stand in a crisp black suit and tie and argued that OpenAI CEO Sam Altman and president Greg Brockman had deceived him into bankrolling the company. Along the way, he warned&#160;that AI could destroy us all and sat through&#8230;",
+      "author": "Michelle Kim",
+      "publishedDate": "2026-05-01T22:08:19.000Z",
+      "source": {
+        "name": "MIT Technology Review AI",
+        "category": "ai-research",
+        "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed"
+      },
+      "categories": [
+        "Artificial intelligence",
+        "App"
+      ],
+      "image": "",
+      "guid": "https://www.technologyreview.com/?p=1136800",
+      "relevanceScore": 0.8999999999999999,
+      "matchedCategories": [
+        "ai"
+      ],
+      "category": "industry-news",
+      "matchedKeywords": []
+    },
+    {
+      "title": "Introducing Trusted Contact in ChatGPT",
+      "link": "https://openai.com/index/introducing-trusted-contact-in-chatgpt",
+      "description": "Introducing Trusted Contact in ChatGPT, an optional safety feature that notifies someone you trust if serious self-harm concerns are detected.",
+      "content": "Introducing Trusted Contact in ChatGPT, an optional safety feature that notifies someone you trust if serious self-harm concerns are detected.",
+      "author": "OpenAI Blog",
+      "publishedDate": "2026-05-07T00:00:00.000Z",
+      "source": {
+        "name": "OpenAI Blog",
+        "category": "ai-company",
+        "url": "https://openai.com/blog/rss.xml"
+      },
+      "categories": [
+        "Safety"
+      ],
+      "image": "",
+      "guid": "https://openai.com/index/introducing-trusted-contact-in-chatgpt",
+      "relevanceScore": 0.8999999999999999,
+      "matchedCategories": [
+        "ai"
+      ],
+      "category": "product-design",
+      "matchedKeywords": []
+    },
+    {
+      "title": "Testing ads in ChatGPT",
+      "link": "https://openai.com/index/testing-ads-in-chatgpt",
+      "description": "OpenAI begins testing ads in ChatGPT to support free access, with clear labeling, answer independence, strong privacy protections, and user control.",
+      "content": "OpenAI begins testing ads in ChatGPT to support free access, with clear labeling, answer independence, strong privacy protections, and user control.",
+      "author": "OpenAI Blog",
+      "publishedDate": "2026-05-07T00:00:00.000Z",
+      "source": {
+        "name": "OpenAI Blog",
+        "category": "ai-company",
+        "url": "https://openai.com/blog/rss.xml"
+      },
+      "categories": [
+        "Company"
+      ],
+      "image": "",
+      "guid": "https://openai.com/index/testing-ads-in-chatgpt",
+      "relevanceScore": 0.8999999999999999,
+      "matchedCategories": [
+        "ai"
+      ],
+      "category": "industry-news",
+      "matchedKeywords": []
+    },
+    {
+      "title": "Singular Bank helps bankers move fast with ChatGPT and Codex",
+      "link": "https://openai.com/index/singular-bank",
+      "description": "Singular Bank built Singularity, an internal assistant using ChatGPT and Codex to help bankers save 60–90 minutes daily on meeting prep, portfolio analysis, and follow-up.",
+      "content": "Singular Bank built Singularity, an internal assistant using ChatGPT and Codex to help bankers save 60–90 minutes daily on meeting prep, portfolio analysis, and follow-up.",
+      "author": "OpenAI Blog",
+      "publishedDate": "2026-05-06T00:00:00.000Z",
+      "source": {
+        "name": "OpenAI Blog",
+        "category": "ai-company",
+        "url": "https://openai.com/blog/rss.xml"
+      },
+      "categories": [
+        "B2B Story"
+      ],
+      "image": "",
+      "guid": "https://openai.com/index/singular-bank",
+      "relevanceScore": 0.8999999999999999,
+      "matchedCategories": [
+        "ai"
+      ],
+      "category": "research",
+      "matchedKeywords": []
+    },
+    {
+      "title": "Unlocking large scale AI training networks with MRC (Multipath Reliable Connection)",
+      "link": "https://openai.com/index/mrc-supercomputer-networking",
+      "description": "OpenAI introduces MRC (Multipath Reliable Connection), a new supercomputer networking protocol released via OCP to improve resilience and performance in large-scale AI training clusters.",
+      "content": "OpenAI introduces MRC (Multipath Reliable Connection), a new supercomputer networking protocol released via OCP to improve resilience and performance in large-scale AI training clusters.",
+      "author": "OpenAI Blog",
+      "publishedDate": "2026-05-05T10:00:00.000Z",
+      "source": {
+        "name": "OpenAI Blog",
+        "category": "ai-company",
+        "url": "https://openai.com/blog/rss.xml"
+      },
+      "categories": [
+        "Engineering"
+      ],
+      "image": "",
+      "guid": "https://openai.com/index/mrc-supercomputer-networking",
+      "relevanceScore": 0.8999999999999999,
+      "matchedCategories": [
+        "ai"
+      ],
+      "category": "industry-news",
+      "matchedKeywords": []
+    },
+    {
+      "title": "New ways to buy ChatGPT ads",
+      "link": "https://openai.com/index/new-ways-to-buy-chatgpt-ads",
+      "description": "OpenAI expands ChatGPT ads with a beta self-serve Ads Manager, CPC bidding, and enhanced measurement tools—built to protect privacy and keep conversations separate from ads.",
+      "content": "OpenAI expands ChatGPT ads with a beta self-serve Ads Manager, CPC bidding, and enhanced measurement tools—built to protect privacy and keep conversations separate from ads.",
+      "author": "OpenAI Blog",
+      "publishedDate": "2026-05-05T00:00:00.000Z",
+      "source": {
+        "name": "OpenAI Blog",
+        "category": "ai-company",
+        "url": "https://openai.com/blog/rss.xml"
+      },
+      "categories": [
+        "Product"
+      ],
+      "image": "",
+      "guid": "https://openai.com/index/new-ways-to-buy-chatgpt-ads",
+      "relevanceScore": 0.8999999999999999,
+      "matchedCategories": [
+        "ai"
+      ],
+      "category": "industry-news",
+      "matchedKeywords": []
+    },
+    {
+      "title": "How OpenAI delivers low-latency voice AI at scale",
+      "link": "https://openai.com/index/delivering-low-latency-voice-ai-at-scale",
+      "description": "How OpenAI rebuilt its WebRTC stack to power real-time Voice AI with low latency, global scale, and seamless conversational turn-taking.",
+      "content": "How OpenAI rebuilt its WebRTC stack to power real-time Voice AI with low latency, global scale, and seamless conversational turn-taking.",
+      "author": "OpenAI Blog",
+      "publishedDate": "2026-05-04T00:00:00.000Z",
+      "source": {
+        "name": "OpenAI Blog",
+        "category": "ai-company",
+        "url": "https://openai.com/blog/rss.xml"
+      },
+      "categories": [
+        "Engineering"
+      ],
+      "image": "",
+      "guid": "https://openai.com/index/delivering-low-latency-voice-ai-at-scale",
+      "relevanceScore": 0.8999999999999999,
+      "matchedCategories": [
+        "ai"
+      ],
+      "category": "industry-news",
+      "matchedKeywords": []
+    },
+    {
+      "title": "Quests, token leaderboards, and a skills marketplace: The elite AI adoption playbook | John Kim (Sendbird)",
+      "link": "https://www.lennysnewsletter.com/p/quests-token-leaderboards-and-a-skills",
+      "description": "Watch now | 🎙️Sendbird’s CEO turned AI adoption into a product, including quests, token tiers, and a marketing team that ships live swag stores in a day with zero engineers",
+      "content": "Watch now | &#127897;&#65039;Sendbird&#8217;s CEO turned AI adoption into a product, including quests, token tiers, and a marketing team that ships live swag stores in a day with zero engineers",
+      "author": "Claire Vo",
+      "publishedDate": "2026-05-06T12:03:39.000Z",
+      "source": {
+        "name": "Lenny's Newsletter",
+        "category": "product",
+        "url": "https://www.lennysnewsletter.com/feed"
+      },
+      "categories": [],
+      "image": "https://api.substack.com/feed/podcast/196177800/52637152e5fd042401d260cf61d6d7b1.mp3",
+      "guid": "https://www.lennysnewsletter.com/p/quests-token-leaderboards-and-a-skills",
+      "relevanceScore": 0.8999999999999999,
+      "matchedCategories": [
+        "ai"
+      ],
+      "category": "industry-news",
+      "matchedKeywords": []
+    },
+    {
+      "title": "Why SaaS freemium playbooks don’t work in AI, and what to do instead",
+      "link": "https://www.lennysnewsletter.com/p/why-saas-freemium-playbooks-dont",
+      "description": "How to build an AI monetization strategy that actually works",
+      "content": "How to build an AI monetization strategy that actually works",
+      "author": "Vikas Kansal",
+      "publishedDate": "2026-05-05T13:03:32.000Z",
+      "source": {
+        "name": "Lenny's Newsletter",
+        "category": "product",
+        "url": "https://www.lennysnewsletter.com/feed"
+      },
+      "categories": [],
+      "image": "https://substackcdn.com/image/fetch/$s_!jX4T!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8dbe470a-3caf-43dd-ab76-118d515e409f_1456x970.png",
+      "guid": "https://www.lennysnewsletter.com/p/why-saas-freemium-playbooks-dont",
+      "relevanceScore": 0.8999999999999999,
+      "matchedCategories": [
+        "ai"
+      ],
+      "category": "industry-news",
+      "matchedKeywords": []
+    },
+    {
+      "title": "Why cultivating agency matters more than cultivating skills in the AI era | Max Schoening (Head of Product, Notion)",
+      "link": "https://www.lennysnewsletter.com/p/why-cultivating-agency-matters-more",
+      "description": "Notion’s design and product lead on why agency beats skills in the AI era, why vibe coding made more software but not better software, and how Notion ships with “drive it like it’s stolen”",
+      "content": "Notion&#8217;s design and product lead on why agency beats skills in the AI era, why vibe coding made more software but not better software, and how Notion ships with &#8220;drive it like it&#8217;s stolen&#8221;",
+      "author": "Lenny Rachitsky",
+      "publishedDate": "2026-05-03T12:30:59.000Z",
+      "source": {
+        "name": "Lenny's Newsletter",
+        "category": "product",
+        "url": "https://www.lennysnewsletter.com/feed"
+      },
+      "categories": [],
+      "image": "https://api.substack.com/feed/podcast/194566669/8c3ce52ca7701678fcc138723bce503c.mp3",
+      "guid": "https://www.lennysnewsletter.com/p/why-cultivating-agency-matters-more",
+      "relevanceScore": 0.8999999999999999,
+      "matchedCategories": [
+        "ai"
+      ],
+      "category": "industry-news",
+      "matchedKeywords": []
+    },
+    {
+      "title": "The first taste of Joy",
+      "link": "https://uxdesign.cc/the-first-taste-of-joy-02f81408ac8a?source=rss----138adf9c44c---4",
+      "description": "How a few fries, a piece of chicken, and a beginner’s mind became my first lesson in Joyful Design. Continue reading on UX Collective »",
+      "content": "<div class=\"medium-feed-item\"><p class=\"medium-feed-image\"><a href=\"https://uxdesign.cc/the-first-taste-of-joy-02f81408ac8a?source=rss----138adf9c44c---4\"><img src=\"https://cdn-images-1.medium.com/max/810/1*NXqDGQagm-3OSfclOnFD8A.jpeg\" width=\"810\"></a></p><p class=\"medium-feed-snippet\">How a few fries, a piece of chicken, and a beginner&#x2019;s mind became my first lesson in Joyful Design.</p><p class=\"medium-feed-link\"><a href=\"https://uxdesign.cc/the-first-taste-of-joy-02f81408ac8a?source=rss----138adf9c44c---4\">Continue reading on UX Collective »</a></p></div>",
+      "author": "Himanshu Bharadwaj",
+      "publishedDate": "2026-05-07T05:57:29.000Z",
+      "source": {
+        "name": "UX Collective",
+        "category": "design",
+        "url": "https://uxdesign.cc/feed"
+      },
+      "categories": [
+        "artificial-intelligence",
+        "design",
+        "marketing",
+        "ux",
+        "creativity"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/810/1*NXqDGQagm-3OSfclOnFD8A.jpeg",
+      "guid": "https://medium.com/p/02f81408ac8a",
+      "relevanceScore": 0.6,
+      "matchedCategories": [
+        "design"
+      ],
+      "category": "ux-implications",
+      "matchedKeywords": []
+    },
+    {
+      "title": "Why you need to protect your work more than ever",
+      "link": "https://uxdesign.cc/why-you-need-to-protect-your-work-more-than-ever-7d0ac5836540?source=rss----138adf9c44c---4",
+      "description": "The creator’s code is dead. It’s time to replace moral outrage with something more permanent. Continue reading on UX Collective »",
+      "content": "<div class=\"medium-feed-item\"><p class=\"medium-feed-image\"><a href=\"https://uxdesign.cc/why-you-need-to-protect-your-work-more-than-ever-7d0ac5836540?source=rss----138adf9c44c---4\"><img src=\"https://cdn-images-1.medium.com/max/2600/1*QbJZL36nkbUBrCZghpuoaQ.jpeg\" width=\"5058\"></a></p><p class=\"medium-feed-snippet\">The creator&#x2019;s code is dead. It&#x2019;s time to replace moral outrage with something more permanent.</p><p class=\"medium-feed-link\"><a href=\"https://uxdesign.cc/why-you-need-to-protect-your-work-more-than-ever-7d0ac5836540?source=rss----138adf9c44c---4\">Continue reading on UX Collective »</a></p></div>",
+      "author": "Marc Andrew",
+      "publishedDate": "2026-05-06T11:18:09.000Z",
+      "source": {
+        "name": "UX Collective",
+        "category": "design",
+        "url": "https://uxdesign.cc/feed"
+      },
+      "categories": [
+        "ux-design",
+        "ux",
+        "design",
+        "ui",
+        "ui-design"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/2600/1*QbJZL36nkbUBrCZghpuoaQ.jpeg",
+      "guid": "https://medium.com/p/7d0ac5836540",
+      "relevanceScore": 0.6,
+      "matchedCategories": [
+        "design"
+      ],
+      "category": "ux-implications",
+      "matchedKeywords": []
+    },
+    {
+      "title": "Designing Stable Interfaces For Streaming Content",
+      "link": "https://smashingmagazine.com/2026/05/designing-stable-interfaces-streaming-content/",
+      "description": "Streaming UIs are an easy concept on the surface, but are quite complicated in practice. There are many considerations that need to be accounted for, from layout shifts and motion preferences to proper markup and various states, that may not be instantly obvious. What happens if the stream is interrupted? Can users tab through the UI on the keyboard as it shifts? What ARIA attributes might be needed?",
+      "content": "Streaming UIs are an easy concept on the surface, but are quite complicated in practice. There are many considerations that need to be accounted for, from layout shifts and motion preferences to proper markup and various states, that may not be instantly obvious. What happens if the stream is interrupted? Can users tab through the UI on the keyboard as it shifts? What ARIA attributes might be needed?",
+      "author": "hello@smashingmagazine.com (Joas Pambou)",
+      "publishedDate": "2026-05-01T08:00:00.000Z",
+      "source": {
+        "name": "Smashing Magazine",
+        "category": "design",
+        "url": "https://www.smashingmagazine.com/feed"
+      },
+      "categories": [],
+      "image": "http://files.smashing.media/articles/designing-stable-interfaces-streaming-content/designing-stable-interfaces-streaming-content.jpg",
+      "guid": "https://smashingmagazine.com/2026/05/designing-stable-interfaces-streaming-content/",
+      "relevanceScore": 0.6,
+      "matchedCategories": [
+        "design"
+      ],
+      "category": "case-studies",
+      "matchedKeywords": []
+    },
+    {
+      "title": "Why you can never get your doctor to call you back",
+      "link": "https://techcrunch.com/2026/05/07/the-back-office-problem-that-explains-why-specialists-never-call-you-back/",
+      "description": "Like many AI companies automating work that humans currently do, Basata will eventually face a harder question about where the line is between augmenting workers and displacing them. For now, the founders say the administrative staff they work with aren't worried about that; they're more worried about drowning.",
+      "content": "Like many AI companies automating work that humans currently do, Basata will eventually face a harder question about where the line is between augmenting workers and displacing them. For now, the founders say the administrative staff they work with aren't worried about that; they're more worried about drowning.",
+      "author": "Connie Loizos",
+      "publishedDate": "2026-05-08T04:42:29.000Z",
+      "source": {
+        "name": "TechCrunch AI",
+        "category": "ai-news",
+        "url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "categories": [
+        "AI",
+        "Biotech & Health",
+        "TC",
+        "Aileen Lee",
+        "Basata",
+        "Basis Set Ventures",
+        "cowboy ventures",
+        "Sofeon",
+        "Victoria Treyger"
+      ],
+      "image": "",
+      "guid": "https://techcrunch.com/?p=3120662",
+      "relevanceScore": 0.6,
+      "matchedCategories": [
+        "ai"
+      ],
+      "category": "industry-news",
+      "matchedKeywords": []
+    },
+    {
+      "title": "OpenAI introduces new ‘Trusted Contact’ safeguard for cases of possible self-harm",
+      "link": "https://techcrunch.com/2026/05/07/openai-introduces-new-trusted-contact-safeguard-for-cases-of-possible-self-harm/",
+      "description": "The company is expanding its efforts to protect ChatGPT users in cases where conversations may turn to self-harm.",
+      "content": "The company is expanding its efforts to protect ChatGPT users in cases where conversations may turn to self-harm. ",
+      "author": "Lucas Ropek",
+      "publishedDate": "2026-05-07T20:20:20.000Z",
+      "source": {
+        "name": "TechCrunch AI",
+        "category": "ai-news",
+        "url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "categories": [
+        "AI",
+        "TC",
+        "ChatGPT",
+        "OpenAI"
+      ],
+      "image": "",
+      "guid": "https://techcrunch.com/?p=3120401",
+      "relevanceScore": 0.6,
+      "matchedCategories": [
+        "ai"
+      ],
+      "category": "industry-news",
+      "matchedKeywords": []
+    },
+    {
+      "title": "Perplexity’s Personal Computer is now available to everyone on Mac",
+      "link": "https://techcrunch.com/2026/05/07/perplexitys-personal-computer-is-now-available-everyone-on-mac/",
+      "description": "Perplexity's Personal Computer brings AI agents to your Mac, and is now open to everyone.",
+      "content": "Perplexity's Personal Computer brings AI agents to your Mac, and is now open to everyone. ",
+      "author": "Sarah Perez",
+      "publishedDate": "2026-05-07T19:57:59.000Z",
+      "source": {
+        "name": "TechCrunch AI",
+        "category": "ai-news",
+        "url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "categories": [
+        "AI",
+        "Apps",
+        "Perplexity",
+        "perplexity computer"
+      ],
+      "image": "",
+      "guid": "https://techcrunch.com/?p=3120417",
+      "relevanceScore": 0.6,
+      "matchedCategories": [
+        "ai"
+      ],
+      "category": "industry-news",
+      "matchedKeywords": []
+    },
+    {
+      "title": "China’s Moonshot AI raises $2B at $20B valuation as demand for open source AI skyrockets",
+      "link": "https://techcrunch.com/2026/05/07/chinas-moonshot-ai-raises-2b-at-20b-valuation-as-demand-for-open-source-ai-skyrockets/",
+      "description": "Moonshot's annualized recurring revenue topped $200 million in April, driven by rapid growth in paid subscriptions and API usage.",
+      "content": "Moonshot's annualized recurring revenue topped $200 million in April, driven by rapid growth in paid subscriptions and API usage.",
+      "author": "Kate Park",
+      "publishedDate": "2026-05-07T13:44:25.000Z",
+      "source": {
+        "name": "TechCrunch AI",
+        "category": "ai-news",
+        "url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "categories": [
+        "AI",
+        "Startups",
+        "kimi",
+        "large language models",
+        "moonshot ai"
+      ],
+      "image": "",
+      "guid": "https://techcrunch.com/?p=3120059",
+      "relevanceScore": 0.6,
+      "matchedCategories": [
+        "ai"
+      ],
+      "category": "industry-news",
+      "matchedKeywords": []
+    },
+    {
+      "title": "Snap says its $400M deal with Perplexity ‘amicably ended’",
+      "link": "https://techcrunch.com/2026/05/06/snap-says-its-400m-deal-with-perplexity-amicably-ended/",
+      "description": "The deal, announced last November, would have seen Perplexity's AI search engine integrated directly into Snapchat.",
+      "content": "The deal, announced last November, would have seen Perplexity's AI search engine integrated directly into Snapchat. ",
+      "author": "Aisha Malik",
+      "publishedDate": "2026-05-06T21:43:24.000Z",
+      "source": {
+        "name": "TechCrunch AI",
+        "category": "ai-news",
+        "url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "categories": [
+        "AI",
+        "Apps",
+        "Social",
+        "Perplexity",
+        "Snap",
+        "Snapchat"
+      ],
+      "image": "",
+      "guid": "https://techcrunch.com/?p=3119920",
+      "relevanceScore": 0.6,
+      "matchedCategories": [
+        "ai"
+      ],
+      "category": "workflows",
+      "matchedKeywords": []
+    },
+    {
+      "title": "Is xAI a neocloud now?",
+      "link": "https://techcrunch.com/2026/05/06/is-xai-a-neocloud-now/",
+      "description": "xAI's real business may be more about building data centers than training AI models.",
+      "content": "xAI's real business may be more about building data centers than training AI models. ",
+      "author": "Russell Brandom",
+      "publishedDate": "2026-05-06T21:32:55.000Z",
+      "source": {
+        "name": "TechCrunch AI",
+        "category": "ai-news",
+        "url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "categories": [
+        "AI",
+        "Anthropic",
+        "data center",
+        "Elon Musk",
+        "neocloud",
+        "SpaceX",
+        "xAI"
+      ],
+      "image": "",
+      "guid": "https://techcrunch.com/?p=3119918",
+      "relevanceScore": 0.6,
+      "matchedCategories": [
+        "ai"
+      ],
+      "category": "research",
+      "matchedKeywords": []
+    },
+    {
+      "title": "Issue 586",
+      "link": "https://uxdesignweekly.com/issue-586/",
+      "description": "Articles Output isn’t designThe hard part of design is rarely generating the form. It is understanding the problem well enough to know what and how something should exist at all. The “Bug-Free” Workforce: How AI Efficiency Is Subtly Disrupting The Read more ›",
+      "content": "Articles Output isn’t designThe hard part of design is rarely generating the form. It is understanding the problem well enough to know what and how something should exist at all. The “Bug-Free” Workforce: How AI Efficiency Is Subtly Disrupting The <a href=\"https://uxdesignweekly.com/issue-586/\"><div class=\"read-more\"><p>Read more &#8250;</p></div><!-- end of .read-more --></a>",
+      "author": "Kenny Chen",
+      "publishedDate": "2026-05-04T11:37:00.000Z",
+      "source": {
+        "name": "UX Design Weekly",
+        "category": "design",
+        "url": "https://uxdesignweekly.com/feed/"
+      },
+      "categories": [
+        "Uncategorized"
+      ],
+      "image": "",
+      "guid": "https://uxdesignweekly.com/?p=3543",
+      "relevanceScore": 0.6,
+      "matchedCategories": [
+        "ai"
+      ],
+      "category": "workflows",
+      "matchedKeywords": []
+    }
+  ]
+}

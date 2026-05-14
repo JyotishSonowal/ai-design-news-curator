@@ -1,0 +1,642 @@
+[
+  {
+    "title": "Practical Interface Patterns For AI Transparency (Part 2)",
+    "link": "https://smashingmagazine.com/2026/05/practical-interface-patterns-ai-transparency/",
+    "description": "Why traditional loading patterns like spinners fail in agentic AI experiences, and how interface patterns that reveal the system’s process, status, and decision-making can improve transparency and build user trust.",
+    "content": "Why traditional loading patterns like spinners fail in agentic AI experiences, and how interface patterns that reveal the system’s process, status, and decision-making can improve transparency and build user trust.",
+    "author": "hello@smashingmagazine.com (Victor Yocco)",
+    "publishedDate": "2026-05-13T13:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/practical-interface-patterns-ai-transparency/practical-interface-patterns-ai-transparency.jpg",
+    "guid": "https://smashingmagazine.com/2026/05/practical-interface-patterns-ai-transparency/"
+  },
+  {
+    "title": "The Architecture Of Local-First Web Development",
+    "link": "https://smashingmagazine.com/2026/05/architecture-local-first-web-development/",
+    "description": "An honest perspective on building local-first web apps in 2026, written for developers who’ve been doing this long enough to be skeptical of silver bullets.",
+    "content": "An honest perspective on building local-first web apps in 2026, written for developers who’ve been doing this long enough to be skeptical of silver bullets.",
+    "author": "hello@smashingmagazine.com (Durgesh Pawar)",
+    "publishedDate": "2026-05-06T10:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/architecture-local-first-web-development/architecture-local-first-web-development.jpg",
+    "guid": "https://smashingmagazine.com/2026/05/architecture-local-first-web-development/"
+  },
+  {
+    "title": "Rethinking The Experience Of System Tools",
+    "link": "https://smashingmagazine.com/2026/05/rethinking-experience-system-tools/",
+    "description": "Design always starts with function — function shapes form. But if that function can’t be made completely invisible and people still have to interact with it, it inevitably becomes part of their experience. In this article, Kyrylo Levashov shares four common software design assumptions.",
+    "content": "Design always starts with function &mdash; function shapes form. But if that function can’t be made completely invisible and people still have to interact with it, it inevitably becomes part of their experience. In this article, Kyrylo Levashov shares four common software design assumptions.",
+    "author": "hello@smashingmagazine.com (Kyrylo Levashov)",
+    "publishedDate": "2026-05-05T08:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/rethinking-experience-system-tools.jpg",
+    "guid": "https://smashingmagazine.com/2026/05/rethinking-experience-system-tools/"
+  },
+  {
+    "title": "Designing Stable Interfaces For Streaming Content",
+    "link": "https://smashingmagazine.com/2026/05/designing-stable-interfaces-streaming-content/",
+    "description": "Streaming UIs are an easy concept on the surface, but are quite complicated in practice. There are many considerations that need to be accounted for, from layout shifts and motion preferences to proper markup and various states, that may not be instantly obvious. What happens if the stream is interrupted? Can users tab through the UI on the keyboard as it shifts? What ARIA attributes might be needed?",
+    "content": "Streaming UIs are an easy concept on the surface, but are quite complicated in practice. There are many considerations that need to be accounted for, from layout shifts and motion preferences to proper markup and various states, that may not be instantly obvious. What happens if the stream is interrupted? Can users tab through the UI on the keyboard as it shifts? What ARIA attributes might be needed?",
+    "author": "hello@smashingmagazine.com (Joas Pambou)",
+    "publishedDate": "2026-05-01T08:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/designing-stable-interfaces-streaming-content/designing-stable-interfaces-streaming-content.jpg",
+    "guid": "https://smashingmagazine.com/2026/05/designing-stable-interfaces-streaming-content/"
+  },
+  {
+    "title": "A Fresh View In May (2026 Wallpapers Edition)",
+    "link": "https://smashingmagazine.com/2026/04/desktop-wallpaper-calendars-may-2026/",
+    "description": "Let’s welcome May with a new collection of desktop wallpapers! Following our monthly tradition, the wallpapers were created by the community for the community and can be downloaded for free. Enjoy!",
+    "content": "Let’s welcome May with a new collection of desktop wallpapers! Following our monthly tradition, the wallpapers were created by the community for the community and can be downloaded for free. Enjoy!",
+    "author": "hello@smashingmagazine.com (Cosima Mielke)",
+    "publishedDate": "2026-04-30T11:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/desktop-wallpaper-calendars-may-2023/may-22-hello-may-nocal-preview-opt.png",
+    "guid": "https://smashingmagazine.com/2026/04/desktop-wallpaper-calendars-may-2026/"
+  },
+  {
+    "title": "The “Bug-Free” Workforce: How AI Efficiency Is Subtly Disrupting The Interactions That Build Strong Teams",
+    "link": "https://smashingmagazine.com/2026/04/bug-free-workforce-ai-disrupting-teams/",
+    "description": "AI tools are eliminating the need to “bug” colleagues for help, but the informal interactions they replace are the very scaffolding that builds team trust, belonging, and innovation. Casey Hudetz and Eric Olive explore the research and potential impacts behind that risk and offer practical strategies for maintaining human connection while leveraging AI’s strengths.",
+    "content": "AI tools are eliminating the need to “bug” colleagues for help, but the informal interactions they replace are the very scaffolding that builds team trust, belonging, and innovation. Casey Hudetz and Eric Olive explore the research and potential impacts behind that risk and offer practical strategies for maintaining human connection while leveraging AI’s strengths.",
+    "author": "hello@smashingmagazine.com (Casey Hudetz and Eric Olive)",
+    "publishedDate": "2026-04-27T10:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/bug-free-workforce/bug-free-workforce-ai-disrupting-teams.jpg",
+    "guid": "https://smashingmagazine.com/2026/04/bug-free-workforce-ai-disrupting-teams/"
+  },
+  {
+    "title": "The UX Designer’s Nightmare: When “Production-Ready” Becomes A Design Deliverable",
+    "link": "https://smashingmagazine.com/2026/04/production-ready-becomes-design-deliverable-ux/",
+    "description": "In a rush to embrace AI, the industry is redefining what it means to be a UX designer, blurring the line between design and engineering. Carrie Webster explores what’s gained, what’s lost, and why designers need to remain the guardians of the user experience.",
+    "content": "In a rush to embrace AI, the industry is redefining what it means to be a UX designer, blurring the line between design and engineering. Carrie Webster explores what’s gained, what’s lost, and why designers need to remain the guardians of the user experience.",
+    "author": "hello@smashingmagazine.com (Carrie Webster)",
+    "publishedDate": "2026-04-22T10:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/ux-designer-nightmare-production-ready-becomes-design-deliverable/production-ready-becomes-design-deliverable-ux.jpg",
+    "guid": "https://smashingmagazine.com/2026/04/production-ready-becomes-design-deliverable-ux/"
+  },
+  {
+    "title": "Session Timeouts: The Overlooked Accessibility Barrier In Authentication Design",
+    "link": "https://smashingmagazine.com/2026/04/session-timeouts-accessibility-barrier-authentication-design/",
+    "description": "Poorly handled session timeouts are more than a technical inconvenience. They can become serious accessibility barriers that interrupt essential online tasks, especially for people with disabilities. Here is how to implement thoughtful session management that improves usability, reduces frustration, and helps create a more accessible and respectful web.",
+    "content": "Poorly handled session timeouts are more than a technical inconvenience. They can become serious accessibility barriers that interrupt essential online tasks, especially for people with disabilities. Here is how to implement thoughtful session management that improves usability, reduces frustration, and helps create a more accessible and respectful web.",
+    "author": "hello@smashingmagazine.com (Eleanor Hecks)",
+    "publishedDate": "2026-04-20T13:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/session-timeouts-accessibility-barrier-authentication-design/session-timeouts-accessibility-barrier-authentication-design.jpg",
+    "guid": "https://smashingmagazine.com/2026/04/session-timeouts-accessibility-barrier-authentication-design/"
+  },
+  {
+    "title": "How To Improve UX In Legacy Systems",
+    "link": "https://smashingmagazine.com/2026/04/legacy-systems/",
+    "description": "Practical guidelines for driving UX impact in organizations with legacy systems and broken processes. Brought to you by Measuring UX Impact, **friendly video course on UX** and design patterns by Vitaly.",
+    "content": "Practical guidelines for driving UX impact in organizations with legacy systems and broken processes. Brought to you by <a href=\"https://measure-ux.com/\">Measuring UX Impact</a>, **friendly video course on UX** and design patterns by Vitaly.",
+    "author": "hello@smashingmagazine.com (Vitaly Friedman)",
+    "publishedDate": "2026-04-10T13:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/how-improve-ux-legacy-systems/legacy-systems.jpg",
+    "guid": "https://smashingmagazine.com/2026/04/legacy-systems/"
+  },
+  {
+    "title": "Identifying Necessary Transparency Moments In Agentic AI (Part 1)",
+    "link": "https://smashingmagazine.com/2026/04/identifying-necessary-transparency-moments-agentic-ai-part1/",
+    "description": "Designing for agentic AI requires attention to both the system’s behavior and the transparency of its actions. Between the black box and the data dump lies a more thoughtful approach. Victor Yocco explores how to map decision points and reveal the right moments to build trust through clarity, not noise.",
+    "content": "Designing for agentic AI requires attention to both the system’s behavior and the transparency of its actions. Between the black box and the data dump lies a more thoughtful approach. Victor Yocco explores how to map decision points and reveal the right moments to build trust through clarity, not noise.",
+    "author": "hello@smashingmagazine.com (Victor Yocco)",
+    "publishedDate": "2026-04-07T10:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/identifying-necessary-transparency-moments-agentic-ai-part1/identifying-necessary-transparency-moments-agentic-ai-part1.jpg",
+    "guid": "https://smashingmagazine.com/2026/04/identifying-necessary-transparency-moments-agentic-ai-part1/"
+  },
+  {
+    "title": "A Practical Guide To Design Principles",
+    "link": "https://smashingmagazine.com/2026/04/practical-guide-design-principles/",
+    "description": "Design principles with references, examples, and methods for quick look-up. Brought to you by Design Patterns For AI Interfaces, **friendly video courses on UX** and design patterns by Vitaly.",
+    "content": "Design principles with references, examples, and methods for quick look-up. Brought to you by <a href=\"https://ai-design-patterns.com\">Design Patterns For AI Interfaces</a>, **friendly video courses on UX** and design patterns by Vitaly.",
+    "author": "hello@smashingmagazine.com (Vitaly Friedman)",
+    "publishedDate": "2026-04-01T10:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/stop-endless-debates-design-principles/practical-guide-design-principles.jpg",
+    "guid": "https://smashingmagazine.com/2026/04/practical-guide-design-principles/"
+  },
+  {
+    "title": "The Joy Of A Fresh Beginning (April 2026 Wallpapers Edition)",
+    "link": "https://smashingmagazine.com/2026/03/desktop-wallpaper-calendars-april-2026/",
+    "description": "With the new month just around the corner, could there be a better occasion to freshen up your desktop? If you’re looking for some unique and inspiring wallpapers to accompany you on all those adventures that April may bring — and maybe spark some new ideas, too — well, this post has got you covered.",
+    "content": "With the new month just around the corner, could there be a better occasion to freshen up your desktop? If you’re looking for some unique and inspiring wallpapers to accompany you on all those adventures that April may bring — and maybe spark some new ideas, too — well, this post has got you covered.",
+    "author": "hello@smashingmagazine.com (Cosima Mielke)",
+    "publishedDate": "2026-03-31T11:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://archive.smashing.media/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/58e505d3-2a5f-40ce-8be0-f284bacd9016/apr-19-inspiring-blossom-preview-opt.png",
+    "guid": "https://smashingmagazine.com/2026/03/desktop-wallpaper-calendars-april-2026/"
+  },
+  {
+    "title": "The Site-Search Paradox: Why The Big Box Always Wins",
+    "link": "https://smashingmagazine.com/2026/03/site-search-paradox-why-big-box-always-wins/",
+    "description": "Success in modern UX isn’t about having the most content. It’s about having the most findable content. Yet even with more data and better tools than ever, internal search often fails, leaving users to rely on global search engines to find a single page on a local site. Why does the “Big Box” still win, and how can we bring users back?",
+    "content": "Success in modern UX isn’t about having the most content. It’s about having the most findable content. Yet even with more data and better tools than ever, internal search often fails, leaving users to rely on global search engines to find a single page on a local site. Why does the “Big Box” still win, and how can we bring users back?",
+    "author": "hello@smashingmagazine.com (Carrie Webster)",
+    "publishedDate": "2026-03-26T10:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/site-search-paradox-why-big-box-always-wins/site-search-paradox-why-big-box-always-wins.jpg",
+    "guid": "https://smashingmagazine.com/2026/03/site-search-paradox-why-big-box-always-wins/"
+  },
+  {
+    "title": "Testing Font Scaling For Accessibility With Figma Variables",
+    "link": "https://smashingmagazine.com/2026/03/testing-font-scaling-accessibility-figma-variables/",
+    "description": "Accessibility works best when it blends into everyday design workflows. The goal isn’t a big transformation, but simple work processes that fit naturally into a team’s routine. With Figma variables, testing font size increases becomes part of the design flow itself, making accessibility feel almost inevitable rather than optional.",
+    "content": "Accessibility works best when it blends into everyday design workflows. The goal isn’t a big transformation, but simple work processes that fit naturally into a team’s routine. With Figma variables, testing font size increases becomes part of the design flow itself, making accessibility feel almost inevitable rather than optional.",
+    "author": "hello@smashingmagazine.com (Ruben Ferreira Duarte)",
+    "publishedDate": "2026-03-24T13:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/testing-font-scaling-accessibility-figma-variables/testing-font-scaling-accessibility-figma-variables.jpg",
+    "guid": "https://smashingmagazine.com/2026/03/testing-font-scaling-accessibility-figma-variables/"
+  },
+  {
+    "title": "Modal vs. Separate Page: UX Decision Tree",
+    "link": "https://smashingmagazine.com/2026/03/modal-separate-page-ux-decision-tree/",
+    "description": "How to choose between modals and pages, when to avoid modals, and how to determine the right level of interruption or navigation. Brought to you by Smart Interface Design Patterns, a **friendly video course on UX** and design patterns by Vitaly.",
+    "content": "How to choose between modals and pages, when to avoid modals, and how to determine the right level of interruption or navigation. Brought to you by <a href=\"https://smart-interface-design-patterns.com/\">Smart Interface Design Patterns</a>, a **friendly video course on UX** and design patterns by Vitaly.",
+    "author": "hello@smashingmagazine.com (Vitaly Friedman)",
+    "publishedDate": "2026-03-19T15:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/modal-separate-page-ux-decision-tree/modal-separate-page-ux-decision-tree.jpg",
+    "guid": "https://smashingmagazine.com/2026/03/modal-separate-page-ux-decision-tree/"
+  },
+  {
+    "title": "Anime vs. Marvel/DC: Designing Digital Products With Emotion In Flow",
+    "link": "https://smashingmagazine.com/2026/03/anime-marvel-dc-designing-digital-products-emotion-flow/",
+    "description": "Design is about pacing and feelings as much as pixels and patterns. Alan Cohen explores Emotion in Flow and Emotion in Conflict, showing how anime like Dan Da Dan and superhero films like James Gunn’s Superman manage emotional shifts and translating those ideas into practical patterns for product design.",
+    "content": "Design is about pacing and feelings as much as pixels and patterns. Alan Cohen explores Emotion in Flow and Emotion in Conflict, showing how anime like Dan Da Dan and superhero films like James Gunn’s Superman manage emotional shifts and translating those ideas into practical patterns for product design.",
+    "author": "hello@smashingmagazine.com (Alan Cohen)",
+    "publishedDate": "2026-03-17T10:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/anime-marvel-dc-designing-digital-products-emotion-flow/anime-marvel-dc-designing-digital-products-emotion-flow.jpg",
+    "guid": "https://smashingmagazine.com/2026/03/anime-marvel-dc-designing-digital-products-emotion-flow/"
+  },
+  {
+    "title": "Moving From Moment.js To The JS Temporal API",
+    "link": "https://smashingmagazine.com/2026/03/moving-from-moment-to-temporal-api/",
+    "description": "The way JavaScript handles time has evolved significantly, from the built-in `Date` API to Moment.js and now Temporal. The new standard fills gaps in the original `Date` API while addressing limitations found in Moment and other libraries. Joe Attardi shares practical “recipes” for migrating Moment-based code to the new Temporal API.",
+    "content": "The way JavaScript handles time has evolved significantly, from the built-in `Date` API to Moment.js and now Temporal. The new standard fills gaps in the original `Date` API while addressing limitations found in Moment and other libraries. Joe Attardi shares practical “recipes” for migrating Moment-based code to the new Temporal API.",
+    "author": "hello@smashingmagazine.com (Joe Attardi)",
+    "publishedDate": "2026-03-13T13:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/moving-from-moment-to-temporal-api/moving-from-moment-to-temporal-api.jpg",
+    "guid": "https://smashingmagazine.com/2026/03/moving-from-moment-to-temporal-api/"
+  },
+  {
+    "title": "Beyond `border-radius`: What The CSS `corner-shape` Property Unlocks For Everyday UI",
+    "link": "https://smashingmagazine.com/2026/03/beyond-border-radius-css-corner-shape-property-ui/",
+    "description": "For years, developers have been hacking around the limitations of `border-radius`, using clip-path, SVG masks, and fragile workarounds just to get anything other than round corners. The new `corner-shape` property finally changes that, opening the door to beveled, scooped, and squircle corners.",
+    "content": "For years, developers have been hacking around the limitations of `border-radius`, using clip-path, SVG masks, and fragile workarounds just to get anything other than round corners. The new `corner-shape` property finally changes that, opening the door to beveled, scooped, and squircle corners.",
+    "author": "hello@smashingmagazine.com (Brecht De Ruyte)",
+    "publishedDate": "2026-03-12T10:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/beyond-border-radius-css-corner-shape-property-ui/beyond-border-radius-css-corner-shape-property-ui.jpg",
+    "guid": "https://smashingmagazine.com/2026/03/beyond-border-radius-css-corner-shape-property-ui/"
+  },
+  {
+    "title": "Building Dynamic Forms In React And Next.js",
+    "link": "https://smashingmagazine.com/2026/03/building-dynamic-forms-react-next-js/",
+    "description": "Some forms stay UI, while others quietly become rule engines. Here’s why these two different approaches exist and how to choose between them.",
+    "content": "Some forms stay UI, while others quietly become rule engines. Here’s why these two different approaches exist and how to choose between them.",
+    "author": "hello@smashingmagazine.com (Sunil Sandhu)",
+    "publishedDate": "2026-03-10T13:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/building-dynamic-forms-react-next-js/building-dynamic-forms-react-next-js.jpg",
+    "guid": "https://smashingmagazine.com/2026/03/building-dynamic-forms-react-next-js/"
+  },
+  {
+    "title": "Persuasive Design: Ten Years Later",
+    "link": "https://smashingmagazine.com/2026/03/persuasive-design-ten-years-later/",
+    "description": "Many product teams still lean on usability improvements and isolated behavioral tweaks to address weak activation, drop-offs, and low retention – only to see results plateau or slip into shallow gamification. Anders Toxboe updates persuasive design for today’s reality, clarifying what has actually held up over the last decade.",
+    "content": "Many product teams still lean on usability improvements and isolated behavioral tweaks to address weak activation, drop-offs, and low retention – only to see results plateau or slip into shallow gamification. Anders Toxboe updates persuasive design for today’s reality, clarifying what has actually held up over the last decade.",
+    "author": "hello@smashingmagazine.com (Anders Toxboe)",
+    "publishedDate": "2026-03-09T11:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/persuasive-design-ten-years-later/persuasive-design-ten-years-later.jpg",
+    "guid": "https://smashingmagazine.com/2026/03/persuasive-design-ten-years-later/"
+  },
+  {
+    "title": "Human Strategy In An AI-Accelerated Workflow",
+    "link": "https://smashingmagazine.com/2026/03/human-strategy-ai-accelerated-workflow/",
+    "description": "UX design is entering a new phase, with designers shifting from makers of outputs to directors of intent. AI can now generate wireframes, prototypes, and even design systems in minutes, but UX has never been only about creating interfaces. It’s about navigating ambiguity, advocating for humans in systems optimised for efficiency, and solving their problems through thoughtful design.",
+    "content": "UX design is entering a new phase, with designers shifting from makers of outputs to directors of intent. AI can now generate wireframes, prototypes, and even design systems in minutes, but UX has never been only about creating interfaces. It’s about navigating ambiguity, advocating for humans in systems optimised for efficiency, and solving their problems through thoughtful design.",
+    "author": "hello@smashingmagazine.com (Carrie Webster)",
+    "publishedDate": "2026-03-06T08:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/human-strategy-ai-accelerated-workflow/human-strategy-ai-accelerated-workflow.jpg",
+    "guid": "https://smashingmagazine.com/2026/03/human-strategy-ai-accelerated-workflow/"
+  },
+  {
+    "title": "Now Shipping: Accessible UX Research, A New Smashing Book By Michele Williams",
+    "link": "https://smashingmagazine.com/2026/03/accessible-ux-research-release/",
+    "description": "Our newest Smashing Book, “Accessible UX Research” by Michele Williams, is finally shipping worldwide — and we couldn’t be happier! This book is about research, but you’ll also learn about assistive technology, different types of disability, and how to build accessibility into the entire design process. This thoughtful book will get you thinking about ways to make your UX research more inclusive and thorough, no matter your budget or timeline. Jump to the book details or order your copy now.",
+    "content": "Our newest Smashing Book, “Accessible UX Research” by Michele Williams, is finally shipping worldwide — and we couldn’t be happier! This book is about research, but you’ll also learn about assistive technology, different types of disability, and how to build accessibility into the entire design process. This thoughtful book will get you thinking about ways to make your UX research more inclusive and thorough, no matter your budget or timeline. <a href=\"#about-the-book\">Jump to the book details</a> or <a href=\"/printed-books/accessible-ux-research/\" data-product-sku=\"accessible-ux-research\" data-component=\"AddToCart\" data-product-path=\"/printed-books/accessible-ux-research\" data-silent=\"true\">order your copy now.</a>",
+    "author": "hello@smashingmagazine.com (Ari Stiles)",
+    "publishedDate": "2026-03-03T15:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/accessible-ux-research-release/accessible-ux-research-coffee.png",
+    "guid": "https://smashingmagazine.com/2026/03/accessible-ux-research-release/"
+  },
+  {
+    "title": "Getting Started With The Popover API",
+    "link": "https://smashingmagazine.com/2026/03/getting-started-popover-api/",
+    "description": "What happens if you rebuild a single tooltip using the browser’s native model without the aid of a library? The Popover API turns tooltips from something you simulate into something the browser actually understands. Opening and closing, keyboard interaction, Escape handling, and much of the accessibility now come from the platform itself, not from ad-hoc JavaScript.",
+    "content": "What happens if you rebuild a single tooltip using the browser’s native model without the aid of a library? The Popover API turns tooltips from something you simulate into something the browser actually understands. Opening and closing, keyboard interaction, Escape handling, and much of the accessibility now come from the platform itself, not from ad-hoc JavaScript.",
+    "author": "hello@smashingmagazine.com (Godstime Aburu)",
+    "publishedDate": "2026-03-02T10:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/getting-started-popover-api/getting-started-popover-api.jpg",
+    "guid": "https://smashingmagazine.com/2026/03/getting-started-popover-api/"
+  },
+  {
+    "title": "Fresh Energy In March (2026 Wallpapers Edition)",
+    "link": "https://smashingmagazine.com/2026/02/desktop-wallpaper-calendars-march-2026/",
+    "description": "Do you need a little inspiration boost? Well, then our new batch of desktop wallpapers is for you. Designed by the community for the community, the wallpapers in this collection are the perfect opportunity to get your desktop ready for spring — and, who knows, maybe they’ll spark some new ideas, too. Enjoy!",
+    "content": "Do you need a little inspiration boost? Well, then our new batch of desktop wallpapers is for you. Designed by the community for the community, the wallpapers in this collection are the perfect opportunity to get your desktop ready for spring — and, who knows, maybe they’ll spark some new ideas, too. Enjoy!",
+    "author": "hello@smashingmagazine.com (Cosima Mielke)",
+    "publishedDate": "2026-02-28T09:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://archive.smashing.media/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/a44be9ea-24bd-4614-aa0d-c45b03012f43/mar-15-wake-up-preview-opt.png",
+    "guid": "https://smashingmagazine.com/2026/02/desktop-wallpaper-calendars-march-2026/"
+  },
+  {
+    "title": "Say Cheese! Meet SmashingConf Amsterdam 🇳🇱",
+    "link": "https://smashingmagazine.com/2026/02/meet-smashingconf-amsterdam/",
+    "description": "Meet our brand new conference for designers and UI engineers who love the web. That’s [SmashingConf Amsterdam](https://smashingconf.com/amsterdam-2026), taking place in the legendary Pathé Tuschinski, on April 13–16, 2026.",
+    "content": "Meet our brand new conference for designers and UI engineers who love the web. That’s [SmashingConf Amsterdam](https://smashingconf.com/amsterdam-2026), taking place in the legendary Pathé Tuschinski, on April 13&ndash;16, 2026.",
+    "author": "hello@smashingmagazine.com (Iris Lješnjanin)",
+    "publishedDate": "2026-02-26T11:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/meet-smashingconf-amsterdam/smashingconf-amsterdam-2026-pink-blue-preview.png",
+    "guid": "https://smashingmagazine.com/2026/02/meet-smashingconf-amsterdam/"
+  },
+  {
+    "title": "A Designer’s Guide To Eco-Friendly Interfaces",
+    "link": "https://smashingmagazine.com/2026/02/designer-guide-eco-friendly-interfaces/",
+    "description": "Every high-resolution hero image, autoplay video, and complex JavaScript animation carries a cost. Sustainable UX challenges the era of “unlimited pixels” and reframes performance as responsibility. In 2026, truly sophisticated design is defined not by how much it adds, but by how thoughtfully it reduces its footprint.",
+    "content": "Every high-resolution hero image, autoplay video, and complex JavaScript animation carries a cost. Sustainable UX challenges the era of “unlimited pixels” and reframes performance as responsibility. In 2026, truly sophisticated design is defined not by how much it adds, but by how thoughtfully it reduces its footprint.",
+    "author": "hello@smashingmagazine.com (Carrie Webster)",
+    "publishedDate": "2026-02-23T10:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/designer-guide-eco-friendly-interfaces/designer-guide-eco-friendly-interfaces.jpg",
+    "guid": "https://smashingmagazine.com/2026/02/designer-guide-eco-friendly-interfaces/"
+  },
+  {
+    "title": "Designing A Streak System: The UX And Psychology Of Streaks",
+    "link": "https://smashingmagazine.com/2026/02/designing-streak-system-ux-psychology/",
+    "description": "What makes streaks so powerful and addictive? To design them well, you need to understand how they align with human psychology. Victor Ayomipo breaks down the UX and design principles behind effective streak systems.",
+    "content": "What makes streaks so powerful and addictive? To design them well, you need to understand how they align with human psychology. Victor Ayomipo breaks down the UX and design principles behind effective streak systems.",
+    "author": "hello@smashingmagazine.com (Victor Ayomipo)",
+    "publishedDate": "2026-02-18T15:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/designing-streak-system-ux-psychology/designing-streak-system-ux-psychology.jpg",
+    "guid": "https://smashingmagazine.com/2026/02/designing-streak-system-ux-psychology/"
+  },
+  {
+    "title": "Building Digital Trust: An Empathy-Centred UX Framework For Mental Health Apps",
+    "link": "https://smashingmagazine.com/2026/02/building-empathy-centred-ux-framework-mental-health-apps/",
+    "description": "Designing for mental health means designing for vulnerability. Empathy-Centred UX becomes not a “nice to have” but a fundamental design requirement. Here’s a practical framework for building trust-first mental health products.",
+    "content": "Designing for mental health means designing for vulnerability. Empathy-Centred UX becomes not a “nice to have” but a fundamental design requirement. Here’s a practical framework for building trust-first mental health products.",
+    "author": "hello@smashingmagazine.com (Kat Homan)",
+    "publishedDate": "2026-02-13T15:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/building-empathy-centred-ux-framework-mental-health-apps/building-empathy-centred-ux-framework-mental-health-apps.jpg",
+    "guid": "https://smashingmagazine.com/2026/02/building-empathy-centred-ux-framework-mental-health-apps/"
+  },
+  {
+    "title": "Designing For Agentic AI: Practical UX Patterns For Control, Consent, And Accountability",
+    "link": "https://smashingmagazine.com/2026/02/designing-agentic-ai-practical-ux-patterns/",
+    "description": "Autonomy is an output of a technical system. Trustworthiness is an output of a design process. Here are concrete design patterns, operational frameworks, and organizational practices for building agentic systems that are not only powerful but also transparent, controllable, and trustworthy.",
+    "content": "Autonomy is an output of a technical system. Trustworthiness is an output of a design process. Here are concrete design patterns, operational frameworks, and organizational practices for building agentic systems that are not only powerful but also transparent, controllable, and trustworthy.",
+    "author": "hello@smashingmagazine.com (Victor Yocco)",
+    "publishedDate": "2026-02-11T13:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/designing-agentic-ai-practical-ux-patterns/designing-agentic-ai-practical-ux-patterns.jpg",
+    "guid": "https://smashingmagazine.com/2026/02/designing-agentic-ai-practical-ux-patterns/"
+  },
+  {
+    "title": "CSS <code>@scope</code>: An Alternative To Naming Conventions And Heavy Abstractions",
+    "link": "https://smashingmagazine.com/2026/02/css-scope-alternative-naming-conventions/",
+    "description": "Prescriptive class name conventions are no longer enough to keep CSS maintainable in a world of increasingly complex interfaces. Can the new `@scope` rule finally give developers the confidence to write CSS that can keep up with modern front ends?",
+    "content": "Prescriptive class name conventions are no longer enough to keep CSS maintainable in a world of increasingly complex interfaces. Can the new `@scope` rule finally give developers the confidence to write CSS that can keep up with modern front ends?",
+    "author": "hello@smashingmagazine.com (Blake Lundquist)",
+    "publishedDate": "2026-02-05T08:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/css-scope-alternative-naming-conventions/css-scope-alternative-naming-conventions.jpg",
+    "guid": "https://smashingmagazine.com/2026/02/css-scope-alternative-naming-conventions/"
+  },
+  {
+    "title": "Combobox vs. Multiselect vs. Listbox: How To Choose The Right One",
+    "link": "https://smashingmagazine.com/2026/02/combobox-vs-multiselect-vs-listbox/",
+    "description": "Combobox vs. Multi-Select vs. Listbox vs. Dual Listbox? How they are different, what purpose they serve, and how to choose the right one. Brought to you by Design Patterns For AI Interfaces, **friendly video courses on UX** and design patterns by Vitaly.",
+    "content": "Combobox vs. Multi-Select vs. Listbox vs. Dual Listbox? How they are different, what purpose they serve, and how to choose the right one. Brought to you by <a href=\"https://ai-design-patterns.com\">Design Patterns For AI Interfaces</a>, **friendly video courses on UX** and design patterns by Vitaly.",
+    "author": "hello@smashingmagazine.com (Vitaly Friedman)",
+    "publishedDate": "2026-02-03T10:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/combobox-vs-multiselect-vs-listbox/combobox-vs-multiselect-vs-listbox.jpg",
+    "guid": "https://smashingmagazine.com/2026/02/combobox-vs-multiselect-vs-listbox/"
+  },
+  {
+    "title": "Short Month, Big Ideas (February 2026 Wallpapers Edition)",
+    "link": "https://smashingmagazine.com/2026/01/desktop-wallpaper-calendars-february-2026/",
+    "description": "Let’s make the most of the shortest month of the year with a new collection of desktop wallpapers that are sure to bring a smile to your face — and maybe spark your creativity, too. All of them were designed with love by the community for the community and can be downloaded for free. Happy February!",
+    "content": "Let’s make the most of the shortest month of the year with a new collection of desktop wallpapers that are sure to bring a smile to your face — and maybe spark your creativity, too. All of them were designed with love by the community for the community and can be downloaded for free. Happy February!",
+    "author": "hello@smashingmagazine.com (Cosima Mielke)",
+    "publishedDate": "2026-01-31T09:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/desktop-wallpaper-calendars-february-2026/feb-26-eternal-tech-preview-opt.png",
+    "guid": "https://smashingmagazine.com/2026/01/desktop-wallpaper-calendars-february-2026/"
+  },
+  {
+    "title": "Practical Use Of AI Coding Tools For The Responsible Developer",
+    "link": "https://smashingmagazine.com/2026/01/practical-use-ai-coding-tools-responsible-developer/",
+    "description": "AI coding tools like agents can be valuable allies in everyday development work. They help handle time-consuming grunt work, guide you through large legacy codebases, and offer low-risk ways to implement features in previously unfamiliar programming languages. Here are practical, easy-to-apply techniques to help you use these tools to improve your workflow.",
+    "content": "AI coding tools like agents can be valuable allies in everyday development work. They help handle time-consuming grunt work, guide you through large legacy codebases, and offer low-risk ways to implement features in previously unfamiliar programming languages. Here are practical, easy-to-apply techniques to help you use these tools to improve your workflow.",
+    "author": "hello@smashingmagazine.com (Stefan Kaltenegger)",
+    "publishedDate": "2026-01-30T13:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/practical-use-ai-coding-tools-responsible-developer/practical-use-ai-coding-tools-responsible-developer.jpg",
+    "guid": "https://smashingmagazine.com/2026/01/practical-use-ai-coding-tools-responsible-developer/"
+  },
+  {
+    "title": "Unstacking CSS Stacking Contexts",
+    "link": "https://smashingmagazine.com/2026/01/unstacking-css-stacking-contexts/",
+    "description": "In CSS, we can create “stacking contexts” where elements are visually placed one on top of the next in a three-dimensional sense that creates the perception of depth. Stacking contexts are incredibly useful, but they’re also widely misunderstood and often mistakenly created, leading to a slew of layout issues that can be tricky to solve.",
+    "content": "In CSS, we can create “stacking contexts” where elements are visually placed one on top of the next in a three-dimensional sense that creates the perception of depth. Stacking contexts are incredibly useful, but they’re also widely misunderstood and often mistakenly created, leading to a slew of layout issues that can be tricky to solve.",
+    "author": "hello@smashingmagazine.com (Gabriel Shoyombo)",
+    "publishedDate": "2026-01-27T10:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/unstacking-css-stacking-contexts/unstacking-css-stacking-contexts.jpg",
+    "guid": "https://smashingmagazine.com/2026/01/unstacking-css-stacking-contexts/"
+  },
+  {
+    "title": "Beyond Generative: The Rise Of Agentic AI And User-Centric Design",
+    "link": "https://smashingmagazine.com/2026/01/beyond-generative-rise-agentic-ai-user-centric-design/",
+    "description": "Developing effective agentic AI requires a new research playbook. When systems plan, decide, and act on our behalf, UX moves beyond usability testing into the realm of trust, consent, and accountability. Victor Yocco outlines the research methods needed to design agentic AI systems responsibly.",
+    "content": "Developing effective agentic AI requires a new research playbook. When systems plan, decide, and act on our behalf, UX moves beyond usability testing into the realm of trust, consent, and accountability. Victor Yocco outlines the research methods needed to design agentic AI systems responsibly.",
+    "author": "hello@smashingmagazine.com (Victor Yocco)",
+    "publishedDate": "2026-01-22T13:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/beyond-generative-rise-agentic-ai-user-centric-design/beyond-generative-rise-agentic-ai-user-centric-design.jpg",
+    "guid": "https://smashingmagazine.com/2026/01/beyond-generative-rise-agentic-ai-user-centric-design/"
+  },
+  {
+    "title": "Rethinking “Pixel Perfect” Web Design",
+    "link": "https://smashingmagazine.com/2026/01/rethinking-pixel-perfect-web-design/",
+    "description": "Amit Sheen takes a hard look at the “Pixel Perfect” legacy concept, explaining why it’s failing us and redefining what “perfection” actually looks like in a multi-device, fluid world.",
+    "content": "Amit Sheen takes a hard look at the “Pixel Perfect” legacy concept, explaining why it’s failing us and redefining what “perfection” actually looks like in a multi-device, fluid world.",
+    "author": "hello@smashingmagazine.com (Amit Sheen)",
+    "publishedDate": "2026-01-20T10:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/rethinking-pixel-perfect-web-design/rethinking-pixel-perfect-web-design.jpg",
+    "guid": "https://smashingmagazine.com/2026/01/rethinking-pixel-perfect-web-design/"
+  },
+  {
+    "title": "Smashing Animations Part 8: Theming Animations Using CSS Relative Colour",
+    "link": "https://smashingmagazine.com/2026/01/smashing-animations-part-8-css-relative-colour/",
+    "description": "CSS relative colour values are now widely supported. In this article, pioneering author and web designer [Andy Clarke](https://stuffandnonsense.co.uk/) shares practical techniques for using them to theme and animate SVG graphics.",
+    "content": "CSS relative colour values are now widely supported. In this article, pioneering author and web designer [Andy Clarke](https://stuffandnonsense.co.uk/) shares practical techniques for using them to theme and animate SVG graphics.",
+    "author": "hello@smashingmagazine.com (Andy Clarke)",
+    "publishedDate": "2026-01-14T10:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/smashing-animations-part-8-css-relative-colour/smashing-animations-part-8-css-relative-colour.jpg",
+    "guid": "https://smashingmagazine.com/2026/01/smashing-animations-part-8-css-relative-colour/"
+  },
+  {
+    "title": "UX And Product Designer’s Career Paths In 2026",
+    "link": "https://smashingmagazine.com/2026/01/ux-product-designer-career-paths/",
+    "description": "How to shape your career path for 2026, with decision trees for designers and a UX skills self-assessment matrix. The only limits for tomorrow are the doubts we have today. Brought to you by Smart Interface Design Patterns, a **friendly video course on UX** and design patterns by Vitaly.",
+    "content": "How to shape your career path for 2026, with decision trees for designers and a UX skills self-assessment matrix. The only limits for tomorrow are the doubts we have today. Brought to you by <a href=\"https://smart-interface-design-patterns.com/\">Smart Interface Design Patterns</a>, a **friendly video course on UX** and design patterns by Vitaly.",
+    "author": "hello@smashingmagazine.com (Vitaly Friedman)",
+    "publishedDate": "2026-01-12T10:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/product-designer-career-paths/ux-product-designer-career-paths.jpg",
+    "guid": "https://smashingmagazine.com/2026/01/ux-product-designer-career-paths/"
+  },
+  {
+    "title": "Penpot Is Experimenting With MCP Servers For AI-Powered Design Workflows",
+    "link": "https://smashingmagazine.com/2026/01/penpot-experimenting-mcp-servers-ai-powered-design-workflows/",
+    "description": "[Penpot](https://penpot.app/?utm_source=SmashingMagazine&utm_medium=Article&utm_campaign=MCPserver) is experimenting with MCP (Model Context Protocol) servers, which could lead to designers and developers being able to perform tasks in Penpot using AI that’s able to understand and interact with Penpot design files. Daniel Schwarz explains how [Penpot MCP](https://github.com/penpot/penpot-mcp) servers work, what they could mean for creating and managing designs in Penpot, and what you can do to h",
+    "content": "[Penpot](https://penpot.app/?utm_source=SmashingMagazine&utm_medium=Article&utm_campaign=MCPserver) is experimenting with MCP (Model Context Protocol) servers, which could lead to designers and developers being able to perform tasks in Penpot using AI that’s able to understand and interact with Penpot design files. Daniel Schwarz explains how [Penpot MCP](https://github.com/penpot/penpot-mcp) servers work, what they could mean for creating and managing designs in Penpot, and what you can do to help shape their development.",
+    "author": "hello@smashingmagazine.com (Daniel Schwarz)",
+    "publishedDate": "2026-01-08T08:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/penpot-experimenting-mcp-servers-ai-powered-design-workflows/penpot-experimenting-mcp-servers-ai-powered-design-workflows.jpg",
+    "guid": "https://smashingmagazine.com/2026/01/penpot-experimenting-mcp-servers-ai-powered-design-workflows/"
+  },
+  {
+    "title": "Pivoting Your Career Without Starting From Scratch",
+    "link": "https://smashingmagazine.com/2026/01/pivoting-career-without-starting-from-scratch/",
+    "description": "Most developers spend their days fixing bugs, shipping features, and jumping into the next sprint without even thinking about it. After a while, you begin to ask yourself, “Is this still what I want to be doing?” This article looks at how you can move into a new direction in your career without starting from scratch, and how the skills you already use, like problem-solving, communication, and empathy, can open new doors.",
+    "content": "Most developers spend their days fixing bugs, shipping features, and jumping into the next sprint without even thinking about it. After a while, you begin to ask yourself, “Is this still what I want to be doing?” This article looks at how you can move into a new direction in your career without starting from scratch, and how the skills you already use, like problem-solving, communication, and empathy, can open new doors.",
+    "author": "hello@smashingmagazine.com (Joas Pambou)",
+    "publishedDate": "2026-01-07T10:00:00.000Z",
+    "source": {
+      "name": "Smashing Magazine",
+      "category": "design",
+      "url": "https://www.smashingmagazine.com/feed"
+    },
+    "categories": [],
+    "image": "http://files.smashing.media/articles/pivoting-career-without-starting-from-scratch/pivoting-career-without-starting-from-scratch.jpg",
+    "guid": "https://smashingmagazine.com/2026/01/pivoting-career-without-starting-from-scratch/"
+  }
+]
